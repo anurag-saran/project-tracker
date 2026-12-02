@@ -1,0 +1,262 @@
+# praxis pipeline — 2026-12-02
+
+_Generated 2026-12-02T10:16:56Z_
+
+## TL;DR for this month
+
+- 37 new RFC/proposal issue(s)
+- 66 significant open PR(s)
+- 70 ongoing RFC(s)
+
+## RFCs & proposals
+
+### New this period
+- [#2024 web search: optional cluster override instead of base_url; api_key optional with user_credential](https://github.com/praxis-proxy/ai/issues/2024) — web search: optional cluster override instead of base_url; api_key optional with user_credential _(OPEN, heat=0)_
+- [#2023 openai_file_resolve: Files API targets a cluster instead of files_api_url (breaking)](https://github.com/praxis-proxy/ai/issues/2023) — openai_file_resolve: Files API targets a cluster instead of files_api_url (breaking) _(OPEN, heat=0)_
+- [#2022 openai_file_search_dispatch: target a cluster instead of vector_store_url (breaking)](https://github.com/praxis-proxy/ai/issues/2022) — openai_file_search_dispatch: target a cluster instead of vector_store_url (breaking) _(OPEN, heat=0)_
+- [#2021 ai_guardrails NeMo: target a cluster instead of provider.endpoint (breaking)](https://github.com/praxis-proxy/ai/issues/2021) — ai_guardrails NeMo: target a cluster instead of provider.endpoint (breaking) _(OPEN, heat=0)_
+- [#2020 openai_responses_compact: target a cluster instead of inference_url (breaking)](https://github.com/praxis-proxy/ai/issues/2020) — openai_responses_compact: target a cluster instead of inference_url (breaking) _(OPEN, heat=0)_
+- [#2019 external_metering: target a cluster instead of metering_url (breaking)](https://github.com/praxis-proxy/ai/issues/2019) — external_metering: target a cluster instead of metering_url (breaking) _(OPEN, heat=0)_
+- [#2018 http_callout: target a cluster instead of target.url (breaking)](https://github.com/praxis-proxy/ai/issues/2018) — http_callout: target a cluster instead of target.url (breaking) _(OPEN, heat=0)_
+- [#2014 Responses MCP connectors target clusters (breaking: remove connector server_url)](https://github.com/praxis-proxy/ai/issues/2014) — Responses MCP connectors target clusters (breaking: remove connector server_url) _(CLOSED, heat=2)_
+- [#2027 feat(anthropic): execute Messages MCP connector toolsets in Praxis](https://github.com/praxis-proxy/ai/issues/2027) — feat(anthropic): execute Messages MCP connector toolsets in Praxis _(CLOSED, heat=0)_
+- [#2052 Optionally preserve Azure content-filter metadata in Chat Completions translation](https://github.com/praxis-proxy/ai/issues/2052) — Optionally preserve Azure content-filter metadata in Chat Completions translation _(OPEN, heat=0)_
+- [#1655 Let chainless outbound HTTP callers request streamed responses](https://github.com/praxis-proxy/praxis/issues/1655) — Let chainless outbound HTTP callers request streamed responses _(OPEN, heat=1)_
+- [#1641 Promote SPIFFE X.509-SVID peer identity out of experimental](https://github.com/praxis-proxy/praxis/issues/1641) — Promote SPIFFE X.509-SVID peer identity out of experimental _(OPEN, heat=3)_
+- [#1639 Classify response size overflows with one typed error on every path](https://github.com/praxis-proxy/praxis/issues/1639) — Classify response size overflows with one typed error on every path _(OPEN, heat=0)_
+- [#1634 Skip org-only FOSSA and FIPS host jobs in forks](https://github.com/praxis-proxy/praxis/issues/1634) — Skip org-only FOSSA and FIPS host jobs in forks _(CLOSED, heat=0)_
+- [#1557 FilteredSubrequestExecutor: stage a named cluster as a callout destination (StagedCluster)](https://github.com/praxis-proxy/praxis/issues/1557) — FilteredSubrequestExecutor: stage a named cluster as a callout destination (StagedCluster) _(CLOSED, heat=3)_
+- [#1596 filter: defer upstream binding to the first successful exchange and add opt-in endpoint affinity](https://github.com/praxis-proxy/praxis/issues/1596) — filter: defer upstream binding to the first successful exchange and add opt-in endpoint affinity _(OPEN, heat=0)_
+- [#1597 policy: refresh PPE secrets so rotated values are adopted without a restart](https://github.com/praxis-proxy/praxis/issues/1597) — policy: refresh PPE secrets so rotated values are adopted without a restart _(OPEN, heat=0)_
+- [#1594 Expose available filters for external validation](https://github.com/praxis-proxy/praxis/issues/1594) — Expose available filters for external validation _(OPEN, heat=0)_
+- [#1589 load_balancer: reach a cluster through an HTTP CONNECT proxy](https://github.com/praxis-proxy/praxis/issues/1589) — load_balancer: reach a cluster through an HTTP CONNECT proxy _(OPEN, heat=0)_
+- [#1588 endpoint_selector: accept an ordered endpoint list and retry down it](https://github.com/praxis-proxy/praxis/issues/1588) — endpoint_selector: accept an ordered endpoint list and retry down it _(OPEN, heat=0)_
+- [#1518 feat(policy): strip only the credential cookie when delegating](https://github.com/praxis-proxy/praxis/issues/1518) — feat(policy): strip only the credential cookie when delegating _(OPEN, heat=0)_
+- [#83 Validate filter types exist in target Praxis build](https://github.com/praxis-proxy/gateway-controller/issues/83) — Validate filter types exist in target Praxis build _(OPEN, heat=1)_
+- [#378 feat(identity): authenticate opaque OAuth tokens with RFC 7662 introspection](https://github.com/praxis-proxy/policy/issues/378) — feat(identity): authenticate opaque OAuth tokens with RFC 7662 introspection _(CLOSED, heat=1)_
+- [#379 feat(identity): conditional and mutually exclusive authentication methods](https://github.com/praxis-proxy/policy/issues/379) — feat(identity): conditional and mutually exclusive authentication methods _(OPEN, heat=0)_
+- [#372 feat(metadata-http): bound and canonicalize response parsing](https://github.com/praxis-proxy/policy/issues/372) — feat(metadata-http): bound and canonicalize response parsing _(CLOSED, heat=0)_
+- [#375 feat(secrets): bound how long a refreshed secret may serve last-good bytes](https://github.com/praxis-proxy/policy/issues/375) — feat(secrets): bound how long a refreshed secret may serve last-good bytes _(OPEN, heat=0)_
+- [#380 feat(assertions): inject the provider credential selected by the routing decision, with no-restart rotation](https://github.com/praxis-proxy/policy/issues/380) — feat(assertions): inject the provider credential selected by the routing decision, with no-restart rotation _(OPEN, heat=0)_
+- [#382 feat(delegation): cloud-provider access tokens for provider calls (GCP ADC, Azure Entra ID)](https://github.com/praxis-proxy/policy/issues/382) — feat(delegation): cloud-provider access tokens for provider calls (GCP ADC, Azure Entra ID) _(OPEN, heat=0)_
+- [#381 feat: sign AWS provider calls with SigV4](https://github.com/praxis-proxy/policy/issues/381) — feat: sign AWS provider calls with SigV4 _(OPEN, heat=0)_
+- [#367 Tenancy: runtime tenant-boundary enforcement for dynamically resolved references](https://github.com/praxis-proxy/policy/issues/367) — Tenancy: runtime tenant-boundary enforcement for dynamically resolved references _(OPEN, heat=0)_
+- [#369 Tenancy: tenant-enriched audit, logs, traces and metrics](https://github.com/praxis-proxy/policy/issues/369) — Tenancy: tenant-enriched audit, logs, traces and metrics _(OPEN, heat=0)_
+- [#374 feat(opa): load policies and data from OPA bundles](https://github.com/praxis-proxy/policy/issues/374) — feat(opa): load policies and data from OPA bundles _(OPEN, heat=0)_
+- [#373 feat(metadata-http): make oversize responses cacheable through field selection and explicit oversize handling](https://github.com/praxis-proxy/policy/issues/373) — feat(metadata-http): make oversize responses cacheable through field selection and explicit oversize handling _(OPEN, heat=0)_
+- [#368 Tenancy: authoritative tenant identity and optional identity-to-tenant binding](https://github.com/praxis-proxy/policy/issues/368) — Tenancy: authoritative tenant identity and optional identity-to-tenant binding _(OPEN, heat=0)_
+- [#366 Tenancy: admission-time tenant-boundary validation](https://github.com/praxis-proxy/policy/issues/366) — Tenancy: admission-time tenant-boundary validation _(OPEN, heat=0)_
+- [#325 Replace duplicate Limitador expression checks with a safe upstream error contract](https://github.com/praxis-proxy/policy/issues/325) — Replace duplicate Limitador expression checks with a safe upstream error contract _(OPEN, heat=0)_
+- [#319 Spike: define revocation and transaction token requirements](https://github.com/praxis-proxy/policy/issues/319) — Spike: define revocation and transaction token requirements _(CLOSED, heat=0)_
+
+### Ongoing
+- [#1626 Add tenant storage quotas for persisted Responses state](https://github.com/praxis-proxy/ai/issues/1626) — Add tenant storage quotas for persisted Responses state _(OPEN, heat=0)_
+- [#1067 Model catalog: list available models and features per principal](https://github.com/praxis-proxy/ai/issues/1067) — Model catalog: list available models and features per principal _(OPEN, heat=2)_
+- [#504 feat(openai-files): compose and operate the PostgreSQL/S3 backend](https://github.com/praxis-proxy/ai/issues/504) — feat(openai-files): compose and operate the PostgreSQL/S3 backend _(OPEN, heat=0)_
+- [#503 feat(openai-files): implement S3 blob storage and crash recovery](https://github.com/praxis-proxy/ai/issues/503) — feat(openai-files): implement S3 blob storage and crash recovery _(OPEN, heat=0)_
+- [#1167 Integrate PPE resource authorization for OpenAI persisted state](https://github.com/praxis-proxy/ai/issues/1167) — Integrate PPE resource authorization for OpenAI persisted state _(OPEN, heat=0)_
+- [#173 Virtual MCP server: gateway as aggregated tool endpoint for agents](https://github.com/praxis-proxy/ai/issues/173) — Virtual MCP server: gateway as aggregated tool endpoint for agents _(OPEN, heat=0)_
+- [#494 Epic: implement a local Files API with S3 and filesystem storage](https://github.com/praxis-proxy/ai/issues/494) — Epic: implement a local Files API with S3 and filesystem storage _(OPEN, heat=1)_
+- [#499 feat(openai-files): add list, retrieve, and delete endpoints](https://github.com/praxis-proxy/ai/issues/499) — feat(openai-files): add list, retrieve, and delete endpoints _(OPEN, heat=0)_
+- [#1221 Add a reproducible compliance-oriented build, CI, and deployment guide](https://github.com/praxis-proxy/ai/issues/1221) — Add a reproducible compliance-oriented build, CI, and deployment guide _(OPEN, heat=1)_
+- [#1717 Gate Responses and agentic-loop graduation on autoscaling stress coverage](https://github.com/praxis-proxy/ai/issues/1717) — Gate Responses and agentic-loop graduation on autoscaling stress coverage _(OPEN, heat=0)_
+- [#1065 Project tags and inherited tags for multi-dimensional grouping](https://github.com/praxis-proxy/ai/issues/1065) — Project tags and inherited tags for multi-dimensional grouping _(OPEN, heat=0)_
+- [#1063 Transient, auto-expiring budget grants](https://github.com/praxis-proxy/ai/issues/1063) — Transient, auto-expiring budget grants _(OPEN, heat=0)_
+- [#1062 Delegated administration over hierarchy subtrees with guardrails](https://github.com/praxis-proxy/ai/issues/1062) — Delegated administration over hierarchy subtrees with guardrails _(OPEN, heat=0)_
+- [#1061 Automated, hierarchy-aligned budget disbursement with self-service allocation](https://github.com/praxis-proxy/ai/issues/1061) — Automated, hierarchy-aligned budget disbursement with self-service allocation _(OPEN, heat=0)_
+- [#1060 Budget override and transfer: bounded replenishment, and fund transfer/reclaim between projects](https://github.com/praxis-proxy/ai/issues/1060) — Budget override and transfer: bounded replenishment, and fund transfer/reclaim between projects _(OPEN, heat=0)_
+- [#1058 Budget top-ups: manual and scheduled replenishment with top-up-to (non-accumulating) semantics](https://github.com/praxis-proxy/ai/issues/1058) — Budget top-ups: manual and scheduled replenishment with top-up-to (non-accumulating) semantics _(OPEN, heat=0)_
+- [#753 ai_guardrails: evaluate growing-conversation history caching and deduplication](https://github.com/praxis-proxy/ai/issues/753) — ai_guardrails: evaluate growing-conversation history caching and deduplication _(OPEN, heat=2)_
+- [#198 Site descriptor model](https://github.com/praxis-proxy/ai/issues/198) — Site descriptor model _(OPEN, heat=0)_
+- [#195 Integration tests: zero-trust agent enforcement](https://github.com/praxis-proxy/ai/issues/195) — Integration tests: zero-trust agent enforcement _(OPEN, heat=0)_
+- [#194 Agent audit trail and observability](https://github.com/praxis-proxy/ai/issues/194) — Agent audit trail and observability _(OPEN, heat=7)_
+- [#191 Agent budget enforcement](https://github.com/praxis-proxy/ai/issues/191) — Agent budget enforcement _(OPEN, heat=3)_
+- [#183 AgentPolicy data model](https://github.com/praxis-proxy/ai/issues/183) — AgentPolicy data model _(OPEN, heat=0)_
+- [#182 Zero-trust default enforcement](https://github.com/praxis-proxy/ai/issues/182) — Zero-trust default enforcement _(OPEN, heat=0)_
+- [#1105 feat(filter,protocol): support async response-body and EOS hooks](https://github.com/praxis-proxy/praxis/issues/1105) — feat(filter,protocol): support async response-body and EOS hooks _(OPEN, heat=0)_
+- [#1474 refactor(filter): move shared AI credential helpers into Core](https://github.com/praxis-proxy/praxis/issues/1474) — refactor(filter): move shared AI credential helpers into Core _(OPEN, heat=4)_
+- [#1232 Spike: Add a small, core type system](https://github.com/praxis-proxy/praxis/issues/1232) — Spike: Add a small, core type system _(OPEN, heat=6)_
+- [#1157 policy: allow a custom CA and client certificate for policy IdP TLS](https://github.com/praxis-proxy/praxis/issues/1157) — policy: allow a custom CA and client certificate for policy IdP TLS _(OPEN, heat=0)_
+- [#1156 policy: support verified TLS to IdPs addressed by an IP literal (IP-SAN)](https://github.com/praxis-proxy/praxis/issues/1156) — policy: support verified TLS to IdPs addressed by an IP literal (IP-SAN) _(OPEN, heat=0)_
+- [#637 test(security): add missing attack vector test cases](https://github.com/praxis-proxy/praxis/issues/637) — test(security): add missing attack vector test cases _(OPEN, heat=1)_
+- [#1218 A support-bundle command for collecting diagnostics](https://github.com/praxis-proxy/praxis/issues/1218) — A support-bundle command for collecting diagnostics _(OPEN, heat=3)_
+- [#1408 v1: capacity signals and stress tests for safe autoscaling](https://github.com/praxis-proxy/praxis/issues/1408) — v1: capacity signals and stress tests for safe autoscaling _(OPEN, heat=0)_
+- [#1384 policy: warn when an authenticated credential is forwarded upstream](https://github.com/praxis-proxy/praxis/issues/1384) — policy: warn when an authenticated credential is forwarded upstream _(OPEN, heat=1)_
+- [#1375 `Service` which outlive filters](https://github.com/praxis-proxy/praxis/issues/1375) — `Service` which outlive filters _(OPEN, heat=0)_
+- [#1300 Reference Kubernetes deployment for multi-replica Praxis](https://github.com/praxis-proxy/praxis/issues/1300) — Reference Kubernetes deployment for multi-replica Praxis _(OPEN, heat=0)_
+- [#1299 Valkey KvStore backend for multi-replica state](https://github.com/praxis-proxy/praxis/issues/1299) — Valkey KvStore backend for multi-replica state _(OPEN, heat=0)_
+- [#1298 State interface: KvStore trait, StateRegistry, and state.kv config with an in-memory default](https://github.com/praxis-proxy/praxis/issues/1298) — State interface: KvStore trait, StateRegistry, and state.kv config with an in-memory default _(OPEN, heat=0)_
+- [#1294 Readiness mode: report whether this replica can serve, not whether every upstream is up](https://github.com/praxis-proxy/praxis/issues/1294) — Readiness mode: report whether this replica can serve, not whether every upstream is up _(OPEN, heat=0)_
+- [#1293 Shutdown timing: one drain window, a short runtime timeout, and early exit when idle](https://github.com/praxis-proxy/praxis/issues/1293) — Shutdown timing: one drain window, a short runtime timeout, and early exit when idle _(OPEN, heat=0)_
+- [#1239 Spike: System One models decision making](https://github.com/praxis-proxy/praxis/issues/1239) — Spike: System One models decision making _(OPEN, heat=2)_
+- [#782 TLS interception for L7 inspection of HTTPS tunnels](https://github.com/praxis-proxy/praxis/issues/782) — TLS interception for L7 inspection of HTTPS tunnels _(OPEN, heat=0)_
+- [#126 Customizable Access Log Format](https://github.com/praxis-proxy/praxis/issues/126) — Customizable Access Log Format _(OPEN, heat=2)_
+- [#1230 feat(http): define a fail-closed local HTTP handler lifecycle](https://github.com/praxis-proxy/praxis/issues/1230) — feat(http): define a fail-closed local HTTP handler lifecycle _(OPEN, heat=0)_
+- [#781 Spike: HTTP CONNECT forward-proxy tunneling](https://github.com/praxis-proxy/praxis/issues/781) — Spike: HTTP CONNECT forward-proxy tunneling _(OPEN, heat=3)_
+- [#1104 test(sse): add a WHATWG/WPT framing conformance corpus](https://github.com/praxis-proxy/praxis/issues/1104) — test(sse): add a WHATWG/WPT framing conformance corpus _(OPEN, heat=0)_
+- [#1103 filter(sse): tighten the WHATWG compliance contract](https://github.com/praxis-proxy/praxis/issues/1103) — filter(sse): tighten the WHATWG compliance contract _(OPEN, heat=0)_
+- [#1102 filter(sse): add aggregate decoder bounds and incremental record delivery](https://github.com/praxis-proxy/praxis/issues/1102) — filter(sse): add aggregate decoder bounds and incremental record delivery _(OPEN, heat=0)_
+- [#1296 Config identity: expose the loaded config hash in logs, metrics, and /api/stats](https://github.com/praxis-proxy/praxis/issues/1296) — Config identity: expose the loaded config hash in logs, metrics, and /api/stats _(OPEN, heat=1)_
+- [#1281 Make bound-upstream body hooks obey pipeline order](https://github.com/praxis-proxy/praxis/issues/1281) — Make bound-upstream body hooks obey pipeline order _(OPEN, heat=0)_
+- [#1370 Follow-up to #1364: complete slow-start activation and remaining review items](https://github.com/praxis-proxy/praxis/issues/1370) — Follow-up to #1364: complete slow-start activation and remaining review items _(OPEN, heat=0)_
+- [#19 Add secure structured logging and observable routing reload failures](https://github.com/praxis-proxy/grid/issues/19) — Add secure structured logging and observable routing reload failures _(OPEN, heat=0)_
+- [#13 feat(observability): emit structured intelligent routing decisions](https://github.com/praxis-proxy/grid/issues/13) — feat(observability): emit structured intelligent routing decisions _(OPEN, heat=1)_
+- [#359 Add the GridGateway CRD](https://github.com/praxis-proxy/grid/issues/359) — Add the GridGateway CRD _(OPEN, heat=1)_
+- [#169 feat(routing): dynamic weighted routing from live metrics](https://github.com/praxis-proxy/grid/issues/169) — feat(routing): dynamic weighted routing from live metrics _(OPEN, heat=0)_
+- [#136 feat(routing): share session affinity across gateway replicas](https://github.com/praxis-proxy/grid/issues/136) — feat(routing): share session affinity across gateway replicas _(OPEN, heat=1)_
+- [#168 Publish the Grid to a software catalog (Red Hat certified or community)](https://github.com/praxis-proxy/grid/issues/168) — Publish the Grid to a software catalog (Red Hat certified or community) _(OPEN, heat=0)_
+- [#167 test: dogfooding, expanded coverage, and a written manual test plan](https://github.com/praxis-proxy/grid/issues/167) — test: dogfooding, expanded coverage, and a written manual test plan _(OPEN, heat=0)_
+- [#18 Epic: add optional observability to Grid demos](https://github.com/praxis-proxy/grid/issues/18) — Epic: add optional observability to Grid demos _(OPEN, heat=0)_
+- [#9 feat(ingress): publish bounded edge availability for global traffic managers](https://github.com/praxis-proxy/grid/issues/9) — feat(ingress): publish bounded edge availability for global traffic managers _(OPEN, heat=0)_
+- [#175 (test): add integration xtasks for routing selection modes](https://github.com/praxis-proxy/grid/issues/175) — (test): add integration xtasks for routing selection modes _(OPEN, heat=1)_
+- [#21 feat(core): sync API with tokio behind a feature gate](https://github.com/praxis-proxy/policy/issues/21) — feat(core): sync API with tokio behind a feature gate _(OPEN, heat=4)_
+- [#205 Epic(identity): a shared revocation store, checked by the framework, fed by SSF signals and local quarantine](https://github.com/praxis-proxy/policy/issues/205) — Epic(identity): a shared revocation store, checked by the framework, fed by SSF signals and local quarantine _(OPEN, heat=1)_
+- [#127 feat(host): inject host-managed backend stores into PPE plugins](https://github.com/praxis-proxy/policy/issues/127) — feat(host): inject host-managed backend stores into PPE plugins _(OPEN, heat=1)_
+- [#76 feat(apl): address one content part of a message instead of the whole thing](https://github.com/praxis-proxy/policy/issues/76) — feat(apl): address one content part of a message instead of the whole thing _(OPEN, heat=3)_
+- [#206 feat(delegation): PPE as a Transaction Token issuer for downstream services that trust it](https://github.com/praxis-proxy/policy/issues/206) — feat(delegation): PPE as a Transaction Token issuer for downstream services that trust it _(OPEN, heat=0)_
+- [#10 Epic: PPE ODIS / AIMS Compliance](https://github.com/praxis-proxy/policy/issues/10) — Epic: PPE ODIS / AIMS Compliance _(OPEN, heat=0)_
+- [#153 feat(apl): authorize effective tool arguments after pipelines](https://github.com/praxis-proxy/policy/issues/153) — feat(apl): authorize effective tool arguments after pipelines _(OPEN, heat=0)_
+- [#147 feat(pdps): avoid reconverting structured input on every PDP step](https://github.com/praxis-proxy/policy/issues/147) — feat(pdps): avoid reconverting structured input on every PDP step _(OPEN, heat=0)_
+- [#145 feat(apl): any/all quantifiers over list attributes](https://github.com/praxis-proxy/policy/issues/145) — feat(apl): any/all quantifiers over list attributes _(OPEN, heat=0)_
+- [#107 feat(audit): record plugin id, kind, and duration on a decision step](https://github.com/praxis-proxy/policy/issues/107) — feat(audit): record plugin id, kind, and duration on a decision step _(OPEN, heat=0)_
+- [#88 Policy exceptions/waivers with a non-overridable (legal/compliance) tier](https://github.com/praxis-proxy/policy/issues/88) — Policy exceptions/waivers with a non-overridable (legal/compliance) tier _(OPEN, heat=0)_
+
+
+## Significant open PRs
+
+- [#2290 feat(openai-files): files calatog provisioning](https://github.com/praxis-proxy/ai/pull/2290) — feat(openai-files): files calatog provisioning
+  - author: r-papso · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#2266 feat(ext-proc): support EPP response lifecycle](https://github.com/praxis-proxy/ai/pull/2266) — feat(ext-proc): support EPP response lifecycle
+  - author: yehuditkerido · age: 1d · reviewers: coderabbitai, szedan-rh · last activity: 2026-12-02
+- [#2030 feat(mcp): add per-tool Prometheus metrics for MCP traffic](https://github.com/praxis-proxy/ai/pull/2030) — feat(mcp): add per-tool Prometheus metrics for MCP traffic
+  - author: redhat-telco-guy · age: 14d · reviewers: coderabbitai, redhat-telco-guy, tsisodia10 · last activity: 2026-12-02
+- [#2211 feat(mcp): structured audit logging for MCP tool calls](https://github.com/praxis-proxy/ai/pull/2211) — feat(mcp): structured audit logging for MCP tool calls
+  - author: redhat-telco-guy · age: 6d · reviewers: coderabbitai, redhat-telco-guy · last activity: 2026-12-02
+- [#2224 fix(anthropic): report first-chunk prompt usage in message_start](https://github.com/praxis-proxy/ai/pull/2224) — fix(anthropic): report first-chunk prompt usage in message_start
+  - author: EleanorWho · age: 5d · reviewers: leseb, nathan-weinberg · last activity: 2026-12-02
+- [#2277 feat(mcp): run the mcp broker in openai_mcp_connector's outbound chain](https://github.com/praxis-proxy/ai/pull/2277) — feat(mcp): run the mcp broker in openai_mcp_connector's outbound chain
+  - author: leseb · age: 0d · reviewers: github-advanced-security, skamenan7 · last activity: 2026-12-01
+- [#1911 feat(token_count): automatic parser selection across mixed dialects](https://github.com/praxis-proxy/ai/pull/1911) — feat(token_count): automatic parser selection across mixed dialects
+  - author: cdoern · age: 27d · reviewers: cdoern, coderabbitai, leseb, mkoushni, nathan-weinberg · last activity: 2026-12-01
+- [#2005 feat(responses): serve POST /v1/responses/{id}/cancel from the store](https://github.com/praxis-proxy/ai/pull/2005) — feat(responses): serve POST /v1/responses/{id}/cancel from the store
+  - author: cdoern · age: 15d · reviewers: coderabbitai, nathan-weinberg · last activity: 2026-12-01
+- [#2210 fix(anthropic): emit terminal error when upstream stream ends without [DONE]](https://github.com/praxis-proxy/ai/pull/2210) — fix(anthropic): emit terminal error when upstream stream ends without [DONE]
+  - author: rhdedgar · age: 6d · reviewers: coderabbitai, leseb, nathan-weinberg · last activity: 2026-12-01
+- [#2029 fix(anthropic): apply image policy from the selected cluster](https://github.com/praxis-proxy/ai/pull/2029) — fix(anthropic): apply image policy from the selected cluster
+  - author: nathan-weinberg · age: 14d · reviewers: coderabbitai, leseb, nathan-weinberg, tsisodia10 · last activity: 2026-12-01
+- [#1839 feat(catalog): principal-aware model catalog for the OpenAI and Anthropic Models APIs](https://github.com/praxis-proxy/ai/pull/1839) — feat(catalog): principal-aware model catalog for the OpenAI and Anthropic Models APIs
+  - author: nathan-weinberg · age: 35d · reviewers: coderabbitai, leseb, nathan-weinberg · last activity: 2026-12-01
+- [#2272 feat(inference): add explicit model-selection modes](https://github.com/praxis-proxy/ai/pull/2272) — feat(inference): add explicit model-selection modes
+  - author: abdallahsamabd · age: 1d · reviewers: abdallahsamabd, coderabbitai · last activity: 2026-12-01
+- [#2251 chore(pins): bump pinned clients and vLLM image](https://github.com/praxis-proxy/ai/pull/2251) — chore(pins): bump pinned clients and vLLM image
+  - author: praxis-bot-app · age: 2d · reviewers: — · last activity: 2026-12-01
+- [#2250 fix(bedrock): map Converse cache token counters to usage](https://github.com/praxis-proxy/ai/pull/2250) — fix(bedrock): map Converse cache token counters to usage
+  - author: nathan-weinberg · age: 2d · reviewers: coderabbitai, leseb · last activity: 2026-12-01
+- [#2127 Add MCP PoC for initial use cases](https://github.com/praxis-proxy/ai/pull/2127) — Add MCP PoC for initial use cases
+  - author: david-martin · age: 8d · reviewers: — · last activity: 2026-11-30
+- [#1653 feat(bandwidth): integrate HTTP and TCP pacing (2/2)](https://github.com/praxis-proxy/praxis/pull/1653) — feat(bandwidth): integrate HTTP and TCP pacing (2/2)
+  - author: rkaplan-hub · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#1636 feat(protocol): format body-limit rejections](https://github.com/praxis-proxy/praxis/pull/1636) — feat(protocol): format body-limit rejections
+  - author: DaliborD45 · age: 1d · reviewers: DaliborD45, coderabbitai, copilot-pull-request-reviewer, nathan-weinberg · last activity: 2026-12-02
+- [#1617 feat(server): gate listeners on embedding runtime services](https://github.com/praxis-proxy/praxis/pull/1617) — feat(server): gate listeners on embedding runtime services
+  - author: leseb · age: 5d · reviewers: coderabbitai · last activity: 2026-12-02
+- [#1631 test(sse): add WHATWG event-stream conformance corpus](https://github.com/praxis-proxy/praxis/pull/1631) — test(sse): add WHATWG event-stream conformance corpus
+  - author: Anurag-S1ngh · age: 2d · reviewers: coderabbitai · last activity: 2026-12-02
+- [#1561 test(fuzz): differential-fuzz simd_scan scanner](https://github.com/praxis-proxy/praxis/pull/1561) — test(fuzz): differential-fuzz simd_scan scanner
+  - author: DaliborD45 · age: 14d · reviewers: DaliborD45, coderabbitai, shaneutt · last activity: 2026-12-02
+- [#1642 fix(tls): close two SVID validation gaps found by conformance corpus](https://github.com/praxis-proxy/praxis/pull/1642) — fix(tls): close two SVID validation gaps found by conformance corpus
+  - author: hexfusion · age: 1d · reviewers: hexfusion, nerdalert · last activity: 2026-12-02
+- [#1654 fix(protocol): fall back across an upstream name's checked addresses](https://github.com/praxis-proxy/praxis/pull/1654) — fix(protocol): fall back across an upstream name's checked addresses
+  - author: esnible · age: 0d · reviewers: coderabbitai · last activity: 2026-12-02
+- [#1630 feat(tcp): add per-listener idle timeout](https://github.com/praxis-proxy/praxis/pull/1630) — feat(tcp): add per-listener idle timeout
+  - author: Anurag-S1ngh · age: 2d · reviewers: coderabbitai, hexfusion · last activity: 2026-12-01
+- [#1646 feat(filter): pin a cluster-staged callout to one endpoint](https://github.com/praxis-proxy/praxis/pull/1646) — feat(filter): pin a cluster-staged callout to one endpoint
+  - author: leseb · age: 0d · reviewers: hexfusion · last activity: 2026-12-01
+- [#1640 test: fix test suite failures on macOS](https://github.com/praxis-proxy/praxis/pull/1640) — test: fix test suite failures on macOS
+  - author: esnible · age: 1d · reviewers: coderabbitai, esnible · last activity: 2026-12-01
+- [#1548 feat(protocol): allowlist IP destinations on forward-proxy listeners](https://github.com/praxis-proxy/praxis/pull/1548) — feat(protocol): allowlist IP destinations on forward-proxy listeners
+  - author: esnible · age: 19d · reviewers: coderabbitai, esnible · last activity: 2026-12-01
+- [#1648 fix(filter): scope pre-read body processing by request](https://github.com/praxis-proxy/praxis/pull/1648) — fix(filter): scope pre-read body processing by request
+  - author: abdallahsamabd · age: 0d · reviewers: coderabbitai, leseb · last activity: 2026-12-01
+- [#1592 feat(policy): retain candidate constraints](https://github.com/praxis-proxy/praxis/pull/1592) — feat(policy): retain candidate constraints
+  - author: yehuditkerido · age: 7d · reviewers: coderabbitai · last activity: 2026-12-01
+- [#1624 fix(protocol): reject oversized declared responses](https://github.com/praxis-proxy/praxis/pull/1624) — fix(protocol): reject oversized declared responses
+  - author: rikatz · age: 4d · reviewers: coderabbitai, rikatz · last activity: 2026-11-30
+- [#1638 fix(protocol): fall back across an upstream name's checked addresses](https://github.com/praxis-proxy/praxis/pull/1638) — fix(protocol): fall back across an upstream name's checked addresses
+  - author: esnible · age: 1d · reviewers: — · last activity: 2026-11-30
+- [#1459 feat(http): define a fail-closed local HTTP handler lifecycle](https://github.com/praxis-proxy/praxis/pull/1459) — feat(http): define a fail-closed local HTTP handler lifecycle
+  - author: eoinfennessy · age: 35d · reviewers: coderabbitai, eoinfennessy, shaneutt · last activity: 2026-11-30
+- [#1625 feat(tls): hot-reload upstream TLS material](https://github.com/praxis-proxy/praxis/pull/1625) — feat(tls): hot-reload upstream TLS material
+  - author: DaliborD45 · age: 4d · reviewers: coderabbitai, github-advanced-security · last activity: 2026-11-30
+- [#1583 feat(policy): inspect prompt and resource responses](https://github.com/praxis-proxy/praxis/pull/1583) — feat(policy): inspect prompt and resource responses
+  - author: monshri · age: 11d · reviewers: araujof, coderabbitai, monshri · last activity: 2026-11-25
+- [#1533 fix(protocol): pin explicit HTTP/2 resource limits](https://github.com/praxis-proxy/praxis/pull/1533) — fix(protocol): pin explicit HTTP/2 resource limits
+  - author: twghu · age: 21d · reviewers: coderabbitai, shaneutt · last activity: 2026-11-20
+- [#1488 feat(fips): enable API-key policy in FIPS builds](https://github.com/praxis-proxy/praxis/pull/1488) — feat(fips): enable API-key policy in FIPS builds
+  - author: evacchi · age: 29d · reviewers: coderabbitai, github-advanced-security · last activity: 2026-11-09
+- [#1481 Bandwidth_Limiting_Filter_124](https://github.com/praxis-proxy/praxis/pull/1481) — Bandwidth_Limiting_Filter_124
+  - author: rkaplan-hub · age: 30d · reviewers: coderabbitai, rkaplan-hub, shaneutt · last activity: 2026-11-09
+- [#1451 feat(router): split routes across weighted clusters with priority tiers](https://github.com/praxis-proxy/praxis/pull/1451) — feat(router): split routes across weighted clusters with priority tiers
+  - author: aslakknutsen · age: 37d · reviewers: shaneutt · last activity: 2026-11-09
+- [#40 Feat/demo mcp prompts resources](https://github.com/praxis-proxy/demos/pull/40) — Feat/demo mcp prompts resources
+  - author: monshri · age: 11d · reviewers: — · last activity: 2026-11-24
+- [#20 Add Grid distributed quota demo](https://github.com/praxis-proxy/demos/pull/20) — Add Grid distributed quota demo
+  - author: nerdalert · age: 85d · reviewers: — · last activity: 2026-09-07
+- [#33 docs(policy): Experimental decision models as typed inputs to PPE policy evaluation](https://github.com/praxis-proxy/enhancements/pull/33) — docs(policy): Experimental decision models as typed inputs to PPE policy evaluation
+  - author: rikatz · age: 40d · reviewers: araujof, coderabbitai · last activity: 2026-11-24
+- [#116 feat(controller): scope child caches and read Secrets directly (#112)](https://github.com/praxis-proxy/gateway-controller/pull/116) — feat(controller): scope child caches and read Secrets directly (#112)
+  - author: philbrookes · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#113 design for handling file and path propigation](https://github.com/praxis-proxy/gateway-controller/pull/113) — design for handling file and path propigation
+  - author: maleck13 · age: 0d · reviewers: coderabbitai, maleck13, philbrookes · last activity: 2026-12-02
+- [#102 design for templating policy](https://github.com/praxis-proxy/gateway-controller/pull/102) — design for templating policy
+  - author: maleck13 · age: 4d · reviewers: david-martin, maleck13, philbrookes · last activity: 2026-12-02
+- [#107 feat(mcp): add ConfigMap-backed discovery](https://github.com/praxis-proxy/gateway-controller/pull/107) — feat(mcp): add ConfigMap-backed discovery
+  - author: Patryk-Stefanski · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#105 Separate MCP provider registration from tool publication](https://github.com/praxis-proxy/gateway-controller/pull/105) — Separate MCP provider registration from tool publication
+  - author: david-martin · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#644 test(e2e): qualify regional policy across routing topologies](https://github.com/praxis-proxy/grid/pull/644) — test(e2e): qualify regional policy across routing topologies
+  - author: noalimoy · age: 1d · reviewers: coderabbitai, noalimoy · last activity: 2026-12-02
+- [#656 fix(swim): pack inventory frames within the SWIM payload budget](https://github.com/praxis-proxy/grid/pull/656) — fix(swim): pack inventory frames within the SWIM payload budget
+  - author: evacchi · age: 0d · reviewers: coderabbitai, evacchi, nerdalert · last activity: 2026-12-02
+- [#629 fix(operator): preserve provider admission across receiver restarts](https://github.com/praxis-proxy/grid/pull/629) — fix(operator): preserve provider admission across receiver restarts
+  - author: nerdalert · age: 10d · reviewers: coderabbitai, hexfusion, nerdalert · last activity: 2026-12-01
+- [#631 fix(operator): preserve provider batches within the signal relay budget](https://github.com/praxis-proxy/grid/pull/631) — fix(operator): preserve provider batches within the signal relay budget
+  - author: nerdalert · age: 10d · reviewers: coderabbitai, hexfusion, nerdalert · last activity: 2026-12-01
+- [#628 fix(gateway): keep soft-saturated sites in the routing draw](https://github.com/praxis-proxy/grid/pull/628) — fix(gateway): keep soft-saturated sites in the routing draw
+  - author: nerdalert · age: 10d · reviewers: coderabbitai, hexfusion, nerdalert · last activity: 2026-12-01
+- [#630 test(gateway): measure memory after repeated stream bursts](https://github.com/praxis-proxy/grid/pull/630) — test(gateway): measure memory after repeated stream bursts
+  - author: nerdalert · age: 10d · reviewers: coderabbitai, nerdalert · last activity: 2026-12-01
+- [#658 fix(operator): unify operator constants and annotation domain](https://github.com/praxis-proxy/grid/pull/658) — fix(operator): unify operator constants and annotation domain
+  - author: valeriiashapoval · age: 0d · reviewers: coderabbitai · last activity: 2026-12-01
+- [#396 docs(certificates): document ownership, validity, and rotation](https://github.com/praxis-proxy/grid/pull/396) — docs(certificates): document ownership, validity, and rotation
+  - author: hexfusion · age: 46d · reviewers: coderabbitai, redhat-chai-bot, shaneutt · last activity: 2026-11-06
+- [#520 build(fips): select Praxis policy features for FIPS gateway + chart: require FIPS mode for gateway](https://github.com/praxis-proxy/grid/pull/520) — build(fips): select Praxis policy features for FIPS gateway + chart: require FIPS mode for gateway
+  - author: evacchi · age: 28d · reviewers: coderabbitai, evacchi · last activity: 2026-11-06
+- [#450 feat(e2e): run the developer quickstart on a simulated llm-d stack](https://github.com/praxis-proxy/grid/pull/450) — feat(e2e): run the developer quickstart on a simulated llm-d stack
+  - author: hexfusion · age: 36d · reviewers: — · last activity: 2026-11-01
+- [#440 fix(operator,chart): say when a declared signals listener has nothing behind it](https://github.com/praxis-proxy/grid/pull/440) — fix(operator,chart): say when a declared signals listener has nothing behind it
+  - author: hexfusion · age: 36d · reviewers: coderabbitai, hexfusion · last activity: 2026-10-30
+- [#25 feat(monitoring): add optional PodMonitor and metrics policy](https://github.com/praxis-proxy/operator/pull/25) — feat(monitoring): add optional PodMonitor and metrics policy
+  - author: cooktheryan · age: 27d · reviewers: coderabbitai, cooktheryan · last activity: 2026-11-16
+- [#407 test(revocation): cover introspection through the reference host](https://github.com/praxis-proxy/policy/pull/407) — test(revocation): cover introspection through the reference host
+  - author: szedan-rh · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#338 fix(secrets): open file secrets beneath base_dir in one step](https://github.com/praxis-proxy/policy/pull/338) — fix(secrets): open file secrets beneath base_dir in one step
+  - author: NopeCharon · age: 19d · reviewers: NopeCharon, araujof, coderabbitai, terylt · last activity: 2026-12-02
+- [#358 ci: verify OCSF audit records with an independent verifier](https://github.com/praxis-proxy/policy/pull/358) — ci: verify OCSF audit records with an independent verifier
+  - author: astrogilda · age: 10d · reviewers: araujof, coderabbitai · last activity: 2026-12-02
+- [#405 feat(ratelimit/limitador): ratelimit.llm_input hook](https://github.com/praxis-proxy/policy/pull/405) — feat(ratelimit/limitador): ratelimit.llm_input hook
+  - author: eguzki · age: 0d · reviewers: araujof, coderabbitai · last activity: 2026-12-02
+- [#403 docs(basic): basic auth and worked example](https://github.com/praxis-proxy/policy/pull/403) — docs(basic): basic auth and worked example
+  - author: tedhabeck · age: 0d · reviewers: araujof, coderabbitai · last activity: 2026-12-02
+- [#401 feat!: run PolicyEngine without Tokio behind a tokio feature](https://github.com/praxis-proxy/policy/pull/401) — feat!: run PolicyEngine without Tokio behind a tokio feature
+  - author: szedan-rh · age: 0d · reviewers: coderabbitai · last activity: 2026-12-01
+- [#201 feat(apl): address one content part of a message instead of the whole thing proposal](https://github.com/praxis-proxy/policy/pull/201) — feat(apl): address one content part of a message instead of the whole thing proposal
+  - author: aviavissar · age: 49d · reviewers: araujof, coderabbitai, redhat-chai-bot · last activity: 2026-11-30
+- [#337 feat(identity-jwt): read the act claim into the delegation chain](https://github.com/praxis-proxy/policy/pull/337) — feat(identity-jwt): read the act claim into the delegation chain
+  - author: NopeCharon · age: 19d · reviewers: NopeCharon, araujof, coderabbitai, terylt · last activity: 2026-11-23
+- [#154 feat(builtins): add identity/forward_auth resolver (draft — open to reshaping as an api_key backend)](https://github.com/praxis-proxy/policy/pull/154) — feat(builtins): add identity/forward_auth resolver (draft — open to reshaping as an api_key backend)
+  - author: guicassolato · age: 61d · reviewers: coderabbitai, guicassolato, shaneutt · last activity: 2026-10-22
+
+## Roadmap issues
+
+- _None_
