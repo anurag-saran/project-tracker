@@ -1,0 +1,430 @@
+# openclaw pipeline — 2026-12-02
+
+_Generated 2026-12-02T10:16:56Z_
+
+## TL;DR for this month
+
+- 4 new RFC/proposal issue(s)
+- 198 significant open PR(s)
+- 7 ongoing RFC(s)
+
+## RFCs & proposals
+
+### New this period
+- [#204661 [Feature]: Make Talk settings show which mode and services are in use](https://github.com/openclaw/openclaw/issues/204661) — [Feature]: Make Talk settings show which mode and services are in use _(OPEN, heat=2)_
+- [#210216 [Feature]: Supervised stage/verify/activate with an exact package target and reviewed overlay](https://github.com/openclaw/openclaw/issues/210216) — [Feature]: Supervised stage/verify/activate with an exact package target and reviewed overlay _(OPEN, heat=2)_
+- [#204271 Click to dictate and hold for Talk in desktop chat](https://github.com/openclaw/openclaw/issues/204271) — Click to dictate and hold for Talk in desktop chat _(OPEN, heat=2)_
+- [#209692 [Feature]: Do not ask for node access on desktop app](https://github.com/openclaw/openclaw/issues/209692) — [Feature]: Do not ask for node access on desktop app _(CLOSED, heat=3)_
+
+### Ongoing
+- [#141064 [Feature]: Allow agents to wake up their own sessions in other Matrix rooms](https://github.com/openclaw/openclaw/issues/141064) — [Feature]: Allow agents to wake up their own sessions in other Matrix rooms _(OPEN, heat=2)_
+- [#138614 [Feature]:  iOS Chat: Support hardware keyboard Return/Cmd+Return to send message](https://github.com/openclaw/openclaw/issues/138614) — [Feature]:  iOS Chat: Support hardware keyboard Return/Cmd+Return to send message _(OPEN, heat=4)_
+- [#138923 [Feature]: Feature request: allow per-tool schema overrides for Tool Search](https://github.com/openclaw/openclaw/issues/138923) — [Feature]: Feature request: allow per-tool schema overrides for Tool Search _(OPEN, heat=2)_
+- [#138924 [Feature]:  Flatpak build ?](https://github.com/openclaw/openclaw/issues/138924) — [Feature]:  Flatpak build ? _(OPEN, heat=3)_
+- [#3064 perf: bound publisher profile, membership, and catalog reads](https://github.com/openclaw/clawhub/issues/3064) — perf: bound publisher profile, membership, and catalog reads _(OPEN, heat=3)_
+- [#3068 perf: measure and reduce the shared route entry bundle](https://github.com/openclaw/clawhub/issues/3068) — perf: measure and reduce the shared route entry bundle _(OPEN, heat=5)_
+- [#69 Lazaretto, a hosted scanner for agent skills](https://github.com/openclaw/clawscan/issues/69) — Lazaretto, a hosted scanner for agent skills _(OPEN, heat=3)_
+
+
+## Significant open PRs
+
+- [#210600 feat: support account-qualified command owners](https://github.com/openclaw/openclaw/pull/210600) — feat: support account-qualified command owners
+  - author: joshavant · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210682 ci: refresh measured test timings](https://github.com/openclaw/openclaw/pull/210682) — ci: refresh measured test timings
+  - author: openclaw-mantis · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210593 chore(release): close out 2026.12.1 on main](https://github.com/openclaw/openclaw/pull/210593) — chore(release): close out 2026.12.1 on main
+  - author: tideclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210667 feat(cli): agent --json carries a yielded turn's follow-up payloads](https://github.com/openclaw/openclaw/pull/210667) — feat(cli): agent --json carries a yielded turn's follow-up payloads
+  - author: obviyus · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209937 fix(ios): use one native empty state for offline and unavailable pages](https://github.com/openclaw/openclaw/pull/209937) — fix(ios): use one native empty state for offline and unavailable pages
+  - author: vyctorbrzezowski · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#209293 fix: archive cold session history on delete and remove owned files on reset](https://github.com/openclaw/openclaw/pull/209293) — fix: archive cold session history on delete and remove owned files on reset
+  - author: roboclaw-bot · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#210594 feat(ios): browse linked pull requests without leaving the chat sheet](https://github.com/openclaw/openclaw/pull/210594) — feat(ios): browse linked pull requests without leaving the chat sheet
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210408 fix(wear): resend or edit a message when delivery is uncertain](https://github.com/openclaw/openclaw/pull/210408) — fix(wear): resend or edit a message when delivery is uncertain
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210675 improve(ios): make plugins and skills easier to identify and manage](https://github.com/openclaw/openclaw/pull/210675) — improve(ios): make plugins and skills easier to identify and manage
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210598 fix: preserve expected access during recovery](https://github.com/openclaw/openclaw/pull/210598) — fix: preserve expected access during recovery
+  - author: joshavant · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210373 fix: stop Doctor warning about healthy npm plugins in mixed profiles](https://github.com/openclaw/openclaw/pull/210373) — fix: stop Doctor warning about healthy npm plugins in mixed profiles
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#206493 fix(voice-call): end the call when its STT session stops mid-call](https://github.com/openclaw/openclaw/pull/206493) — fix(voice-call): end the call when its STT session stops mid-call
+  - author: anmol0b · age: 5d · reviewers: — · last activity: 2026-12-02
+- [#210641 fix(acp): restore earlier chat when reopening an attached session](https://github.com/openclaw/openclaw/pull/210641) — fix(acp): restore earlier chat when reopening an attached session
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209389 fix: keep plugin reloads from timing out during background memory maintenance](https://github.com/openclaw/openclaw/pull/209389) — fix: keep plugin reloads from timing out during background memory maintenance
+  - author: mushuiyu886 · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#187371 feat: let plugins finalize streamed speech without provider-specific code](https://github.com/openclaw/openclaw/pull/187371) — feat: let plugins finalize streamed speech without provider-specific code
+  - author: lordratner · age: 34d · reviewers: — · last activity: 2026-12-02
+- [#186883 fix(memory-wiki): avoid diagnostic timeouts on large vaults](https://github.com/openclaw/openclaw/pull/186883) — fix(memory-wiki): avoid diagnostic timeouts on large vaults
+  - author: Baumus · age: 34d · reviewers: — · last activity: 2026-12-02
+- [#210499 fix: preserve Markdown characters in quoted chat selections](https://github.com/openclaw/openclaw/pull/210499) — fix: preserve Markdown characters in quoted chat selections
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#183266 feat(voice-call): add optional Telnyx noise suppression for inbound realtime calls](https://github.com/openclaw/openclaw/pull/183266) — feat(voice-call): add optional Telnyx noise suppression for inbound realtime calls
+  - author: vkang-us · age: 38d · reviewers: — · last activity: 2026-12-02
+- [#209979 fix(android): refresh older Claude Code chat messages in batches](https://github.com/openclaw/openclaw/pull/209979) — fix(android): refresh older Claude Code chat messages in batches
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#208840 fix(memory): backfill restored session messages only once](https://github.com/openclaw/openclaw/pull/208840) — fix(memory): backfill restored session messages only once
+  - author: roboclaw-bot · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#210252 feat: transcribe voice notes with Fish Audio](https://github.com/openclaw/openclaw/pull/210252) — feat: transcribe voice notes with Fish Audio
+  - author: Tosko4 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210228 fix(codex): let models Codex does not list run on vLLM and LiteLLM](https://github.com/openclaw/openclaw/pull/210228) — fix(codex): let models Codex does not list run on vLLM and LiteLLM
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209691 feat(skills): lint an agent’s installed skill references](https://github.com/openclaw/openclaw/pull/209691) — feat(skills): lint an agent’s installed skill references
+  - author: daniel-lxs · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#209950 ci: fail PRs that raise a schema reader floor](https://github.com/openclaw/openclaw/pull/209950) — ci: fail PRs that raise a schema reader floor
+  - author: obviyus · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210649 feat(ios): follow the active chat from the Dynamic Island and Lock Screen](https://github.com/openclaw/openclaw/pull/210649) — feat(ios): follow the active chat from the Dynamic Island and Lock Screen
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209876 fix: say which Codex quota ran out and when it resets](https://github.com/openclaw/openclaw/pull/209876) — fix: say which Codex quota ran out and when it resets
+  - author: stealthybear · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#192954 improve(test): cover installed update settlement failures](https://github.com/openclaw/openclaw/pull/192954) — improve(test): cover installed update settlement failures
+  - author: vincentkoc · age: 27d · reviewers: — · last activity: 2026-12-02
+- [#210637 feat(ios): simplify the suggestion sheet's actions](https://github.com/openclaw/openclaw/pull/210637) — feat(ios): simplify the suggestion sheet's actions
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210179 fix: stop stale Workboard checks from changing cards after a restart](https://github.com/openclaw/openclaw/pull/210179) — fix: stop stale Workboard checks from changing cards after a restart
+  - author: nickfast2025 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210018 fix: keep rejected Claude drafts out of chat history](https://github.com/openclaw/openclaw/pull/210018) — fix: keep rejected Claude drafts out of chat history
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210314 fix: stop chat search phrases from crossing images](https://github.com/openclaw/openclaw/pull/210314) — fix: stop chat search phrases from crossing images
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210545 fix(agents): name the stored reason when auth profiles are in cooldown (2026.12.2)](https://github.com/openclaw/openclaw/pull/210545) — fix(agents): name the stored reason when auth profiles are in cooldown (2026.12.2)
+  - author: obviyus · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#206520 build(deps): bump the actions group across 1 directory with 12 updates](https://github.com/openclaw/openclaw/pull/206520) — build(deps): bump the actions group across 1 directory with 12 updates
+  - author: dependabot · age: 5d · reviewers: — · last activity: 2026-12-02
+- [#203443 feat: let MCP servers use pre-registered OAuth clients](https://github.com/openclaw/openclaw/pull/203443) — feat: let MCP servers use pre-registered OAuth clients
+  - author: mnowrot · age: 10d · reviewers: — · last activity: 2026-12-02
+- [#209328 fix(memory): keep recalled untrusted notes out of trusted memory](https://github.com/openclaw/openclaw/pull/209328) — fix(memory): keep recalled untrusted notes out of trusted memory
+  - author: roboclaw-bot · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#208488 improve: reply faster in long chats that reset daily](https://github.com/openclaw/openclaw/pull/208488) — improve: reply faster in long chats that reset daily
+  - author: sukhdeepjohar · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#198092 fix(auto-reply): explicitly separate recent history from the current request](https://github.com/openclaw/openclaw/pull/198092) — fix(auto-reply): explicitly separate recent history from the current request
+  - author: lastguru-net · age: 19d · reviewers: — · last activity: 2026-12-02
+- [#210626 test(release): validate release-aware first-hop upgrades](https://github.com/openclaw/openclaw/pull/210626) — test(release): validate release-aware first-hop upgrades
+  - author: tideclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#204007 chore(deps): bump the android-deps group across 1 directory with 20 updates](https://github.com/openclaw/openclaw/pull/204007) — chore(deps): bump the android-deps group across 1 directory with 20 updates
+  - author: dependabot · age: 9d · reviewers: — · last activity: 2026-12-02
+- [#210470 fix(qa): measure token efficiency with configured runtimes](https://github.com/openclaw/openclaw/pull/210470) — fix(qa): measure token efficiency with configured runtimes
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210552 feat(ios): share a chat and invite people from the header](https://github.com/openclaw/openclaw/pull/210552) — feat(ios): share a chat and invite people from the header
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#205731 feat: add opt-in Google Antigravity support](https://github.com/openclaw/openclaw/pull/205731) — feat: add opt-in Google Antigravity support
+  - author: roboclaw-bot · age: 6d · reviewers: github-advanced-security · last activity: 2026-12-02
+- [#209905 feat(ios): pull past the end of a chat to open Sessions](https://github.com/openclaw/openclaw/pull/209905) — feat(ios): pull past the end of a chat to open Sessions
+  - author: vyctorbrzezowski · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#210422 feat(ios): show who wrote each message in shared chats](https://github.com/openclaw/openclaw/pull/210422) — feat(ios): show who wrote each message in shared chats
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210441 fix: stop a finished background command from sending the answer twice](https://github.com/openclaw/openclaw/pull/210441) — fix: stop a finished background command from sending the answer twice
+  - author: brandon-julio-t · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210526 fix(harness): surface disabled native agent recovery notice in chat failures](https://github.com/openclaw/openclaw/pull/210526) — fix(harness): surface disabled native agent recovery notice in chat failures
+  - author: thomsjack · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210438 feat(ios): show when someone's suggestion waits for the owner](https://github.com/openclaw/openclaw/pull/210438) — feat(ios): show when someone's suggestion waits for the owner
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210557 feat(ios): show when your turn waits for the session creator's approval](https://github.com/openclaw/openclaw/pull/210557) — feat(ios): show when your turn waits for the session creator's approval
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209868 fix: keep images available on later turns when a session runs in a worktree](https://github.com/openclaw/openclaw/pull/209868) — fix: keep images available on later turns when a session runs in a worktree
+  - author: scribe-dandelion-cult · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#210486 fix(yield): count a same-attempt armed exec wake as continuation evidence](https://github.com/openclaw/openclaw/pull/210486) — fix(yield): count a same-attempt armed exec wake as continuation evidence
+  - author: amittell · age: 0d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#210564 fix(macos): ask for Local Network and notifications only when they are needed](https://github.com/openclaw/openclaw/pull/210564) — fix(macos): ask for Local Network and notifications only when they are needed
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210556 feat: finish Google AI Ultra sign-in from the phone apps without a paste](https://github.com/openclaw/openclaw/pull/210556) — feat: finish Google AI Ultra sign-in from the phone apps without a paste
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210550 fix: stop Gemini Live Talk from answering ahead of a forced agent consult or running it twice](https://github.com/openclaw/openclaw/pull/210550) — fix: stop Gemini Live Talk from answering ahead of a forced agent consult or running it twice
+  - author: mcdax · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210294 chore: remove source and test line-count limits](https://github.com/openclaw/openclaw/pull/210294) — chore: remove source and test line-count limits
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210566 fix(gateway): let agents read documents shared by paired devices](https://github.com/openclaw/openclaw/pull/210566) — fix(gateway): let agents read documents shared by paired devices
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210166 fix: show saved MCP sign-ins in Settings](https://github.com/openclaw/openclaw/pull/210166) — fix: show saved MCP sign-ins in Settings
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#208849 fix(knowledge): distinguish new saves from redelivered tool calls](https://github.com/openclaw/openclaw/pull/208849) — fix(knowledge): distinguish new saves from redelivered tool calls
+  - author: daniel-lxs · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#209103 fix: load less code when opening Chat or New Session](https://github.com/openclaw/openclaw/pull/209103) — fix: load less code when opening Chat or New Session
+  - author: roboclaw-bot · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#210138 feat: prepare personal PRs with optional conversational publishing](https://github.com/openclaw/openclaw/pull/210138) — feat: prepare personal PRs with optional conversational publishing
+  - author: rabsef-bicrym · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210111 fix(ui,gateway): suppress command interpretation for widget-prompt provenance](https://github.com/openclaw/openclaw/pull/210111) — fix(ui,gateway): suppress command interpretation for widget-prompt provenance
+  - author: eleqtrizit · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210432 feat(ios): open the people in a shared chat from its header](https://github.com/openclaw/openclaw/pull/210432) — feat(ios): open the people in a shared chat from its header
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210108 fix: explain when Chat saves an image without analyzing it](https://github.com/openclaw/openclaw/pull/210108) — fix: explain when Chat saves an image without analyzing it
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209842 fix(memory): preserve network provenance on subagent results](https://github.com/openclaw/openclaw/pull/209842) — fix(memory): preserve network provenance on subagent results
+  - author: daniel-lxs · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#204114 improve: set up WhatsApp with one question and a QR that links on its own](https://github.com/openclaw/openclaw/pull/204114) — improve: set up WhatsApp with one question and a QR that links on its own
+  - author: vyctorbrzezowski · age: 8d · reviewers: — · last activity: 2026-12-02
+- [#210426 feat(ios): show who is typing in shared chats](https://github.com/openclaw/openclaw/pull/210426) — feat(ios): show who is typing in shared chats
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210421 feat(ios): say which chat you have open and read who else has it open](https://github.com/openclaw/openclaw/pull/210421) — feat(ios): say which chat you have open and read who else has it open
+  - author: vyctorbrzezowski · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210360 fix(cron): expose automation run execution budget to Codex watchdog](https://github.com/openclaw/openclaw/pull/210360) — fix(cron): expose automation run execution budget to Codex watchdog
+  - author: wangmiao0668000666 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210511 feat: let users reset Codex limits with an earned credit](https://github.com/openclaw/openclaw/pull/210511) — feat: let users reset Codex limits with an earned credit
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#205126 fix(cron): filter completed silent cron-based heartbeat spans](https://github.com/openclaw/openclaw/pull/205126) — fix(cron): filter completed silent cron-based heartbeat spans
+  - author: lester076 · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#138596 fix(gateway): let delegated OpenClaw changes work from CLI-backend agents](https://github.com/openclaw/openclaw/pull/138596) — fix(gateway): let delegated OpenClaw changes work from CLI-backend agents
+  - author: shad0wca7 · age: 88d · reviewers: — · last activity: 2026-12-02
+- [#206376 fix: keep replying after an idle or daily reset once a background result was placed](https://github.com/openclaw/openclaw/pull/206376) — fix: keep replying after an idle or daily reset once a background result was placed
+  - author: kitiyeung · age: 5d · reviewers: — · last activity: 2026-12-02
+- [#191610 fix(android): show Gateway-owned pending inputs and recover sends by receipt](https://github.com/openclaw/openclaw/pull/191610) — fix(android): show Gateway-owned pending inputs and recover sends by receipt
+  - author: saariuslystoned · age: 29d · reviewers: Yigtwxx · last activity: 2026-12-02
+- [#183395 feat(ui): render inline widgets during generation](https://github.com/openclaw/openclaw/pull/183395) — feat(ui): render inline widgets during generation
+  - author: vyctorbrzezowski · age: 38d · reviewers: — · last activity: 2026-12-02
+- [#187360 fix: show provider usage for model API key SecretRefs](https://github.com/openclaw/openclaw/pull/187360) — fix: show provider usage for model API key SecretRefs
+  - author: wyf027 · age: 34d · reviewers: — · last activity: 2026-12-02
+- [#204379 feat: support host-managed sessions_spawn attachments](https://github.com/openclaw/openclaw/pull/204379) — feat: support host-managed sessions_spawn attachments
+  - author: caseyjkey · age: 8d · reviewers: — · last activity: 2026-12-02
+- [#200486 fix(crabbox): recover interrupted staging after a host reboot](https://github.com/openclaw/openclaw/pull/200486) — fix(crabbox): recover interrupted staging after a host reboot
+  - author: vincentkoc · age: 15d · reviewers: — · last activity: 2026-12-02
+- [#207318 Worktrees: show the owning session name](https://github.com/openclaw/openclaw/pull/207318) — Worktrees: show the owning session name
+  - author: vyctorbrzezowski · age: 4d · reviewers: — · last activity: 2026-12-02
+- [#195378 fix(gateway): parent prompt cache misses when a subagent settles](https://github.com/openclaw/openclaw/pull/195378) — fix(gateway): parent prompt cache misses when a subagent settles
+  - author: AmoghAtreya · age: 23d · reviewers: — · last activity: 2026-12-02
+- [#210435 feat: let plugins preview more files in the Files pane](https://github.com/openclaw/openclaw/pull/210435) — feat: let plugins preview more files in the Files pane
+  - author: jjjhenriksen · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#186052 feat(ui): show a Guest badge on people's activity cards](https://github.com/openclaw/openclaw/pull/186052) — feat(ui): show a Guest badge on people's activity cards
+  - author: vyctorbrzezowski · age: 35d · reviewers: — · last activity: 2026-12-02
+- [#210057 fix: stop stale attachment drafts from sending twice across tabs](https://github.com/openclaw/openclaw/pull/210057) — fix: stop stale attachment drafts from sending twice across tabs
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209714 fix: reopen conversation workspaces after their registry record goes missing](https://github.com/openclaw/openclaw/pull/209714) — fix: reopen conversation workspaces after their registry record goes missing
+  - author: vyctorbrzezowski · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#210045 fix: keep installed skill details visible after palette selection](https://github.com/openclaw/openclaw/pull/210045) — fix: keep installed skill details visible after palette selection
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#208862 fix: preserve event date precision in Knowledge claims](https://github.com/openclaw/openclaw/pull/208862) — fix: preserve event date precision in Knowledge claims
+  - author: daniel-lxs · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#210407 fix: let Windows recovery identify database maintenance blocks](https://github.com/openclaw/openclaw/pull/210407) — fix: let Windows recovery identify database maintenance blocks
+  - author: bkudiess · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#170859 feat(notifications): add opt-in answer and question previews](https://github.com/openclaw/openclaw/pull/170859) — feat(notifications): add opt-in answer and question previews
+  - author: totocaster · age: 50d · reviewers: — · last activity: 2026-12-02
+- [#210387 improve: show local model runtimes alongside remote providers in Settings](https://github.com/openclaw/openclaw/pull/210387) — improve: show local model runtimes alongside remote providers in Settings
+  - author: DonnieFi · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210040 feat(ui): choose how the chat composer microphone works](https://github.com/openclaw/openclaw/pull/210040) — feat(ui): choose how the chat composer microphone works
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210034 fix: keep template details visible while the release loads](https://github.com/openclaw/openclaw/pull/210034) — fix: keep template details visible while the release loads
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209665 fix: require Node versions that can reopen SQLite databases with a mapped WAL index](https://github.com/openclaw/openclaw/pull/209665) — fix: require Node versions that can reopen SQLite databases with a mapped WAL index
+  - author: roboclaw-bot · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#148176 feat(feishu): adopt the shared progress-draft compositor on the streaming card](https://github.com/openclaw/openclaw/pull/148176) — feat(feishu): adopt the shared progress-draft compositor on the streaming card
+  - author: Decent9967 · age: 78d · reviewers: — · last activity: 2026-12-02
+- [#209695 fix(agents): mark provider-side web search results as network content](https://github.com/openclaw/openclaw/pull/209695) — fix(agents): mark provider-side web search results as network content
+  - author: jmao0001 · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#209995 fix: keep Telegram /models edits readable when rich messages are enabled](https://github.com/openclaw/openclaw/pull/209995) — fix: keep Telegram /models edits readable when rich messages are enabled
+  - author: Satoshi-Kusumoto · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#205053 fix(gateway): avoid an extra SQLite worker during lean startup](https://github.com/openclaw/openclaw/pull/205053) — fix(gateway): avoid an extra SQLite worker during lean startup
+  - author: vincentkoc · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#205181 fix: download images from quoted Feishu messages](https://github.com/openclaw/openclaw/pull/205181) — fix: download images from quoted Feishu messages
+  - author: danielzhou82 · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#210396 fix(release): waive failed FRV work without rerunning validation](https://github.com/openclaw/openclaw/pull/210396) — fix(release): waive failed FRV work without rerunning validation
+  - author: tideclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#163267 feat(sessions): allow same-channel thread recall without agent-wide visibility](https://github.com/openclaw/openclaw/pull/163267) — feat(sessions): allow same-channel thread recall without agent-wide visibility
+  - author: shannon0430 · age: 61d · reviewers: — · last activity: 2026-12-02
+- [#203830 feat: let agents answer questions about OpenClaw itself](https://github.com/openclaw/openclaw/pull/203830) — feat: let agents answer questions about OpenClaw itself
+  - author: roboclaw-bot · age: 9d · reviewers: — · last activity: 2026-12-02
+- [#177555 fix(slack): stop untagged bot loops with opt-in explicit mentions](https://github.com/openclaw/openclaw/pull/177555) — fix(slack): stop untagged bot loops with opt-in explicit mentions
+  - author: shannon0430 · age: 43d · reviewers: — · last activity: 2026-12-02
+- [#209898 fix: keep plugin IDs stable when compiled entries are renamed](https://github.com/openclaw/openclaw/pull/209898) — fix: keep plugin IDs stable when compiled entries are renamed
+  - author: daniel-lxs · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#127770 feat(pdf): add explicit OpenAI native document opt-in](https://github.com/openclaw/openclaw/pull/127770) — feat(pdf): add explicit OpenAI native document opt-in
+  - author: shannon0430 · age: 102d · reviewers: — · last activity: 2026-12-02
+- [#210282 improve: use less memory on small Gateways by sharing one worker thread for core reads](https://github.com/openclaw/openclaw/pull/210282) — improve: use less memory on small Gateways by sharing one worker thread for core reads
+  - author: jalehman · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210284 improve(ui): attach items from apps through the chat + menu](https://github.com/openclaw/openclaw/pull/210284) — improve(ui): attach items from apps through the chat + menu
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209957 fix: remove the extra gap to the right of Send in mobile chat](https://github.com/openclaw/openclaw/pull/209957) — fix: remove the extra gap to the right of Send in mobile chat
+  - author: roboclaw-bot · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209955 fix(config,ui): show accurate default-on settings, one-click Reset, bounded numeric steppers, and intact help summaries](https://github.com/openclaw/openclaw/pull/209955) — fix(config,ui): show accurate default-on settings, one-click Reset, bounded numeric steppers, and intact help summaries
+  - author: Ynsszr · age: 0d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#209954 feat(control-ui): atomic secrets import preview and standalone allowed-hosts editing](https://github.com/openclaw/openclaw/pull/209954) — feat(control-ui): atomic secrets import preview and standalone allowed-hosts editing
+  - author: Ynsszr · age: 0d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#203841 fix(agents): release deleted agents’ catalog contexts](https://github.com/openclaw/openclaw/pull/203841) — fix(agents): release deleted agents’ catalog contexts
+  - author: vincentkoc · age: 9d · reviewers: — · last activity: 2026-12-02
+- [#201941 feat: add llmman to the Models account picker](https://github.com/openclaw/openclaw/pull/201941) — feat: add llmman to the Models account picker
+  - author: ericcurtin · age: 12d · reviewers: — · last activity: 2026-12-02
+- [#165040 fix: show native notification settings in the iOS app](https://github.com/openclaw/openclaw/pull/165040) — fix: show native notification settings in the iOS app
+  - author: er-s-an · age: 58d · reviewers: — · last activity: 2026-12-02
+- [#209641 feat: let each sidebar session group load its own older sessions](https://github.com/openclaw/openclaw/pull/209641) — feat: let each sidebar session group load its own older sessions
+  - author: daniel-lxs · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#197572 feat(rapid-mlx): support local chat and memory embeddings](https://github.com/openclaw/openclaw/pull/197572) — feat(rapid-mlx): support local chat and memory embeddings
+  - author: raullenchai · age: 20d · reviewers: — · last activity: 2026-12-02
+- [#210283 fix: restore the managed Gateway after a Windows npm upgrade](https://github.com/openclaw/openclaw/pull/210283) — fix: restore the managed Gateway after a Windows npm upgrade
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#201971 fix(ui): keep chat responsive while tool renderers load](https://github.com/openclaw/openclaw/pull/201971) — fix(ui): keep chat responsive while tool renderers load
+  - author: vincentkoc · age: 12d · reviewers: — · last activity: 2026-12-02
+- [#204986 fix: keep automations running on the configured key after automatic account removal](https://github.com/openclaw/openclaw/pull/204986) — fix: keep automations running on the configured key after automatic account removal
+  - author: steipete · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#209822 fix: keep local Codex authorization refusals from cooling down shared OpenAI profiles](https://github.com/openclaw/openclaw/pull/209822) — fix: keep local Codex authorization refusals from cooling down shared OpenAI profiles
+  - author: mushuiyu886 · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#192521 feat(ios): filter sessions by attention and work](https://github.com/openclaw/openclaw/pull/192521) — feat(ios): filter sessions by attention and work
+  - author: brianmcguire · age: 28d · reviewers: — · last activity: 2026-12-02
+- [#207976 fix: let a fallback model finish after a browser page read](https://github.com/openclaw/openclaw/pull/207976) — fix: let a fallback model finish after a browser page read
+  - author: daniel-lxs · age: 3d · reviewers: — · last activity: 2026-12-02
+- [#204977 fix: keep gateway responsive during async provider discovery](https://github.com/openclaw/openclaw/pull/204977) — fix: keep gateway responsive during async provider discovery
+  - author: n572770 · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#210187 fix: keep Skill Workshop reviews when a later reply changes](https://github.com/openclaw/openclaw/pull/210187) — fix: keep Skill Workshop reviews when a later reply changes
+  - author: daniel-lxs · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#210125 fix: limit repeated actions by opted-in tools during agent retry loops](https://github.com/openclaw/openclaw/pull/210125) — fix: limit repeated actions by opted-in tools during agent retry loops
+  - author: rogerallen1 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#209915 feat(control-ui): support host-injected plugin distributions and isolate asset loader](https://github.com/openclaw/openclaw/pull/209915) — feat(control-ui): support host-injected plugin distributions and isolate asset loader
+  - author: Ynsszr · age: 1d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-01
+- [#200177 fix(msteams): replies with lists, headings, or tables post twice in personal chats](https://github.com/openclaw/openclaw/pull/200177) — fix(msteams): replies with lists, headings, or tables post twice in personal chats
+  - author: ahamilton454 · age: 15d · reviewers: — · last activity: 2026-12-01
+- [#208666 fix: let proxy run capture guarded model requests](https://github.com/openclaw/openclaw/pull/208666) — fix: let proxy run capture guarded model requests
+  - author: roboclaw-bot · age: 2d · reviewers: — · last activity: 2026-12-01
+- [#209900 fix: keep long shell commands running instead of stalling the turn](https://github.com/openclaw/openclaw/pull/209900) — fix: keep long shell commands running instead of stalling the turn
+  - author: vyctorbrzezowski · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#202974 fix: keep automations running when Doctor moves shared accounts](https://github.com/openclaw/openclaw/pull/202974) — fix: keep automations running when Doctor moves shared accounts
+  - author: roboclaw-bot · age: 11d · reviewers: — · last activity: 2026-12-01
+- [#209600 feat: let plugins tell which agent turns a durable context engine will commit](https://github.com/openclaw/openclaw/pull/209600) — feat: let plugins tell which agent turns a durable context engine will commit
+  - author: vernmic · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#196906 feat: cancel an A2A task without stopping neighboring work](https://github.com/openclaw/openclaw/pull/196906) — feat: cancel an A2A task without stopping neighboring work
+  - author: acedatacloud-dev · age: 21d · reviewers: — · last activity: 2026-12-01
+- [#196903 feat: stream native A2A task progress with reconnect support](https://github.com/openclaw/openclaw/pull/196903) — feat: stream native A2A task progress with reconnect support
+  - author: acedatacloud-dev · age: 21d · reviewers: — · last activity: 2026-12-01
+- [#196830 feat(workboard): per-board visible statuses, labels and order for Cards boards](https://github.com/openclaw/openclaw/pull/196830) — feat(workboard): per-board visible statuses, labels and order for Cards boards
+  - author: gisk0 · age: 21d · reviewers: chatgpt-codex-connector · last activity: 2026-12-01
+- [#209119 fix: keep healthy fallback models available after a model cooldown](https://github.com/openclaw/openclaw/pull/209119) — fix: keep healthy fallback models available after a model cooldown
+  - author: fuller-stack-dev · age: 2d · reviewers: — · last activity: 2026-12-01
+- [#196170 fix: plugin before_agent_finalize check is skipped when a tool turn ends without an answer](https://github.com/openclaw/openclaw/pull/196170) — fix: plugin before_agent_finalize check is skipped when a tool turn ends without an answer
+  - author: Ciltress · age: 22d · reviewers: — · last activity: 2026-12-01
+- [#196145 feat(channels): notify on terminal disconnect via --fail-on-unhealthy exit code](https://github.com/openclaw/openclaw/pull/196145) — feat(channels): notify on terminal disconnect via --fail-on-unhealthy exit code
+  - author: aniruddhaadak80 · age: 22d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-01
+- [#210162 fix(status): keep another account's systemd unit diagnostic-only](https://github.com/openclaw/openclaw/pull/210162) — fix(status): keep another account's systemd unit diagnostic-only
+  - author: eleqtrizit · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#202421 fix(database): preserve PostgreSQL session reads and worker commit progress](https://github.com/openclaw/openclaw/pull/202421) — fix(database): preserve PostgreSQL session reads and worker commit progress
+  - author: vincentkoc · age: 11d · reviewers: — · last activity: 2026-12-01
+- [#207552 fix: complete worker tool turns and exec approvals when providers emit long tool-call IDs](https://github.com/openclaw/openclaw/pull/207552) — fix: complete worker tool turns and exec approvals when providers emit long tool-call IDs
+  - author: marcosav · age: 3d · reviewers: — · last activity: 2026-12-01
+- [#209330 improve(ci): avoid unrelated tests for transcript reports](https://github.com/openclaw/openclaw/pull/209330) — improve(ci): avoid unrelated tests for transcript reports
+  - author: vincentkoc · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#141004 feat(audit): record observed runtime skill usage](https://github.com/openclaw/openclaw/pull/141004) — feat(audit): record observed runtime skill usage
+  - author: wiecon-dev · age: 86d · reviewers: — · last activity: 2026-12-01
+- [#198867 feat: support mobile desktop handoffs for blocked tasks](https://github.com/openclaw/openclaw/pull/198867) — feat: support mobile desktop handoffs for blocked tasks
+  - author: roboclaw-bot · age: 17d · reviewers: — · last activity: 2026-12-01
+- [#195421 fix(ui): collapsed sidebar keeps polling session catalogs](https://github.com/openclaw/openclaw/pull/195421) — fix(ui): collapsed sidebar keeps polling session catalogs
+  - author: Grynn · age: 23d · reviewers: — · last activity: 2026-12-01
+- [#191118 fix(matrix): expand access groups in DM and room allowlists](https://github.com/openclaw/openclaw/pull/191118) — fix(matrix): expand access groups in DM and room allowlists
+  - author: wr-web · age: 29d · reviewers: — · last activity: 2026-12-01
+- [#209067 fix: restore configured provider models in the picker after a restart](https://github.com/openclaw/openclaw/pull/209067) — fix: restore configured provider models in the picker after a restart
+  - author: roboclaw-bot · age: 2d · reviewers: — · last activity: 2026-12-01
+- [#199006 fix(pr): retain equivalent reviewed workflows for baseline proof](https://github.com/openclaw/openclaw/pull/199006) — fix(pr): retain equivalent reviewed workflows for baseline proof
+  - author: vincentkoc · age: 17d · reviewers: — · last activity: 2026-12-01
+- [#166702 fix(message): CLI agents' named-channel sends lose the current thread/topic](https://github.com/openclaw/openclaw/pull/166702) — fix(message): CLI agents' named-channel sends lose the current thread/topic
+  - author: FtlC-ian · age: 55d · reviewers: — · last activity: 2026-12-01
+- [#204788 fix(sqlite): retain raced admission descriptors until owner retirement](https://github.com/openclaw/openclaw/pull/204788) — fix(sqlite): retain raced admission descriptors until owner retirement
+  - author: vincentkoc · age: 7d · reviewers: — · last activity: 2026-12-01
+- [#194794 feat(cron): make automation inspect links configurable](https://github.com/openclaw/openclaw/pull/194794) — feat(cron): make automation inspect links configurable
+  - author: albertominetti · age: 24d · reviewers: — · last activity: 2026-12-01
+- [#192576 fix(bedrock): scheduled automations are refused on AWS SDK credential-chain routes](https://github.com/openclaw/openclaw/pull/192576) — fix(bedrock): scheduled automations are refused on AWS SDK credential-chain routes
+  - author: yubingjiaocn · age: 28d · reviewers: — · last activity: 2026-12-01
+- [#187440 fix: bound reloadable chat history](https://github.com/openclaw/openclaw/pull/187440) — fix: bound reloadable chat history
+  - author: vincentkoc · age: 34d · reviewers: — · last activity: 2026-12-01
+- [#192955 fix(gateway): distinguish workflow policy refusal from GitHub rejection](https://github.com/openclaw/openclaw/pull/192955) — fix(gateway): distinguish workflow policy refusal from GitHub rejection
+  - author: MertBasar0 · age: 27d · reviewers: — · last activity: 2026-12-01
+- [#206714 feat: search images and voice notes in memory with local EmbeddingGemma 2 on Ollama and oMLX](https://github.com/openclaw/openclaw/pull/206714) — feat: search images and voice notes in memory with local EmbeddingGemma 2 on Ollama and oMLX
+  - author: roboclaw-bot · age: 4d · reviewers: — · last activity: 2026-12-01
+- [#195343 fix(cli): parallel source checkout rebuilds time out on the profile service lock](https://github.com/openclaw/openclaw/pull/195343) — fix(cli): parallel source checkout rebuilds time out on the profile service lock
+  - author: LiuwqGit · age: 23d · reviewers: — · last activity: 2026-12-01
+- [#194746 feat(llama-cpp): deploy local OCR and vision on Apple Silicon](https://github.com/openclaw/openclaw/pull/194746) — feat(llama-cpp): deploy local OCR and vision on Apple Silicon
+  - author: lichengcheng2009 · age: 24d · reviewers: — · last activity: 2026-12-01
+- [#209788 fix: keep installed plugin details visible when opened from search](https://github.com/openclaw/openclaw/pull/209788) — fix: keep installed plugin details visible when opened from search
+  - author: roboclaw-bot · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#194471 feat: add HeyGen Voice speech provider](https://github.com/openclaw/openclaw/pull/194471) — feat: add HeyGen Voice speech provider
+  - author: spro-heygen · age: 25d · reviewers: — · last activity: 2026-12-01
+- [#194110 feat(android): add long-press session actions](https://github.com/openclaw/openclaw/pull/194110) — feat(android): add long-press session actions
+  - author: DonnieFi · age: 25d · reviewers: — · last activity: 2026-12-01
+- [#184 feat: run Gateway session verification](https://github.com/openclaw/Kova/pull/184) — feat: run Gateway session verification
+  - author: shakkernerd · age: 48d · reviewers: — · last activity: 2026-11-19
+- [#187 feat: run nine verification helper entries](https://github.com/openclaw/Kova/pull/187) — feat: run nine verification helper entries
+  - author: shakkernerd · age: 48d · reviewers: — · last activity: 2026-11-02
+- [#186 feat: run Control UI verification flows](https://github.com/openclaw/Kova/pull/186) — feat: run Control UI verification flows
+  - author: shakkernerd · age: 48d · reviewers: — · last activity: 2026-11-02
+- [#180 feat: record verification plans across isolated OpenClaw copies](https://github.com/openclaw/Kova/pull/180) — feat: record verification plans across isolated OpenClaw copies
+  - author: shakkernerd · age: 48d · reviewers: vincentkoc · last activity: 2026-11-02
+- [#183 feat: compare recorded OpenClaw changes](https://github.com/openclaw/Kova/pull/183) — feat: compare recorded OpenClaw changes
+  - author: shakkernerd · age: 48d · reviewers: — · last activity: 2026-11-02
+- [#177 feat: assemble verification plans for OpenClaw changes](https://github.com/openclaw/Kova/pull/177) — feat: assemble verification plans for OpenClaw changes
+  - author: shakkernerd · age: 49d · reviewers: — · last activity: 2026-11-02
+- [#173 feat: add the config area input file and template for kova verify](https://github.com/openclaw/Kova/pull/173) — feat: add the config area input file and template for kova verify
+  - author: shakkernerd · age: 49d · reviewers: — · last activity: 2026-11-02
+- [#190 feat: support session verification lifecycle and activity checks](https://github.com/openclaw/Kova/pull/190) — feat: support session verification lifecycle and activity checks
+  - author: shakkernerd · age: 48d · reviewers: — · last activity: 2026-11-01
+- [#1153 fix(applications): retain unresolved selector contenders](https://github.com/openclaw/Peekaboo/pull/1153) — fix(applications): retain unresolved selector contenders
+  - author: vincentkoc · age: 37d · reviewers: — · last activity: 2026-10-27
+- [#125 fix: send realtime client events as flat API objects](https://github.com/openclaw/Tachikoma/pull/125) — fix: send realtime client events as flat API objects
+  - author: SebTardif · age: 8d · reviewers: — · last activity: 2026-11-23
+- [#56 chore(sync): merge upstream WebKit for Bun 1.4.6](https://github.com/openclaw/WebKit/pull/56) — chore(sync): merge upstream WebKit for Bun 1.4.6
+  - author: vincentkoc · age: 12d · reviewers: — · last activity: 2026-11-20
+- [#35 fix(security): refresh vendored incident trust inputs](https://github.com/openclaw/WebKit/pull/35) — fix(security): refresh vendored incident trust inputs
+  - author: joshavant · age: 41d · reviewers: — · last activity: 2026-11-02
+- [#1064 build(deps-dev): bump the development group across 1 directory with 10 updates](https://github.com/openclaw/acpx/pull/1064) — build(deps-dev): bump the development group across 1 directory with 10 updates
+  - author: dependabot · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#1050 feat(cli): let configured agents run with their own environment instead of the caller's](https://github.com/openclaw/acpx/pull/1050) — feat(cli): let configured agents run with their own environment instead of the caller's
+  - author: hudson-ai · age: 8d · reviewers: — · last activity: 2026-11-30
+- [#1038 fix(cli): preserve opaque ACP config values across queue owner versions](https://github.com/openclaw/acpx/pull/1038) — fix(cli): preserve opaque ACP config values across queue owner versions
+  - author: Footloose9 · age: 13d · reviewers: — · last activity: 2026-11-19
+- [#1026 feat(runtime): reuse one connection for dependent session controls](https://github.com/openclaw/acpx/pull/1026) — feat(runtime): reuse one connection for dependent session controls
+  - author: taras · age: 18d · reviewers: — · last activity: 2026-11-14
+- [#1023 feat(runtime): support explicit Antigravity question callbacks](https://github.com/openclaw/acpx/pull/1023) — feat(runtime): support explicit Antigravity question callbacks
+  - author: MaktubCN · age: 18d · reviewers: — · last activity: 2026-11-13
+- [#1010 feat: receive ACP session-compaction updates](https://github.com/openclaw/acpx/pull/1010) — feat: receive ACP session-compaction updates
+  - author: szavadsky · age: 21d · reviewers: — · last activity: 2026-11-10
+- [#390 fix(autoreview): review bounded committed SQL gzip artifacts](https://github.com/openclaw/agent-skills/pull/390) — fix(autoreview): review bounded committed SQL gzip artifacts
+  - author: r-wa · age: 20d · reviewers: — · last activity: 2026-11-11
+- [#371 Publish exported Grok Bot transcripts through Beam.](https://github.com/openclaw/agent-skills/pull/371) — Publish exported Grok Bot transcripts through Beam.
+  - author: Hewlbern · age: 22d · reviewers: — · last activity: 2026-11-09
+- [#357 Support pinned external source context in autoreview](https://github.com/openclaw/agent-skills/pull/357) — Support pinned external source context in autoreview
+  - author: freeqaz-openai · age: 27d · reviewers: — · last activity: 2026-11-04
+- [#360 feat(autoreview): stage frozen source files for Codex reviews](https://github.com/openclaw/agent-skills/pull/360) — feat(autoreview): stage frozen source files for Codex reviews
+  - author: elijahmuraoka · age: 27d · reviewers: — · last activity: 2026-11-04
+- [#222 chore(sync): merge upstream Bun development history](https://github.com/openclaw/bun/pull/222) — chore(sync): merge upstream Bun development history
+  - author: vincentkoc · age: 12d · reviewers: — · last activity: 2026-11-20
+- [#22 fix(ci): publish catalogs through guarded pull requests](https://github.com/openclaw/catalog/pull/22) — fix(ci): publish catalogs through guarded pull requests
+  - author: vincentkoc · age: 10d · reviewers: — · last activity: 2026-11-21
+- [#8 feat(catalog): host typed decision catalog v3](https://github.com/openclaw/catalog/pull/8) — feat(catalog): host typed decision catalog v3
+  - author: roboclaw-bot · age: 68d · reviewers: — · last activity: 2026-11-14
+- [#38 perf: add OpenClaw mock-deep-profile report](https://github.com/openclaw/clawgrit-reports/pull/38) — perf: add OpenClaw mock-deep-profile report
+  - author: clawsweeper · age: 2d · reviewers: — · last activity: 2026-11-30
+- [#35 perf: add OpenClaw mock-deep-profile report](https://github.com/openclaw/clawgrit-reports/pull/35) — perf: add OpenClaw mock-deep-profile report
+  - author: clawsweeper · age: 3d · reviewers: — · last activity: 2026-11-29
+- [#26 perf: add OpenClaw mock-deep-profile report](https://github.com/openclaw/clawgrit-reports/pull/26) — perf: add OpenClaw mock-deep-profile report
+  - author: clawsweeper · age: 6d · reviewers: — · last activity: 2026-11-26
+- [#20 perf: add OpenClaw live-openai-candidate report](https://github.com/openclaw/clawgrit-reports/pull/20) — perf: add OpenClaw live-openai-candidate report
+  - author: clawsweeper · age: 8d · reviewers: — · last activity: 2026-11-24
+- [#13 perf: add OpenClaw mock-provider report](https://github.com/openclaw/clawgrit-reports/pull/13) — perf: add OpenClaw mock-provider report
+  - author: clawsweeper · age: 10d · reviewers: — · last activity: 2026-11-22
+- [#5049 Upload plugin folders as one archive and reuse accepted submissions on retry](https://github.com/openclaw/clawhub/pull/5049) — Upload plugin folders as one archive and reuse accepted submissions on retry
+  - author: Patrick-Erichsen · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#4539 feat: preview theme plugins with their theme chip and colors](https://github.com/openclaw/clawhub/pull/4539) — feat: preview theme plugins with their theme chip and colors
+  - author: roboclaw-bot · age: 20d · reviewers: — · last activity: 2026-11-30
+- [#4834 fix: recover interrupted plugin submissions from retained original bytes](https://github.com/openclaw/clawhub/pull/4834) — fix: recover interrupted plugin submissions from retained original bytes
+  - author: RomneyDa · age: 13d · reviewers: — · last activity: 2026-11-28
+- [#1603 feat(providers): add TrustedRouter gateway chat](https://github.com/openclaw/clawrouter/pull/1603) — feat(providers): add TrustedRouter gateway chat
+  - author: jperla · age: 1d · reviewers: — · last activity: 2026-11-30
+- [#1102 test(clawrouter): verify Google speech through the real client](https://github.com/openclaw/clawrouter/pull/1102) — test(clawrouter): verify Google speech through the real client
+  - author: vincentkoc · age: 17d · reviewers: github-advanced-security · last activity: 2026-11-29
+- [#797 feat(openrouter): declare frozen text-only Lyria music](https://github.com/openclaw/clawrouter/pull/797) — feat(openrouter): declare frozen text-only Lyria music
+  - author: vincentkoc · age: 28d · reviewers: — · last activity: 2026-11-23
+- [#813 feat(providers): ship Groq and Mistral native transcription](https://github.com/openclaw/clawrouter/pull/813) — feat(providers): ship Groq and Mistral native transcription
+  - author: vincentkoc · age: 28d · reviewers: — · last activity: 2026-11-19
+- [#753 feat(deepseek): declare priced native search](https://github.com/openclaw/clawrouter/pull/753) — feat(deepseek): declare priced native search
+  - author: vincentkoc · age: 28d · reviewers: — · last activity: 2026-11-19
+- [#995 fix(http): correct private Chat bindings and diagnostic holds](https://github.com/openclaw/clawrouter/pull/995) — fix(http): correct private Chat bindings and diagnostic holds
+  - author: vincentkoc · age: 21d · reviewers: — · last activity: 2026-11-11
+- [#260 feat(models): add account-scoped upstream inventory discovery](https://github.com/openclaw/clawrouter/pull/260) — feat(models): add account-scoped upstream inventory discovery
+  - author: vincentkoc · age: 68d · reviewers: — · last activity: 2026-10-02
+- [#258 feat(admin): manage account credentials with explicit recovery](https://github.com/openclaw/clawrouter/pull/258) — feat(admin): manage account credentials with explicit recovery
+  - author: vincentkoc · age: 68d · reviewers: — · last activity: 2026-09-25
+- [#254 feat(accounts): add strict credential lifecycle intents](https://github.com/openclaw/clawrouter/pull/254) — feat(accounts): add strict credential lifecycle intents
+  - author: vincentkoc · age: 68d · reviewers: — · last activity: 2026-09-25
+- [#248 feat(accounts): activate attached-account routing and recovery](https://github.com/openclaw/clawrouter/pull/248) — feat(accounts): activate attached-account routing and recovery
+  - author: vincentkoc · age: 68d · reviewers: — · last activity: 2026-09-25
+- [#143 fix: preserve complete bundled scanner evidence for review](https://github.com/openclaw/clawscan/pull/143) — fix: preserve complete bundled scanner evidence for review
+  - author: Patrick-Erichsen · age: 28d · reviewers: — · last activity: 2026-11-03
+
+## Roadmap issues
+
+- _None_

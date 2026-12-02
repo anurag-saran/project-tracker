@@ -1,0 +1,1672 @@
+# vllm pipeline — 2026-12-02
+
+_Generated 2026-12-02T10:16:56Z_
+
+## TL;DR for this month
+
+- 104 new RFC/proposal issue(s)
+- 665 significant open PR(s)
+- 16 roadmap issue(s) tracked
+- 111 ongoing RFC(s)
+
+## RFCs & proposals
+
+### New this period
+- [#69844 [RFC][Multimodal]: Preemptible vision encoding via zero-cross-frame micro-chunking and layer-boundary yields on colocated GPUs](https://github.com/vllm-project/vllm/issues/69844) — [RFC][Multimodal]: Preemptible vision encoding via zero-cross-frame micro-chunking and layer-boundary yields on coloc... _(OPEN, heat=5)_
+- [#69928 [RFC]: NixlConnector: KV block metadata pool for transfer content validation](https://github.com/vllm-project/vllm/issues/69928) — [RFC]: NixlConnector: KV block metadata pool for transfer content validation _(OPEN, heat=3)_
+- [#70892 [RFC]: Decouple expert-load visibility from EPLB](https://github.com/vllm-project/vllm/issues/70892) — [RFC]: Decouple expert-load visibility from EPLB _(OPEN, heat=1)_
+- [#70766 [RFC]: A fast Hopper path for 4-bit KV caches (UltraQuant falls back to Triton on NVIDIA): NVFP4 decode kernel in FlashInfer, thin backend wiring in vLLM](https://github.com/vllm-project/vllm/issues/70766) — [RFC]: A fast Hopper path for 4-bit KV caches (UltraQuant falls back to Triton on NVIDIA): NVFP4 decode kernel in Fla... _(OPEN, heat=1)_
+- [#70539 [RFC]: Landing QuACK kernels in vLLM](https://github.com/vllm-project/vllm/issues/70539) — [RFC]: Landing QuACK kernels in vLLM _(OPEN, heat=4)_
+- [#70525 [RFC][Tracking]: LoRA for RL post-training](https://github.com/vllm-project/vllm/issues/70525) — [RFC][Tracking]: LoRA for RL post-training _(OPEN, heat=13)_
+- [#68891 [RFC]: Token-Level Handoff for Encoder Disaggregation](https://github.com/vllm-project/vllm/issues/68891) — [RFC]: Token-Level Handoff for Encoder Disaggregation _(OPEN, heat=2)_
+- [#69590 [RFC] Fault Tolerance for RL Workloads in vLLM](https://github.com/vllm-project/vllm/issues/69590) — [RFC] Fault Tolerance for RL Workloads in vLLM _(OPEN, heat=14)_
+- [#69895 [RFC]: Qwen3.6-27B DMTP speculative decoding with native MTP and DFlash2](https://github.com/vllm-project/vllm/issues/69895) — [RFC]: Qwen3.6-27B DMTP speculative decoding with native MTP and DFlash2 _(OPEN, heat=1)_
+- [#69888 [RFC]: CPU Offloading Tier: Best-Effort KV Hint Retention](https://github.com/vllm-project/vllm/issues/69888) — [RFC]: CPU Offloading Tier: Best-Effort KV Hint Retention _(OPEN, heat=6)_
+- [#71153 [RFC]: Model-based exploration of asynchronous request lifecycle invariants](https://github.com/vllm-project/vllm/issues/71153) — [RFC]: Model-based exploration of asynchronous request lifecycle invariants _(OPEN, heat=1)_
+- [#71159 [RFC]: GPU-side confidence-gated early stopping (DeepConf) in Model Runner V2](https://github.com/vllm-project/vllm/issues/71159) — [RFC]: GPU-side confidence-gated early stopping (DeepConf) in Model Runner V2 _(OPEN, heat=0)_
+- [#71139 [RFC]: [KV Offload] DmaBufOffloadingSpec: direct device <-> NVMe offloading through dma-buf](https://github.com/vllm-project/vllm/issues/71139) — [RFC]: [KV Offload] DmaBufOffloadingSpec: direct device <-> NVMe offloading through dma-buf _(OPEN, heat=0)_
+- [#70410 [RFC]: cross-model KV translation (speculative encoding)](https://github.com/vllm-project/vllm/issues/70410) — [RFC]: cross-model KV translation (speculative encoding) _(OPEN, heat=5)_
+- [#70424 [RFC]: let the served model write its own KV cache from per-layer inputs](https://github.com/vllm-project/vllm/issues/70424) — [RFC]: let the served model write its own KV cache from per-layer inputs _(OPEN, heat=2)_
+- [#68959 [RFC][XPU] Enable HiSparse on Intel XPU](https://github.com/vllm-project/vllm/issues/68959) — [RFC][XPU] Enable HiSparse on Intel XPU _(OPEN, heat=0)_
+- [#65560 [Tracking] Replace Marlin with Humming across NVIDIA architectures](https://github.com/vllm-project/vllm/issues/65560) — [Tracking] Replace Marlin with Humming across NVIDIA architectures _(OPEN, heat=30)_
+- [#69933 [RFC]: Pinned-host all-reduce for TP=2 on GPUs without peer access](https://github.com/vllm-project/vllm/issues/69933) — [RFC]: Pinned-host all-reduce for TP=2 on GPUs without peer access _(OPEN, heat=5)_
+- [#70917 [RFC]: Per-request reproducible inference (`SamplingParams(reproducible=True)`)](https://github.com/vllm-project/vllm/issues/70917) — [RFC]: Per-request reproducible inference (`SamplingParams(reproducible=True)`) _(OPEN, heat=4)_
+- [#67220 [RFC][Spec Decode] Context Aware Sparse LM Head](https://github.com/vllm-project/vllm/issues/67220) — [RFC][Spec Decode] Context Aware Sparse LM Head _(OPEN, heat=7)_
+- [#67865 [RFC]: Opt-in online quantization of the target model LM head](https://github.com/vllm-project/vllm/issues/67865) — [RFC]: Opt-in online quantization of the target model LM head _(OPEN, heat=2)_
+- [#68777 [RFC][Tracking] vLLM patches / workarounds in RL frameworks](https://github.com/vllm-project/vllm/issues/68777) — [RFC][Tracking] vLLM patches / workarounds in RL frameworks _(OPEN, heat=20)_
+- [#65782 [RFC]: SM90 DeepGEMM MegaMoE for DeepSeek V4](https://github.com/vllm-project/vllm/issues/65782) — [RFC]: SM90 DeepGEMM MegaMoE for DeepSeek V4 _(OPEN, heat=1)_
+- [#70793 [RFC]: Complete out-of-tree MoE backend and CustomOp/PluggableLayer registration (follow-up to #68968)](https://github.com/vllm-project/vllm/issues/70793) — [RFC]: Complete out-of-tree MoE backend and CustomOp/PluggableLayer registration (follow-up to #68968) _(OPEN, heat=5)_
+- [#65502 [RFC]: First-class, trusted forwarded prompt token IDs on the chat, Messages, and Responses routes](https://github.com/vllm-project/vllm/issues/65502) — [RFC]: First-class, trusted forwarded prompt token IDs on the chat, Messages, and Responses routes _(OPEN, heat=10)_
+- [#70780 [RFC] [SpecDecode]: Support Draft Temperature Calibration for Lossless Speculative Sampling](https://github.com/vllm-project/vllm/issues/70780) — [RFC] [SpecDecode]: Support Draft Temperature Calibration for Lossless Speculative Sampling _(OPEN, heat=0)_
+- [#70505 [RFC][hisparse]: Asymmetric residency priority for index-sharing sparse-MLA models: keep the owner layer's pages resident, host-read the share layers](https://github.com/vllm-project/vllm/issues/70505) — [RFC][hisparse]: Asymmetric residency priority for index-sharing sparse-MLA models: keep the owner layer's pages resi... _(OPEN, heat=0)_
+- [#66782 [RFC]: [KV Offload] Request-level KV promotions: decide at promotion time, pin until load](https://github.com/vllm-project/vllm/issues/66782) — [RFC]: [KV Offload] Request-level KV promotions: decide at promotion time, pin until load _(OPEN, heat=26)_
+- [#66751 [RFC]: Draft Window KV: Dual-Boundary Recovery and Sparse P/D Page Fill](https://github.com/vllm-project/vllm/issues/66751) — [RFC]: Draft Window KV: Dual-Boundary Recovery and Sparse P/D Page Fill _(OPEN, heat=2)_
+- [#67934 [RFC]: Expose EPLB expert topology and per-expert token load metrics](https://github.com/vllm-project/vllm/issues/67934) — [RFC]: Expose EPLB expert topology and per-expert token load metrics _(CLOSED, heat=0)_
+- [#68778 [RFC]: Store the Gemma 4 global-layer KV cache once (attention_k_eq_v): 37.5% fewer global KV values, read by the stock attention kernel](https://github.com/vllm-project/vllm/issues/68778) — [RFC]: Store the Gemma 4 global-layer KV cache once (attention_k_eq_v): 37.5% fewer global KV values, read by the sto... _(OPEN, heat=4)_
+- [#68616 [RFC]: Upstream migration plan for prime-rl vLLM integrations](https://github.com/vllm-project/vllm/issues/68616) — [RFC]: Upstream migration plan for prime-rl vLLM integrations _(OPEN, heat=4)_
+- [#68711 [RFC]: A top-level --lm-head-config for the draft and verify lm_head, with per-arch defaults](https://github.com/vllm-project/vllm/issues/68711) — [RFC]: A top-level --lm-head-config for the draft and verify lm_head, with per-arch defaults _(OPEN, heat=13)_
+- [#67103 [RFC]: int8-key / int4-value per-token-head KV cache dtype (between int8 and int4)](https://github.com/vllm-project/vllm/issues/67103) — [RFC]: int8-key / int4-value per-token-head KV cache dtype (between int8 and int4) _(OPEN, heat=1)_
+- [#70051 [RFC]: Async Pre-Allocation Wait State in Scheduler for External KV Transfer and Lookup](https://github.com/vllm-project/vllm/issues/70051) — [RFC]: Async Pre-Allocation Wait State in Scheduler for External KV Transfer and Lookup _(OPEN, heat=3)_
+- [#68678 [RFC]: [KV Offload] Batched, serializable connector-manager interface](https://github.com/vllm-project/vllm/issues/68678) — [RFC]: [KV Offload] Batched, serializable connector-manager interface _(OPEN, heat=6)_
+- [#70046 [RFC]: Zero-VRAM progressive bit-sliced (2+2+4) sparse FP8 MoE backend for FusedMoEExpertsModular](https://github.com/vllm-project/vllm/issues/70046) — [RFC]: Zero-VRAM progressive bit-sliced (2+2+4) sparse FP8 MoE backend for FusedMoEExpertsModular _(CLOSED, heat=2)_
+- [#69876 [RFC]: Near memory-neutral NVFP4 x FP8 MoE prefill on Hopper: on-the-fly decode from Marlin tensors](https://github.com/vllm-project/vllm/issues/69876) — [RFC]: Near memory-neutral NVFP4 x FP8 MoE prefill on Hopper: on-the-fly decode from Marlin tensors _(OPEN, heat=5)_
+- [#70060 [RFC]: Extend Mamba Internal Prefill Checkpoints to Non-Final Chunks](https://github.com/vllm-project/vllm/issues/70060) — [RFC]: Extend Mamba Internal Prefill Checkpoints to Non-Final Chunks _(OPEN, heat=0)_
+- [#66858 [RFC]: One rule for tools + response_format under tool_choice="auto" (Python and Rust frontends disagree)](https://github.com/vllm-project/vllm/issues/66858) — [RFC]: One rule for tools + response_format under tool_choice="auto" (Python and Rust frontends disagree) _(OPEN, heat=9)_
+- [#67207 [RFC]: add chunked push for NixlPushConnector](https://github.com/vllm-project/vllm/issues/67207) — [RFC]: add chunked push for NixlPushConnector _(OPEN, heat=1)_
+- [#69082 [RFC]: Partial-block prefix caching as the default path for every KV cache group](https://github.com/vllm-project/vllm/issues/69082) — [RFC]: Partial-block prefix caching as the default path for every KV cache group _(OPEN, heat=4)_
+- [#70013 [RFC]: Extend automatic NUMA binding to additional accelerator platforms](https://github.com/vllm-project/vllm/issues/70013) — [RFC]: Extend automatic NUMA binding to additional accelerator platforms _(OPEN, heat=0)_
+- [#69827 [RFC]: Extend automatic NUMA binding to additional accelerator platforms](https://github.com/vllm-project/vllm/issues/69827) — [RFC]: Extend automatic NUMA binding to additional accelerator platforms _(CLOSED, heat=0)_
+- [#66570 [RFC]: Async CPU tier setup for OffloadingConnector](https://github.com/vllm-project/vllm/issues/66570) — [RFC]: Async CPU tier setup for OffloadingConnector _(OPEN, heat=3)_
+- [#69854 [RFC]: Low-Rank Recurrent State Compression for Mamba2 Hybrid Models (SPARE)](https://github.com/vllm-project/vllm/issues/69854) — [RFC]: Low-Rank Recurrent State Compression for Mamba2 Hybrid Models (SPARE) _(OPEN, heat=2)_
+- [#69568 [RFC]: Grammar-as-a-Drafter (GaaD): Composing Grammar-Forced Tokens with Speculative Decoding](https://github.com/vllm-project/vllm/issues/69568) — [RFC]: Grammar-as-a-Drafter (GaaD): Composing Grammar-Forced Tokens with Speculative Decoding _(OPEN, heat=3)_
+- [#69712 [RFC][XPU] Inkling 2 on Intel XPU: shared `inkling2/common/` implementation and PR series](https://github.com/vllm-project/vllm/issues/69712) — [RFC][XPU] Inkling 2 on Intel XPU: shared `inkling2/common/` implementation and PR series _(CLOSED, heat=6)_
+- [#66411 [RFC]: Breakdown PR time to signal from ~73 to ~30 minutes](https://github.com/vllm-project/vllm/issues/66411) — [RFC]: Breakdown PR time to signal from ~73 to ~30 minutes _(OPEN, heat=8)_
+- [#69439 [RFC] A Reusable KV Compression Layer for Transfer and Storage](https://github.com/vllm-project/vllm/issues/69439) — [RFC] A Reusable KV Compression Layer for Transfer and Storage _(OPEN, heat=3)_
+- [#68360 [RFC]: Near-Native Deterministic Serving on Hopper via Native Dispatch, Length-Keyed Split-KV, and KV Obligation Admission](https://github.com/vllm-project/vllm/issues/68360) — [RFC]: Near-Native Deterministic Serving on Hopper via Native Dispatch, Length-Keyed Split-KV, and KV Obligation Admi... _(OPEN, heat=2)_
+- [#68016 [RFC]: Numerical testing for specialized decode — plan, status, and PR sequence](https://github.com/vllm-project/vllm/issues/68016) — [RFC]: Numerical testing for specialized decode — plan, status, and PR sequence _(OPEN, heat=5)_
+- [#68938 [RFC]: Rank-local host backing and SM120 DCP for HiSparse](https://github.com/vllm-project/vllm/issues/68938) — [RFC]: Rank-local host backing and SM120 DCP for HiSparse _(OPEN, heat=1)_
+- [#65967 [RFC]: Compute-free prefix KV lookup-and-pin for router-driven peer KV reuse](https://github.com/vllm-project/vllm/issues/65967) — [RFC]: Compute-free prefix KV lookup-and-pin for router-driven peer KV reuse _(OPEN, heat=5)_
+- [#69811 [RFC][LoRA]: Static 2-bucket slot pooling with upward overflow for heterogeneous-rank Multi-LoRA](https://github.com/vllm-project/vllm/issues/69811) — [RFC][LoRA]: Static 2-bucket slot pooling with upward overflow for heterogeneous-rank Multi-LoRA _(OPEN, heat=1)_
+- [#65959 [RFC]: Switch Rust regex engine for response parsing](https://github.com/vllm-project/vllm/issues/65959) — [RFC]: Switch Rust regex engine for response parsing _(CLOSED, heat=9)_
+- [#565 [RFC]: Clarify AFD connector, model, and validation boundaries](https://github.com/vllm-project/afd-plugin/issues/565) — [RFC]: Clarify AFD connector, model, and validation boundaries _(CLOSED, heat=0)_
+- [#679 [RFC]: Run the routed-experts FFN on vLLM's modular experts kernels](https://github.com/vllm-project/afd-plugin/issues/679) — [RFC]: Run the routed-experts FFN on vLLM's modular experts kernels _(OPEN, heat=1)_
+- [#620 [RFC]: Elastic AFD on Ascend NPU — resize semantics proven on hardware, and the decisions it forces](https://github.com/vllm-project/afd-plugin/issues/620) — [RFC]: Elastic AFD on Ascend NPU — resize semantics proven on hardware, and the decisions it forces _(CLOSED, heat=0)_
+- [#540 [RFC]: Add CAMAsyncMegamoeAFDConnector with async-megamoe on Ascend A5](https://github.com/vllm-project/afd-plugin/issues/540) — [RFC]: Add CAMAsyncMegamoeAFDConnector with async-megamoe on Ascend A5 _(CLOSED, heat=0)_
+- [#641 [RFC]: GPU: run the FFN role only as the standalone FFN service and retire the `vllm serve` FFN worker path](https://github.com/vllm-project/afd-plugin/issues/641) — [RFC]: GPU: run the FFN role only as the standalone FFN service and retire the `vllm serve` FFN worker path _(OPEN, heat=8)_
+- [#573 [RFC]: Track and reduce GPU Attention-side vLLM patches.](https://github.com/vllm-project/afd-plugin/issues/573) — [RFC]: Track and reduce GPU Attention-side vLLM patches. _(OPEN, heat=2)_
+- [#613 [RFC]: Upgrade the NPU backend to vLLM 0.34.0](https://github.com/vllm-project/afd-plugin/issues/613) — [RFC]: Upgrade the NPU backend to vLLM 0.34.0 _(CLOSED, heat=0)_
+- [#612 [RFC]: Upgrade the GPU backend to vLLM 0.34.0](https://github.com/vllm-project/afd-plugin/issues/612) — [RFC]: Upgrade the GPU backend to vLLM 0.34.0 _(CLOSED, heat=3)_
+- [#630 [RFC]: Drop the copied MoE-block constructors on the GPU Attention role.](https://github.com/vllm-project/afd-plugin/issues/630) — [RFC]: Drop the copied MoE-block constructors on the GPU Attention role. _(OPEN, heat=4)_
+- [#605 [RFC]: One Attention-side MoE path for routed-experts connectors.](https://github.com/vllm-project/afd-plugin/issues/605) — [RFC]: One Attention-side MoE path for routed-experts connectors. _(CLOSED, heat=0)_
+- [#632 [RFC]: Share AFD runner hooks through model mixins](https://github.com/vllm-project/afd-plugin/issues/632) — [RFC]: Share AFD runner hooks through model mixins _(OPEN, heat=0)_
+- [#552 [RFC]: GPU support for the standalone FFN runner](https://github.com/vllm-project/afd-plugin/issues/552) — [RFC]: GPU support for the standalone FFN runner _(CLOSED, heat=1)_
+- [#608 [RFC]: Full AFD: Function-Level inference base on persistent kernel](https://github.com/vllm-project/afd-plugin/issues/608) — [RFC]: Full AFD: Function-Level inference base on persistent kernel _(OPEN, heat=2)_
+- [#549 [RFC]: E2E test framework and coverage maintenance](https://github.com/vllm-project/afd-plugin/issues/549) — [RFC]: E2E test framework and coverage maintenance _(CLOSED, heat=5)_
+- [#566 [RFC]: Organize and simplify AFD GPU recipes](https://github.com/vllm-project/afd-plugin/issues/566) — [RFC]: Organize and simplify AFD GPU recipes _(CLOSED, heat=1)_
+- [#537 [RFC]: Support DeepSeek-V4.1 Flash AFD on Ascend A5 with async-megamoe](https://github.com/vllm-project/afd-plugin/issues/537) — [RFC]: Support DeepSeek-V4.1 Flash AFD on Ascend A5 with async-megamoe _(OPEN, heat=0)_
+- [#541 [RFC]: Support DeepSeek-V4-Flash with CAMAsyncAFDConnector and CAMAsyncMegamoeAFDConnector on Ascend A5](https://github.com/vllm-project/afd-plugin/issues/541) — [RFC]: Support DeepSeek-V4-Flash with CAMAsyncAFDConnector and CAMAsyncMegamoeAFDConnector on Ascend A5 _(OPEN, heat=0)_
+- [#526 [RFC]: Enable EPLB for the GPU AFD connectors (P2P NCCL and DeepEP M2N)](https://github.com/vllm-project/afd-plugin/issues/526) — [RFC]: Enable EPLB for the GPU AFD connectors (P2P NCCL and DeepEP M2N) _(OPEN, heat=4)_
+- [#3651 [RFC]: Eliminate PrefixHashTable Global Lock Serialization and O(N) LRU Eviction Stalls](https://github.com/vllm-project/aibrix/issues/3651) — [RFC]: Eliminate PrefixHashTable Global Lock Serialization and O(N) LRU Eviction Stalls _(OPEN, heat=4)_
+- [#3557 [RFC]: Reorganize pkg/plugins/gateway into topic files and subpackages (no behavior change)](https://github.com/vllm-project/aibrix/issues/3557) — [RFC]: Reorganize pkg/plugins/gateway into topic files and subpackages (no behavior change) _(CLOSED, heat=21)_
+- [#3652 [RFC] Async video jobs invisible to request counts, admission, drain, and RPS](https://github.com/vllm-project/aibrix/issues/3652) — [RFC] Async video jobs invisible to request counts, admission, drain, and RPS _(OPEN, heat=27)_
+- [#3552 [RFC]: Detect a gateway replica's stale discovery, and take it out of rotation safely](https://github.com/vllm-project/aibrix/issues/3552) — [RFC]: Detect a gateway replica's stale discovery, and take it out of rotation safely _(OPEN, heat=7)_
+- [#3681 [RFC]: Batch: Parent-Scoped RedisStorage v4 Without Global Ordering](https://github.com/vllm-project/aibrix/issues/3681) — [RFC]: Batch: Parent-Scoped RedisStorage v4 Without Global Ordering _(OPEN, heat=2)_
+- [#3463 [RFC]: Remaining Redis cost after the candidate stage: inflight filter ordering and per-request counters](https://github.com/vllm-project/aibrix/issues/3463) — [RFC]: Remaining Redis cost after the candidate stage: inflight filter ordering and per-request counters _(CLOSED, heat=15)_
+- [#3620 [RFC]: Scale PD Disaggregated Routing to Large Fleets (Lock-Free Metric Precomputation & RoleSet-Aligned Candidate Stage)](https://github.com/vllm-project/aibrix/issues/3620) — [RFC]: Scale PD Disaggregated Routing to Large Fleets (Lock-Free Metric Precomputation & RoleSet-Aligned Candidate St... _(OPEN, heat=5)_
+- [#3588 [RFC]: Remove global selectMu Redis I/O, redundant snapshots, and HTTP pool bottlenecks in PD routing](https://github.com/vllm-project/aibrix/issues/3588) — [RFC]: Remove global selectMu Redis I/O, redundant snapshots, and HTTP pool bottlenecks in PD routing _(CLOSED, heat=8)_
+- [#3507 [RFC]: Upgrade Envoy Gateway (v1.2.8 → v1.9.4) and Envoy proxy (v1.33.2 → v1.39.6)](https://github.com/vllm-project/aibrix/issues/3507) — [RFC]: Upgrade Envoy Gateway (v1.2.8 → v1.9.4) and Envoy proxy (v1.33.2 → v1.39.6) _(OPEN, heat=5)_
+- [#3537 [RFC]: Document opt-in P2P distribution with ModelWarmup samples](https://github.com/vllm-project/aibrix/issues/3537) — [RFC]: Document opt-in P2P distribution with ModelWarmup samples _(CLOSED, heat=2)_
+- [#3442 [RFC]: Read cross-gateway running counts from aibrix:rrq and drop the 100 ms gateway snapshot sync](https://github.com/vllm-project/aibrix/issues/3442) — [RFC]: Read cross-gateway running counts from aibrix:rrq and drop the 100 ms gateway snapshot sync _(OPEN, heat=12)_
+- [#3517 [RFC]: Batch Worker Load Imbalance Metrics](https://github.com/vllm-project/aibrix/issues/3517) — [RFC]: Batch Worker Load Imbalance Metrics _(OPEN, heat=2)_
+- [#3433 [RFC]: Runtime Manager For Durable Runtime Lifecycle Reconciliation](https://github.com/vllm-project/aibrix/issues/3433) — [RFC]: Runtime Manager For Durable Runtime Lifecycle Reconciliation _(OPEN, heat=1)_
+- [#3390 [RFC]: Gateway-side pod ejection with pluggable reasons (failure rate, saturation, restart churn)](https://github.com/vllm-project/aibrix/issues/3390) — [RFC]: Gateway-side pod ejection with pluggable reasons (failure rate, saturation, restart churn) _(OPEN, heat=6)_
+- [#3452 [RFC] Sequential Pipeline Calibration Performance Improvements](https://github.com/vllm-project/llm-compressor/issues/3452) — [RFC] Sequential Pipeline Calibration Performance Improvements _(OPEN, heat=8)_
+- [#3479 [RFC] [Perf] [Help Wanted] Automatic batch size selection, better data collators](https://github.com/vllm-project/llm-compressor/issues/3479) — [RFC] [Perf] [Help Wanted] Automatic batch size selection, better data collators _(OPEN, heat=5)_
+- [#3487 [RFC] NVFP4+ support: FP4 E2M1 with UE5M3 block scales](https://github.com/vllm-project/llm-compressor/issues/3487) — [RFC] NVFP4+ support: FP4 E2M1 with UE5M3 block scales _(OPEN, heat=1)_
+- [#3508 [RFC][Perf] Simulated quantized forwards for calibration](https://github.com/vllm-project/llm-compressor/issues/3508) — [RFC][Perf] Simulated quantized forwards for calibration _(OPEN, heat=4)_
+- [#3484 [RFC] A command-line interface for llm-compressor: `llmcompressor <verb>` over the existing Python entrypoints](https://github.com/vllm-project/llm-compressor/issues/3484) — [RFC] A command-line interface for llm-compressor: `llmcompressor <verb>` over the existing Python entrypoints _(OPEN, heat=0)_
+- [#635 [RFC]: Session affinity as a separate routing module](https://github.com/vllm-project/router/issues/635) — [RFC]: Session affinity as a separate routing module _(OPEN, heat=3)_
+- [#574 [RFC] Direct Mooncake Store event ingestion for shared KV-aware routing](https://github.com/vllm-project/router/issues/574) — [RFC] Direct Mooncake Store event ingestion for shared KV-aware routing _(OPEN, heat=0)_
+- [#602 [RFC]: Incremental-Benefit TTL Retention for Workflow-Aware Program Scheduling](https://github.com/vllm-project/router/issues/602) — [RFC]: Incremental-Benefit TTL Retention for Workflow-Aware Program Scheduling _(OPEN, heat=1)_
+- [#634 [RFC] Refactoring the Router Admission Module Architecture](https://github.com/vllm-project/router/issues/634) — [RFC] Refactoring the Router Admission Module Architecture _(OPEN, heat=0)_
+- [#653 [RFC]: Share request rendering across compatible workers](https://github.com/vllm-project/router/issues/653) — [RFC]: Share request rendering across compatible workers _(OPEN, heat=2)_
+- [#638 [RFC]: Support HY4 Flash in hybrid KV-aware routing](https://github.com/vllm-project/router/issues/638) — [RFC]: Support HY4 Flash in hybrid KV-aware routing _(CLOSED, heat=0)_
+- [#560 [RFC] E/P/D Phase 2: Failure and Cancellation Timing Tests](https://github.com/vllm-project/router/issues/560) — [RFC] E/P/D Phase 2: Failure and Cancellation Timing Tests _(OPEN, heat=2)_
+- [#548 [RFC]: budget the KV index from engine block capacity instead of an unbounded tree or a hardcoded cap](https://github.com/vllm-project/router/issues/548) — [RFC]: budget the KV index from engine block capacity instead of an unbounded tree or a hardcoded cap _(OPEN, heat=1)_
+- [#522 [RFC] KV-Pressure-Aware Routing with Prefix Affinity](https://github.com/vllm-project/router/issues/522) — [RFC] KV-Pressure-Aware Routing with Prefix Affinity _(OPEN, heat=4)_
+- [#542 [RFC] Discovery state preservation and held-KV reclamation for P/D](https://github.com/vllm-project/router/issues/542) — [RFC] Discovery state preservation and held-KV reclamation for P/D _(OPEN, heat=4)_
+- [#530 [RFC] Service-based Kubernetes discovery for multi-model KV-aware routing](https://github.com/vllm-project/router/issues/530) — [RFC] Service-based Kubernetes discovery for multi-model KV-aware routing _(OPEN, heat=2)_
+
+### Ongoing
+- [#61423 [RFC]: Re-evaluate per-iteration metrics as a foundation for orchestrator observability](https://github.com/vllm-project/vllm/issues/61423) — [RFC]: Re-evaluate per-iteration metrics as a foundation for orchestrator observability _(OPEN, heat=6)_
+- [#58697 [RFC]: Shared JSON Schema structure for structured-output checks and transformations](https://github.com/vllm-project/vllm/issues/58697) — [RFC]: Shared JSON Schema structure for structured-output checks and transformations _(OPEN, heat=12)_
+- [#52113 [RFC]: Session-Aware KV Cache Hints for Agentic Workloads](https://github.com/vllm-project/vllm/issues/52113) — [RFC]: Session-Aware KV Cache Hints for Agentic Workloads _(OPEN, heat=25)_
+- [#51608 [RFC]: Extensible Scheduler Plugin Framework for vLLM](https://github.com/vllm-project/vllm/issues/51608) — [RFC]: Extensible Scheduler Plugin Framework for vLLM _(OPEN, heat=3)_
+- [#53371 [RFC]: Optimization: Take over a partial-hit block instead of CoW copy when ref_cnt == 1](https://github.com/vllm-project/vllm/issues/53371) — [RFC]: Optimization: Take over a partial-hit block instead of CoW copy when ref_cnt == 1 _(OPEN, heat=2)_
+- [#53485 [RFC]: Reconcile Backpressure Admission](https://github.com/vllm-project/vllm/issues/53485) — [RFC]: Reconcile Backpressure Admission _(OPEN, heat=2)_
+- [#53486 [RFC]: Secondary Tier Usage Metrics](https://github.com/vllm-project/vllm/issues/53486) — [RFC]: Secondary Tier Usage Metrics _(OPEN, heat=2)_
+- [#53714 [RFC]: PCP-Sharded O-Projection Weights](https://github.com/vllm-project/vllm/issues/53714) — [RFC]: PCP-Sharded O-Projection Weights _(OPEN, heat=2)_
+- [#54653 [RFC] Organize the Python package by architectural domain](https://github.com/vllm-project/vllm/issues/54653) — [RFC] Organize the Python package by architectural domain _(OPEN, heat=1)_
+- [#54704 [RFC]: fp8 KV cache support for Inkling on SM100-family GPUs](https://github.com/vllm-project/vllm/issues/54704) — [RFC]: fp8 KV cache support for Inkling on SM100-family GPUs _(OPEN, heat=2)_
+- [#54766 [RFC]: Custom all-reduce for XPU](https://github.com/vllm-project/vllm/issues/54766) — [RFC]: Custom all-reduce for XPU _(OPEN, heat=14)_
+- [#42449 [RFC]: Attention Backend Refactor](https://github.com/vllm-project/vllm/issues/42449) — [RFC]: Attention Backend Refactor _(OPEN, heat=14)_
+- [#53916 [RFC]: Native Text Watermarking Support](https://github.com/vllm-project/vllm/issues/53916) — [RFC]: Native Text Watermarking Support _(OPEN, heat=28)_
+- [#25700 [RFC]: Limit the use of envvars in vLLM](https://github.com/vllm-project/vllm/issues/25700) — [RFC]: Limit the use of envvars in vLLM _(OPEN, heat=33)_
+- [#61698 [RFC]: Bring-Your-Own-GPU (BYOG) reproducible evals and benchmarks for PRs](https://github.com/vllm-project/vllm/issues/61698) — [RFC]: Bring-Your-Own-GPU (BYOG) reproducible evals and benchmarks for PRs _(OPEN, heat=46)_
+- [#53421 [RFC]: First-Class, Orchestrator-Agnostic KV Hint Envelope for Agentic Workloads](https://github.com/vllm-project/vllm/issues/53421) — [RFC]: First-Class, Orchestrator-Agnostic KV Hint Envelope for Agentic Workloads _(OPEN, heat=12)_
+- [#64418 [RFC]: Load plan — an engine-neutral API for sharded weight transfer](https://github.com/vllm-project/vllm/issues/64418) — [RFC]: Load plan — an engine-neutral API for sharded weight transfer _(OPEN, heat=5)_
+- [#54477 [RFC]: Direct Weight Reload for RL Training](https://github.com/vllm-project/vllm/issues/54477) — [RFC]: Direct Weight Reload for RL Training _(OPEN, heat=19)_
+- [#49232 [RFC]: ReplaySSM: cache SSM inputs instead of state for faster standard and speculative decode (Mamba2 + GDN)](https://github.com/vllm-project/vllm/issues/49232) — [RFC]: ReplaySSM: cache SSM inputs instead of state for faster standard and speculative decode (Mamba2 + GDN) _(OPEN, heat=7)_
+- [#54779 [RFC] Bounded, restart-safe capacity management for the filesystem KV offload tier](https://github.com/vllm-project/vllm/issues/54779) — [RFC] Bounded, restart-safe capacity management for the filesystem KV offload tier _(OPEN, heat=4)_
+- [#61626 [RFC]: Eager-mode Sequence Parallelism (SP) with Fused GEMM-Collective (AG+GEMM / GEMM+RS)](https://github.com/vllm-project/vllm/issues/61626) — [RFC]: Eager-mode Sequence Parallelism (SP) with Fused GEMM-Collective (AG+GEMM / GEMM+RS) _(OPEN, heat=4)_
+- [#38175 [RFC]: Support ViT Full CUDA Graph (Tracker)](https://github.com/vllm-project/vllm/issues/38175) — [RFC]: Support ViT Full CUDA Graph (Tracker) _(OPEN, heat=56)_
+- [#47753 [Rust Frontend][RFC] Anthropic Messages API: /v1/messages and /v1/messages/count_tokens](https://github.com/vllm-project/vllm/issues/47753) — [Rust Frontend][RFC] Anthropic Messages API: /v1/messages and /v1/messages/count_tokens _(OPEN, heat=5)_
+- [#48485 [RFC]: Waiting-Queue-Informed LRU for Prefix Cache Eviction](https://github.com/vllm-project/vllm/issues/48485) — [RFC]: Waiting-Queue-Informed LRU for Prefix Cache Eviction _(OPEN, heat=3)_
+- [#51963 [RFC]: Report characters/second alongside tokens/second in vllm bench serve](https://github.com/vllm-project/vllm/issues/51963) — [RFC]: Report characters/second alongside tokens/second in vllm bench serve _(OPEN, heat=2)_
+- [#47993 [RFC][Frontend/CLI]: Offline prefix-cache workload analyzer](https://github.com/vllm-project/vllm/issues/47993) — [RFC][Frontend/CLI]: Offline prefix-cache workload analyzer _(OPEN, heat=11)_
+- [#48038 [RFC]: PyTorch vLLM correctness audit](https://github.com/vllm-project/vllm/issues/48038) — [RFC]: PyTorch vLLM correctness audit _(OPEN, heat=3)_
+- [#48049 [RFC][Feature]: First-class session id for conversation aware routing](https://github.com/vllm-project/vllm/issues/48049) — [RFC][Feature]: First-class session id for conversation aware routing _(OPEN, heat=7)_
+- [#54333 [RFC]: Reduced sampling for tensor-parallel decoding](https://github.com/vllm-project/vllm/issues/54333) — [RFC]: Reduced sampling for tensor-parallel decoding _(OPEN, heat=3)_
+- [#52038 [RFC]: LoRA adapter support for DFlash speculative decoding draft models](https://github.com/vllm-project/vllm/issues/52038) — [RFC]: LoRA adapter support for DFlash speculative decoding draft models _(OPEN, heat=6)_
+- [#52911 [RFC]: DeepSeek-V4 Performance Optimization on ROCm (Phase Two)](https://github.com/vllm-project/vllm/issues/52911) — [RFC]: DeepSeek-V4 Performance Optimization on ROCm (Phase Two) _(OPEN, heat=4)_
+- [#52916 [RFC] Adaptive spin grace + bounded arch waits (aarch64 WFET, x86 WAITPKG) for shm_broadcast](https://github.com/vllm-project/vllm/issues/52916) — [RFC] Adaptive spin grace + bounded arch waits (aarch64 WFET, x86 WAITPKG) for shm_broadcast _(OPEN, heat=13)_
+- [#62532 [RFC]: [V1 Scheduler][KV Offload] Eliminate 1.0–1.8s Re-Queueing Stall for Completed Async KV Pulls via Front-of-Queue Re-Admission](https://github.com/vllm-project/vllm/issues/62532) — [RFC]: [V1 Scheduler][KV Offload] Eliminate 1.0–1.8s Re-Queueing Stall for Completed Async KV Pulls via Front-of-Queu... _(OPEN, heat=12)_
+- [#64648 [RFC]: Direct layerwise and chunk-wise KV WRITE with Mooncake](https://github.com/vllm-project/vllm/issues/64648) — [RFC]: Direct layerwise and chunk-wise KV WRITE with Mooncake _(OPEN, heat=2)_
+- [#63640 [RFC]: Attention Backend Test Suites](https://github.com/vllm-project/vllm/issues/63640) — [RFC]: Attention Backend Test Suites _(OPEN, heat=5)_
+- [#61406 [RFC]: vLLM Simulator: CPU-Based CI and Hardware-Aware Performance Simulation](https://github.com/vllm-project/vllm/issues/61406) — [RFC]: vLLM Simulator: CPU-Based CI and Hardware-Aware Performance Simulation _(OPEN, heat=12)_
+- [#54363 [RFC]: Data integrity and I/O liveness for the filesystem KV offload tier](https://github.com/vllm-project/vllm/issues/54363) — [RFC]: Data integrity and I/O liveness for the filesystem KV offload tier _(OPEN, heat=23)_
+- [#49705 [RFC]: Support router-driven mixtures of multiple LoRA adapters](https://github.com/vllm-project/vllm/issues/49705) — [RFC]: Support router-driven mixtures of multiple LoRA adapters _(OPEN, heat=3)_
+- [#51940 [RFC]: Per-request activation of multiple LoRA adapters with static scales](https://github.com/vllm-project/vllm/issues/51940) — [RFC]: Per-request activation of multiple LoRA adapters with static scales _(OPEN, heat=3)_
+- [#51639 [RFC]: Generic Control RPC for KV Connectors](https://github.com/vllm-project/vllm/issues/51639) — [RFC]: Generic Control RPC for KV Connectors _(OPEN, heat=4)_
+- [#59773 [RFC]: Octave KV, a native 3-bit KV cache for AMD GPUs](https://github.com/vllm-project/vllm/issues/59773) — [RFC]: Octave KV, a native 3-bit KV cache for AMD GPUs _(OPEN, heat=12)_
+- [#50834 [RFC]:  Unify the Tensor Type for Device-Pointer Storage to `torch.uint64`](https://github.com/vllm-project/vllm/issues/50834) — [RFC]:  Unify the Tensor Type for Device-Pointer Storage to `torch.uint64` _(OPEN, heat=2)_
+- [#52125 [RFC]: vLLM Native Reusable Engine Snapshot Sleep (L3)](https://github.com/vllm-project/vllm/issues/52125) — [RFC]: vLLM Native Reusable Engine Snapshot Sleep (L3) _(OPEN, heat=3)_
+- [#52689 [RFC]: support rl feature : weight checker](https://github.com/vllm-project/vllm/issues/52689) — [RFC]: support rl feature : weight checker _(OPEN, heat=1)_
+- [#241 [RFC]: one linear ingest pipeline for the executor streaming path](https://github.com/vllm-project/agentic-api/issues/241) — [RFC]: one linear ingest pipeline for the executor streaming path _(OPEN, heat=1)_
+- [#3296 [RFC] Review and merge rules for a fast-growing, AI-assisted contributor base](https://github.com/vllm-project/aibrix/issues/3296) — [RFC] Review and merge rules for a fast-growing, AI-assisted contributor base _(OPEN, heat=6)_
+- [#3188 [RFC]: Don’t Rank the Entire Fleet for Every Request](https://github.com/vllm-project/aibrix/issues/3188) — [RFC]: Don’t Rank the Entire Fleet for Every Request _(OPEN, heat=15)_
+- [#3187 [RFC]: Traffic-Aware Scale-Down and Proactive Draining](https://github.com/vllm-project/aibrix/issues/3187) — [RFC]: Traffic-Aware Scale-Down and Proactive Draining _(OPEN, heat=22)_
+- [#3305 [RFC] Deploy vLLM-Omni multi-stage pipelines with StormService](https://github.com/vllm-project/aibrix/issues/3305) — [RFC] Deploy vLLM-Omni multi-stage pipelines with StormService _(OPEN, heat=18)_
+- [#3189 [RFC]: Queuing, Autoscaling, and Request Deadlines](https://github.com/vllm-project/aibrix/issues/3189) — [RFC]: Queuing, Autoscaling, and Request Deadlines _(OPEN, heat=4)_
+- [#2962 [RFC]: Support Encode/Prefill/Decode (EPD) Disaggregation in AIBrix Gateway](https://github.com/vllm-project/aibrix/issues/2962) — [RFC]: Support Encode/Prefill/Decode (EPD) Disaggregation in AIBrix Gateway _(OPEN, heat=13)_
+- [#3220 [RFC]: Hybrid-model KV offloading with incremental state/span records](https://github.com/vllm-project/aibrix/issues/3220) — [RFC]: Hybrid-model KV offloading with incremental state/span records _(OPEN, heat=6)_
+- [#3247 [RFC]: Support asynchronous video generation in the Batch API](https://github.com/vllm-project/aibrix/issues/3247) — [RFC]: Support asynchronous video generation in the Batch API _(OPEN, heat=1)_
+- [#2290 [RFC]: Control-plane orchestration of vLLM sleep mode and kvcached for warm standby and multi-model GPU pooling](https://github.com/vllm-project/aibrix/issues/2290) — [RFC]: Control-plane orchestration of vLLM sleep mode and kvcached for warm standby and multi-model GPU pooling _(OPEN, heat=9)_
+- [#2001 [RFC] Support trtllm engine in AIBrix](https://github.com/vllm-project/aibrix/issues/2001) — [RFC] Support trtllm engine in AIBrix _(OPEN, heat=2)_
+- [#1966 [RFC]: AIBrix Multi-Modality: Best-in-Class Omni-Modal Serving Platform](https://github.com/vllm-project/aibrix/issues/1966) — [RFC]: AIBrix Multi-Modality: Best-in-Class Omni-Modal Serving Platform _(OPEN, heat=2)_
+- [#1595 [RFC]: xDiT Video Generation API](https://github.com/vllm-project/aibrix/issues/1595) — [RFC]: xDiT Video Generation API _(OPEN, heat=2)_
+- [#2814 [RFC]: Agent-Aware KV Cache Affinity Scheduling and Lifecycle Management](https://github.com/vllm-project/aibrix/issues/2814) — [RFC]: Agent-Aware KV Cache Affinity Scheduling and Lifecycle Management _(OPEN, heat=2)_
+- [#2825 [RFC]: Autoscaler-driven elastic EP: observe-first staging, membership semantics, and failure rules](https://github.com/vllm-project/aibrix/issues/2825) — [RFC]: Autoscaler-driven elastic EP: observe-first staging, membership semantics, and failure rules _(OPEN, heat=1)_
+- [#2974 [RFC] Reasoning-Aware Compression (RAC): on-policy CoT calibration for reasoning models](https://github.com/vllm-project/llm-compressor/issues/2974) — [RFC] Reasoning-Aware Compression (RAC): on-policy CoT calibration for reasoning models _(OPEN, heat=14)_
+- [#3412 [RFC] Add OSFP4 to LLM Compressor](https://github.com/vllm-project/llm-compressor/issues/3412) — [RFC] Add OSFP4 to LLM Compressor _(OPEN, heat=8)_
+- [#3387 [RFC] QuaRot and FlexSmooth integration in llm-compressor](https://github.com/vllm-project/llm-compressor/issues/3387) — [RFC] QuaRot and FlexSmooth integration in llm-compressor _(OPEN, heat=8)_
+- [#3386 [RFC] Custom PyTorch Definition Support](https://github.com/vllm-project/llm-compressor/issues/3386) — [RFC] Custom PyTorch Definition Support _(OPEN, heat=2)_
+- [#3268 Q4 Roadmap](https://github.com/vllm-project/llm-compressor/issues/3268) — Q4 Roadmap _(OPEN, heat=3)_
+- [#3368 [RFC] IterSmooth preprocessing in llm-compressor](https://github.com/vllm-project/llm-compressor/issues/3368) — [RFC] IterSmooth preprocessing in llm-compressor _(OPEN, heat=0)_
+- [#3126 [RFC] Weight Streaming and Offload Performance improvements](https://github.com/vllm-project/llm-compressor/issues/3126) — [RFC] Weight Streaming and Offload Performance improvements _(OPEN, heat=2)_
+- [#3279 [RFC] Lifecycle Refactors for Lazy-Linearization](https://github.com/vllm-project/llm-compressor/issues/3279) — [RFC] Lifecycle Refactors for Lazy-Linearization _(OPEN, heat=1)_
+- [#1128 [RFC] Add Moore Threads MUSA / MTT S5000 support to vLLM Recipes](https://github.com/vllm-project/recipes/issues/1128) — [RFC] Add Moore Threads MUSA / MTT S5000 support to vLLM Recipes _(OPEN, heat=1)_
+- [#422 [RFC] Offline fleet capacity simulation and configuration search](https://github.com/vllm-project/router/issues/422) — [RFC] Offline fleet capacity simulation and configuration search _(OPEN, heat=1)_
+- [#294 [RFC]: Event-driven Exact KV-aware Routing](https://github.com/vllm-project/router/issues/294) — [RFC]: Event-driven Exact KV-aware Routing _(OPEN, heat=3)_
+- [#402 [RFC] Workflow-Conditioned Output Prediction for KV-Capacity Admission](https://github.com/vllm-project/router/issues/402) — [RFC] Workflow-Conditioned Output Prediction for KV-Capacity Admission _(OPEN, heat=21)_
+- [#412 [RFC]: Static Encode registry and independent policy (Phase 1)](https://github.com/vllm-project/router/issues/412) — [RFC]: Static Encode registry and independent policy (Phase 1) _(OPEN, heat=2)_
+- [#295 [RFC]: Generation-safe exact-KV routing and bounded fallback for Regular/PD](https://github.com/vllm-project/router/issues/295) — [RFC]: Generation-safe exact-KV routing and bounded fallback for Regular/PD _(OPEN, heat=2)_
+- [#437 [RFC] Decision observability for exact KV-aware routing](https://github.com/vllm-project/router/issues/437) — [RFC] Decision observability for exact KV-aware routing _(OPEN, heat=10)_
+- [#273 [RFC]: CI system design — L1–L3 (ready/merge/nightly), unified pre-commit, and hardware-aware GPU lanes](https://github.com/vllm-project/router/issues/273) — [RFC]: CI system design — L1–L3 (ready/merge/nightly), unified pre-commit, and hardware-aware GPU lanes _(OPEN, heat=0)_
+- [#351 [RFC] Workflow-Aware Prediction Signals for Program-level Scheduling](https://github.com/vllm-project/router/issues/351) — [RFC] Workflow-Aware Prediction Signals for Program-level Scheduling _(OPEN, heat=2)_
+- [#426 [RFC] Source-scoped KV index snapshot and cold-start recovery](https://github.com/vllm-project/router/issues/426) — [RFC] Source-scoped KV index snapshot and cold-start recovery _(OPEN, heat=6)_
+- [#296 [RFC] E/P/D follow-up: contract alignment, static Encode pool, and staged productionization](https://github.com/vllm-project/router/issues/296) — [RFC] E/P/D follow-up: contract alignment, static Encode pool, and staged productionization _(OPEN, heat=6)_
+- [#34 [RFC] Support Multimodal EPD/EPDG Architecture](https://github.com/vllm-project/router/issues/34) — [RFC] Support Multimodal EPD/EPDG Architecture _(OPEN, heat=8)_
+- [#51 [RFC] Multi-Dimensional Load Balancing with Request-Aware Metrics](https://github.com/vllm-project/router/issues/51) — [RFC] Multi-Dimensional Load Balancing with Request-Aware Metrics _(OPEN, heat=0)_
+- [#219 [RFC]: Cache-aware chat routing with exact-match session affinity](https://github.com/vllm-project/router/issues/219) — [RFC]: Cache-aware chat routing with exact-match session affinity _(OPEN, heat=7)_
+- [#249 [RFC] Production gRPC Engine-Client Backend: Comprehensive System Design](https://github.com/vllm-project/router/issues/249) — [RFC] Production gRPC Engine-Client Backend: Comprehensive System Design _(OPEN, heat=3)_
+- [#317 [RFC]: Preserve Cached-Token Usage and Upstream HTTP Errors in vLLM PD Routing](https://github.com/vllm-project/router/issues/317) — [RFC]: Preserve Cached-Token Usage and Upstream HTTP Errors in vLLM PD Routing _(OPEN, heat=2)_
+- [#348 [Help Wanted][RFC]: CPU-side inference fast path execution](https://github.com/vllm-project/router/issues/348) — [Help Wanted][RFC]: CPU-side inference fast path execution _(OPEN, heat=14)_
+- [#372 [RFC] Paired P/D health probe: verify the full prefill→decode path](https://github.com/vllm-project/router/issues/372) — [RFC] Paired P/D health probe: verify the full prefill→decode path _(OPEN, heat=0)_
+- [#376 [RFC]: Program Scheduling for Prefill–Decode Disaggregated Serving](https://github.com/vllm-project/router/issues/376) — [RFC]: Program Scheduling for Prefill–Decode Disaggregated Serving _(OPEN, heat=0)_
+- [#393 [RFC]: Agent/Program-Aware Scheduling: An Explainable and Reproducible Research Plan](https://github.com/vllm-project/router/issues/393) — [RFC]: Agent/Program-Aware Scheduling: An Explainable and Reproducible Research Plan _(OPEN, heat=3)_
+- [#408 [RFC]:Program-level Progress-TTL Scheduling with Exact Token Facts](https://github.com/vllm-project/router/issues/408) — [RFC]:Program-level Progress-TTL Scheduling with Exact Token Facts _(OPEN, heat=2)_
+- [#414 [RFC] Mooncake Conductor as an external KV-cache index provider for vllm-router](https://github.com/vllm-project/router/issues/414) — [RFC] Mooncake Conductor as an external KV-cache index provider for vllm-router _(OPEN, heat=2)_
+- [#416 [RFC] End-to-end bounded streaming for HTTP workers](https://github.com/vllm-project/router/issues/416) — [RFC] End-to-end bounded streaming for HTTP workers _(OPEN, heat=0)_
+- [#417 [RFC] General heterogeneous stage-graph scheduling](https://github.com/vllm-project/router/issues/417) — [RFC] General heterogeneous stage-graph scheduling _(OPEN, heat=0)_
+- [#418 [RFC] Conditional cache-hot Decode routing and Prefill bypass](https://github.com/vllm-project/router/issues/418) — [RFC] Conditional cache-hot Decode routing and Prefill bypass _(OPEN, heat=0)_
+- [#419 [RFC] Tenant-scoped quotas and admission control](https://github.com/vllm-project/router/issues/419) — [RFC] Tenant-scoped quotas and admission control _(OPEN, heat=0)_
+- [#420 [RFC] Token-cost-aware QoS fairness for request scheduling](https://github.com/vllm-project/router/issues/420) — [RFC] Token-cost-aware QoS fairness for request scheduling _(OPEN, heat=0)_
+- [#421 [RFC] Topology-aware routing constraints and locality preferences](https://github.com/vllm-project/router/issues/421) — [RFC] Topology-aware routing constraints and locality preferences _(OPEN, heat=0)_
+- [#423 [RFC] Hierarchical routing across clusters and downstream PD Routers](https://github.com/vllm-project/router/issues/423) — [RFC] Hierarchical routing across clusters and downstream PD Routers _(OPEN, heat=0)_
+- [#425 [RFC] Standalone KV placement service and portable remote index provider](https://github.com/vllm-project/router/issues/425) — [RFC] Standalone KV placement service and portable remote index provider _(OPEN, heat=0)_
+- [#427 [RFC] Engine-confirmed physical KV retention and release hints](https://github.com/vllm-project/router/issues/427) — [RFC] Engine-confirmed physical KV retention and release hints _(OPEN, heat=6)_
+- [#428 [RFC] Workflow OSL hints and speculative next-turn KV prefetch](https://github.com/vllm-project/router/issues/428) — [RFC] Workflow OSL hints and speculative next-turn KV prefetch _(OPEN, heat=5)_
+- [#429 [RFC] Multi-Router state recovery and warm-standby HA](https://github.com/vllm-project/router/issues/429) — [RFC] Multi-Router state recovery and warm-standby HA _(OPEN, heat=0)_
+- [#430 [RFC] In-flight generation migration and token continuity](https://github.com/vllm-project/router/issues/430) — [RFC] In-flight generation migration and token continuity _(OPEN, heat=0)_
+- [#431 [RFC] SLO-driven Prefill/Decode autoscaling control loop](https://github.com/vllm-project/router/issues/431) — [RFC] SLO-driven Prefill/Decode autoscaling control loop _(OPEN, heat=0)_
+- [#432 [RFC] Same-host IPC worker backend for vLLM Router](https://github.com/vllm-project/router/issues/432) — [RFC] Same-host IPC worker backend for vLLM Router _(OPEN, heat=0)_
+- [#433 [RFC] Native API compatibility and specialized endpoint routing contract](https://github.com/vllm-project/router/issues/433) — [RFC] Native API compatibility and specialized endpoint routing contract _(OPEN, heat=0)_
+- [#434 [RFC] Kubernetes worker discovery and deployment contract](https://github.com/vllm-project/router/issues/434) — [RFC] Kubernetes worker discovery and deployment contract _(OPEN, heat=0)_
+- [#435 [RFC] Worker overload admission, bounded backpressure, and load shedding](https://github.com/vllm-project/router/issues/435) — [RFC] Worker overload admission, bounded backpressure, and load shedding _(OPEN, heat=0)_
+- [#438 [RFC] KV-aware routing and prefill load for gRPC P/D](https://github.com/vllm-project/router/issues/438) — [RFC] KV-aware routing and prefill load for gRPC P/D _(OPEN, heat=0)_
+- [#439 [RFC] Support DeepInfer as a Router backend](https://github.com/vllm-project/router/issues/439) — [RFC] Support DeepInfer as a Router backend _(OPEN, heat=0)_
+- [#443 [RFC] Worker-reported prefill load for colocated KV-aware routing](https://github.com/vllm-project/router/issues/443) — [RFC] Worker-reported prefill load for colocated KV-aware routing _(OPEN, heat=0)_
+- [#451 [RFC]: Consul service discovery for Router workers](https://github.com/vllm-project/router/issues/451) — [RFC]: Consul service discovery for Router workers _(OPEN, heat=2)_
+- [#473 [RFC]: Hard session affinity with least-in-flight placement for PD serving](https://github.com/vllm-project/router/issues/473) — [RFC]: Hard session affinity with least-in-flight placement for PD serving _(OPEN, heat=0)_
+
+
+## Significant open PRs
+
+- [#7482 [Feature] Add deterministic complete-turn selector over shared transformation plan](https://github.com/vllm-project/semantic-router/pull/7482) — [Feature] Add deterministic complete-turn selector over shared transformation plan
+  - author: bookSiYi1412 · age: 5d · reviewers: Bevisy, TwilightTechie · last activity: 2026-12-02
+- [#7665 [Feature] Add Mistral Large 4 to the Model Catalog](https://github.com/vllm-project/semantic-router/pull/7665) — [Feature] Add Mistral Large 4 to the Model Catalog
+  - author: alinstein · age: 2d · reviewers: TwilightTechie, Zi-Yi-Ming · last activity: 2026-12-02
+- [#7277 [Feature] Admit Reflection Beam 1.0 to the Model Catalog](https://github.com/vllm-project/semantic-router/pull/7277) — [Feature] Admit Reflection Beam 1.0 to the Model Catalog
+  - author: koladefaj · age: 9d · reviewers: TwilightTechie, Zi-Yi-Ming · last activity: 2026-12-02
+- [#7533 [Feature] Attribute System One signal failover in trace and Replay](https://github.com/vllm-project/semantic-router/pull/7533) — [Feature] Attribute System One signal failover in trace and Replay
+  - author: cxf2015 · age: 4d · reviewers: 1fanwang, TwilightTechie, WUKUNTAI-0211, cxf2015, henry3260 · last activity: 2026-12-02
+- [#7088 [Feature] Time each tool call from the harness in the run view](https://github.com/vllm-project/semantic-router/pull/7088) — [Feature] Time each tool call from the harness in the run view
+  - author: subin9 · age: 13d · reviewers: abhinav-m22, subin9, theohsiung · last activity: 2026-12-02
+- [#6688 [Feature] Bring vSR to OpenCode as a native plugin](https://github.com/vllm-project/semantic-router/pull/6688) — [Feature] Bring vSR to OpenCode as a native plugin
+  - author: WUKUNTAI-0211 · age: 16d · reviewers: theohsiung · last activity: 2026-12-02
+- [#7786 [Feature] Name a config with an optional operator tag](https://github.com/vllm-project/semantic-router/pull/7786) — [Feature] Name a config with an optional operator tag
+  - author: manickavela29 · age: 1d · reviewers: Zi-Yi-Ming, manickavela29 · last activity: 2026-12-02
+- [#5140 [Feature] Add a locked uv environment for the domain-adapted embedding scripts](https://github.com/vllm-project/semantic-router/pull/5140) — [Feature] Add a locked uv environment for the domain-adapted embedding scripts
+  - author: 1krsandeep · age: 47d · reviewers: AayushSaini101, TwilightTechie, Zi-Yi-Ming, wilsonwu · last activity: 2026-12-02
+- [#7789 [Bug] Reload Router configs through symlinks](https://github.com/vllm-project/semantic-router/pull/7789) — [Bug] Reload Router configs through symlinks
+  - author: Zi-Yi-Ming · age: 0d · reviewers: PharosEast, TwilightTechie · last activity: 2026-12-02
+- [#7268 [Feature] Serve only explicitly named entrypoints when strict mode is enabled](https://github.com/vllm-project/semantic-router/pull/7268) — [Feature] Serve only explicitly named entrypoints when strict mode is enabled
+  - author: liuxiaocs7 · age: 10d · reviewers: 1fanwang, TwilightTechie · last activity: 2026-12-02
+- [#7203 [Feature] Add Claude Haiku 5.5 to the Model Catalog](https://github.com/vllm-project/semantic-router/pull/7203) — [Feature] Add Claude Haiku 5.5 to the Model Catalog
+  - author: henry3260 · age: 11d · reviewers: TwilightTechie, Zi-Yi-Ming · last activity: 2026-12-02
+- [#7723 [Feature] Add an opt-in standalone greeting routing recipe](https://github.com/vllm-project/semantic-router/pull/7723) — [Feature] Add an opt-in standalone greeting routing recipe
+  - author: darknight054 · age: 1d · reviewers: 1fanwang, TwilightTechie, darknight054 · last activity: 2026-12-02
+- [#7087 [Bug] Make the run view, usage and connect show what happened](https://github.com/vllm-project/semantic-router/pull/7087) — [Bug] Make the run view, usage and connect show what happened
+  - author: subin9 · age: 13d · reviewers: theohsiung · last activity: 2026-12-02
+- [#7320 [Feature] recipe-lab sub 5: the recipe-lab-loop skill and the harness-grade CLI audit](https://github.com/vllm-project/semantic-router/pull/7320) — [Feature] recipe-lab sub 5: the recipe-lab-loop skill and the harness-grade CLI audit
+  - author: PharosEast · age: 8d · reviewers: PharosEast, Zi-Yi-Ming · last activity: 2026-12-02
+- [#3523 [Feature] Add a canonical side-effect-free config diff and dry-run Router API](https://github.com/vllm-project/semantic-router/pull/3523) — [Feature] Add a canonical side-effect-free config diff and dry-run Router API
+  - author: sujal111 · age: 87d · reviewers: Xunzhuo, sujal111 · last activity: 2026-12-02
+- [#7643 [Docs] Document and verify the local Ollama workload quickstart](https://github.com/vllm-project/semantic-router/pull/7643) — [Docs] Document and verify the local Ollama workload quickstart
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7206 [Feature] Accept translation losses per entrypoint, so one gateway serves Claude Code and Codex](https://github.com/vllm-project/semantic-router/pull/7206) — [Feature] Accept translation losses per entrypoint, so one gateway serves Claude Code and Codex
+  - author: PyExtreme · age: 11d · reviewers: PyExtreme, abhinav-m22, chatgpt-codex-connector, subin9 · last activity: 2026-12-02
+- [#7642 [Feature] Compare routing config revisions and review regressions](https://github.com/vllm-project/semantic-router/pull/7642) — [Feature] Compare routing config revisions and review regressions
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7641 [Feature] Show and export side-by-side workload results](https://github.com/vllm-project/semantic-router/pull/7641) — [Feature] Show and export side-by-side workload results
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7205 [Bug] Read every Chat choice in the response guard](https://github.com/vllm-project/semantic-router/pull/7205) — [Bug] Read every Chat choice in the response guard
+  - author: PyExtreme · age: 11d · reviewers: 1fanwang, PyExtreme, TwilightTechie, Zi-Yi-Ming · last activity: 2026-12-02
+- [#7640 [Feature] Run durable paired workload replay through sr-bench](https://github.com/vllm-project/semantic-router/pull/7640) — [Feature] Run durable paired workload replay through sr-bench
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7637 [Feature] Preview and validate JSONL workload imports](https://github.com/vllm-project/semantic-router/pull/7637) — [Feature] Preview and validate JSONL workload imports
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7636 [Feature] Add workload project setup and trace inbox to the Dashboard](https://github.com/vllm-project/semantic-router/pull/7636) — [Feature] Add workload project setup and trace inbox to the Dashboard
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7638 [Feature] Build versioned evaluation datasets from traces and JSONL](https://github.com/vllm-project/semantic-router/pull/7638) — [Feature] Build versioned evaluation datasets from traces and JSONL
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7635 [Feature] Capture application traces with a Python SDK](https://github.com/vllm-project/semantic-router/pull/7635) — [Feature] Capture application traces with a Python SDK
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming · last activity: 2026-12-02
+- [#7634 [Feature] Manage local workload evaluation projects with Postgres](https://github.com/vllm-project/semantic-router/pull/7634) — [Feature] Manage local workload evaluation projects with Postgres
+  - author: TwilightTechie · age: 2d · reviewers: Zi-Yi-Ming, subin9 · last activity: 2026-12-02
+- [#7884 [Bug] Reject stale Dashboard config saves and clear discarded drafts](https://github.com/vllm-project/semantic-router/pull/7884) — [Bug] Reject stale Dashboard config saves and clear discarded drafts
+  - author: justrightnow · age: 0d · reviewers: 1fanwang · last activity: 2026-12-02
+- [#7385 [Feature] recipe-lab sub 10: evaluate skill revisions and search methods under matched budgets](https://github.com/vllm-project/semantic-router/pull/7385) — [Feature] recipe-lab sub 10: evaluate skill revisions and search methods under matched budgets
+  - author: PharosEast · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#7340 [Bug] Stage restart-required changes outside the watched runtime config](https://github.com/vllm-project/semantic-router/pull/7340) — [Bug] Stage restart-required changes outside the watched runtime config
+  - author: khs-alt · age: 8d · reviewers: Zi-Yi-Ming, khs-alt · last activity: 2026-12-02
+- [#7347 [Feature] recipe-lab sub 7: label-free diagnosis, calibrated thresholds and the Speed depth proposal](https://github.com/vllm-project/semantic-router/pull/7347) — [Feature] recipe-lab sub 7: label-free diagnosis, calibrated thresholds and the Speed depth proposal
+  - author: PharosEast · age: 8d · reviewers: — · last activity: 2026-12-02
+- [#7763 [Bug] Apply response guard coverage policy to non-text assistant output](https://github.com/vllm-project/semantic-router/pull/7763) — [Bug] Apply response guard coverage policy to non-text assistant output
+  - author: suntp · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#7384 [Feature] recipe-lab sub 9: plan and run evidence-guided recipe optimization](https://github.com/vllm-project/semantic-router/pull/7384) — [Feature] recipe-lab sub 9: plan and run evidence-guided recipe optimization
+  - author: PharosEast · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#7353 [Feature] recipe-lab sub 8: cold start from labeled cases and the no-dataset Speed draft](https://github.com/vllm-project/semantic-router/pull/7353) — [Feature] recipe-lab sub 8: cold start from labeled cases and the no-dataset Speed draft
+  - author: PharosEast · age: 8d · reviewers: — · last activity: 2026-12-02
+- [#7346 [Feature] recipe-lab sub 6: agentic scenarios - session attribution, route replay and the task driver](https://github.com/vllm-project/semantic-router/pull/7346) — [Feature] recipe-lab sub 6: agentic scenarios - session attribution, route replay and the task driver
+  - author: PharosEast · age: 8d · reviewers: — · last activity: 2026-12-02
+- [#7783 [Bug] Validate preserved ConfigMap credential bindings](https://github.com/vllm-project/semantic-router/pull/7783) — [Bug] Validate preserved ConfigMap credential bindings
+  - author: Ultronious · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#7756 [Feature] recipe-lab sub 13: Add an auditable tree-search allocator for the next routing-recipe experiment](https://github.com/vllm-project/semantic-router/pull/7756) — [Feature] recipe-lab sub 13: Add an auditable tree-search allocator for the next routing-recipe experiment
+  - author: PharosEast · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#7589 [Feature] recipe-lab sub 12: Derive search state, diagnose posture and export selective memory](https://github.com/vllm-project/semantic-router/pull/7589) — [Feature] recipe-lab sub 12: Derive search state, diagnose posture and export selective memory
+  - author: PharosEast · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#7586 [Feature] recipe-lab sub 11: Make maintained recipes searchable from plan-space](https://github.com/vllm-project/semantic-router/pull/7586) — [Feature] recipe-lab sub 11: Make maintained recipes searchable from plan-space
+  - author: PharosEast · age: 3d · reviewers: — · last activity: 2026-12-02
+- [#7265 [Feature] Route inline images by blur and edge density](https://github.com/vllm-project/semantic-router/pull/7265) — [Feature] Route inline images by blur and edge density
+  - author: cxf2015 · age: 10d · reviewers: TwilightTechie, Zi-Yi-Ming, abhinav-m22, cxf2015 · last activity: 2026-12-02
+- [#5795 [Feature] Route an agent turn on the latest assistant tool calls](https://github.com/vllm-project/semantic-router/pull/5795) — [Feature] Route an agent turn on the latest assistant tool calls
+  - author: subin9 · age: 27d · reviewers: drivebyer, subin9 · last activity: 2026-12-02
+- [#7857 [Feature] Let multi_factor choose with CONCUR estimates in apply mode](https://github.com/vllm-project/semantic-router/pull/7857) — [Feature] Let multi_factor choose with CONCUR estimates in apply mode
+  - author: weiyueli7 · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#7639 [Feature] Review and freeze workload comparison plans](https://github.com/vllm-project/semantic-router/pull/7639) — [Feature] Review and freeze workload comparison plans
+  - author: TwilightTechie · age: 2d · reviewers: — · last activity: 2026-12-01
+- [#7395 [Bug] Run the checkout's commit images from a source install](https://github.com/vllm-project/semantic-router/pull/7395) — [Bug] Run the checkout's commit images from a source install
+  - author: TwilightTechie · age: 7d · reviewers: — · last activity: 2026-12-01
+- [#5293 [Bug] Accept arbitrary JSON metadata values in Chat and Responses decoders](https://github.com/vllm-project/semantic-router/pull/5293) — [Bug] Accept arbitrary JSON metadata values in Chat and Responses decoders
+  - author: Paramveersingh-S · age: 43d · reviewers: Paramveersingh-S, subin9, wilsonwu · last activity: 2026-12-01
+- [#6387 [CI/Build] Add independent PR latency monitoring and Slack alert setup](https://github.com/vllm-project/semantic-router/pull/6387) — [CI/Build] Add independent PR latency monitoring and Slack alert setup
+  - author: TwilightTechie · age: 19d · reviewers: Zi-Yi-Ming, subin9 · last activity: 2026-12-01
+- [#7797 [CI/Build] Preserve automatic test receipts across CI reruns](https://github.com/vllm-project/semantic-router/pull/7797) — [CI/Build] Preserve automatic test receipts across CI reruns
+  - author: Zi-Yi-Ming · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#7332 [CI/Build] Require verified qualification in the merge queue](https://github.com/vllm-project/semantic-router/pull/7332) — [CI/Build] Require verified qualification in the merge queue
+  - author: Zi-Yi-Ming · age: 8d · reviewers: PharosEast · last activity: 2026-12-01
+- [#6957 [Bug] Drop the whitespace a reasoning parser leaves before the answer](https://github.com/vllm-project/semantic-router/pull/6957) — [Bug] Drop the whitespace a reasoning parser leaves before the answer
+  - author: 1fanwang · age: 13d · reviewers: 1fanwang, TwilightTechie, Zi-Yi-Ming · last activity: 2026-12-01
+- [#7266 [Feature] Add Qwen4-Max to the Model Catalog](https://github.com/vllm-project/semantic-router/pull/7266) — [Feature] Add Qwen4-Max to the Model Catalog
+  - author: sujal111 · age: 10d · reviewers: Zi-Yi-Ming · last activity: 2026-12-01
+- [#6782 Bump the uv group across 8 directories with 7 updates](https://github.com/vllm-project/semantic-router/pull/6782) — Bump the uv group across 8 directories with 7 updates
+  - author: dependabot · age: 15d · reviewers: — · last activity: 2026-12-01
+- [#6414 [Feature] Serve the OpenAI Videos API with id-carried routing](https://github.com/vllm-project/semantic-router/pull/6414) — [Feature] Serve the OpenAI Videos API with id-carried routing
+  - author: Bevisy · age: 19d · reviewers: 1fanwang, Bevisy · last activity: 2026-12-01
+- [#6406 [Feature] Carry Chat Completions audio output as a neutral artifact](https://github.com/vllm-project/semantic-router/pull/6406) — [Feature] Carry Chat Completions audio output as a neutral artifact
+  - author: Bevisy · age: 19d · reviewers: 1fanwang, Bevisy, drivebyer · last activity: 2026-12-01
+- [#4935 [Feature] Add the AMD AI PC CPU profile and recipe](https://github.com/vllm-project/semantic-router/pull/4935) — [Feature] Add the AMD AI PC CPU profile and recipe
+  - author: ankit373 · age: 51d · reviewers: — · last activity: 2026-12-01
+- [#4986 [Feature] Backend telemetry contract and load-aware replica balancing](https://github.com/vllm-project/semantic-router/pull/4986) — [Feature] Backend telemetry contract and load-aware replica balancing
+  - author: Peterren · age: 50d · reviewers: 1fanwang, WUKUNTAI-0211 · last activity: 2026-11-30
+- [#2892 [Router] Unify Looper candidate-panel execution semantics for Fusion and ReMoM](https://github.com/vllm-project/semantic-router/pull/2892) — [Router] Unify Looper candidate-panel execution semantics for Fusion and ReMoM
+  - author: shaunakgalvankar · age: 109d · reviewers: Xunzhuo · last activity: 2026-11-30
+- [#7565 [Feature] Explain model-pool Pareto roles and evidence gaps](https://github.com/vllm-project/semantic-router/pull/7565) — [Feature] Explain model-pool Pareto roles and evidence gaps
+  - author: rudrakshkarpe · age: 3d · reviewers: cxf2015 · last activity: 2026-11-30
+- [#3428 [Feature] Add per-model request, stream idle, and connect timeouts to the reliability block](https://github.com/vllm-project/semantic-router/pull/3428) — [Feature] Add per-model request, stream idle, and connect timeouts to the reliability block
+  - author: ZireaelK · age: 89d · reviewers: Bevisy, FAUST-BENCHOU, Xunzhuo · last activity: 2026-11-29
+- [#5572 [Feature] Complete live KV handoff and cache mapper weights](https://github.com/vllm-project/semantic-router/pull/5572) — [Feature] Complete live KV handoff and cache mapper weights
+  - author: ima-helikoptaaa · age: 34d · reviewers: — · last activity: 2026-11-29
+- [#5579 [Feature] Record verified harness versions and the granularity their captures support](https://github.com/vllm-project/semantic-router/pull/5579) — [Feature] Record verified harness versions and the granularity their captures support
+  - author: sujal111 · age: 34d · reviewers: — · last activity: 2026-11-29
+- [#5239 [Bug] Bound dashboard config mutation request bodies](https://github.com/vllm-project/semantic-router/pull/5239) — [Bug] Bound dashboard config mutation request bodies
+  - author: 1krsandeep · age: 44d · reviewers: — · last activity: 2026-11-29
+- [#7577 [Test] Add live Envoy AI Gateway E2E suite for Fusion Chat native streaming](https://github.com/vllm-project/semantic-router/pull/7577) — [Test] Add live Envoy AI Gateway E2E suite for Fusion Chat native streaming
+  - author: ZireaelK · age: 3d · reviewers: — · last activity: 2026-11-29
+- [#4202 [Feature] Opt-in post-write Router Memory consolidation](https://github.com/vllm-project/semantic-router/pull/4202) — [Feature] Opt-in post-write Router Memory consolidation
+  - author: pranavthakur-x · age: 67d · reviewers: Xunzhuo, Zi-Yi-Ming, abhinav-m22, pranavthakur-x · last activity: 2026-11-29
+- [#6927 [Bug] Refuse writer saves that give a reference a new destination](https://github.com/vllm-project/semantic-router/pull/6927) — [Bug] Refuse writer saves that give a reference a new destination
+  - author: subin9 · age: 14d · reviewers: — · last activity: 2026-11-28
+- [#5370 [Feature] Choose a default model from agent-run outcomes in recipe learning](https://github.com/vllm-project/semantic-router/pull/5370) — [Feature] Choose a default model from agent-run outcomes in recipe learning
+  - author: subin9 · age: 41d · reviewers: liuxiaocs7, subin9 · last activity: 2026-11-28
+- [#3786 [Feature] Reset eligible history safely on topic change](https://github.com/vllm-project/semantic-router/pull/3786) — [Feature] Reset eligible history safely on topic change
+  - author: PepperoniBlvd · age: 79d · reviewers: — · last activity: 2026-11-28
+- [#5697 [Bug] Make tool name and description byte limits configurable](https://github.com/vllm-project/semantic-router/pull/5697) — [Bug] Make tool name and description byte limits configurable
+  - author: avichal-08 · age: 30d · reviewers: abhinav-m22, copilot-pull-request-reviewer · last activity: 2026-11-28
+- [#5392 [Feature] Add a GB10 deployment qualification profile](https://github.com/vllm-project/semantic-router/pull/5392) — [Feature] Add a GB10 deployment qualification profile
+  - author: 1krsandeep · age: 41d · reviewers: — · last activity: 2026-11-28
+- [#7544 [Research] Qualify a Vela3 Fast FactCheck adapter](https://github.com/vllm-project/semantic-router/pull/7544) — [Research] Qualify a Vela3 Fast FactCheck adapter
+  - author: LeON-Nie-code · age: 4d · reviewers: — · last activity: 2026-11-28
+- [#7344 [Feature] Add a GitHub Copilot CLI plugin to the agent harness](https://github.com/vllm-project/semantic-router/pull/7344) — [Feature] Add a GitHub Copilot CLI plugin to the agent harness
+  - author: 1fanwang · age: 8d · reviewers: PharosEast · last activity: 2026-11-28
+- [#6000 [Feature] Record session workload diagnostics in sr-bench](https://github.com/vllm-project/semantic-router/pull/6000) — [Feature] Record session workload diagnostics in sr-bench
+  - author: 1fanwang · age: 24d · reviewers: — · last activity: 2026-11-28
+- [#5427 [Bug] Preserve the last valid config when backend discovery fails](https://github.com/vllm-project/semantic-router/pull/5427) — [Bug] Preserve the last valid config when backend discovery fails
+  - author: xfd1215 · age: 39d · reviewers: drivebyer · last activity: 2026-11-28
+- [#2838 [Dashboard] reuse ExpressionBuilder for nested recipe decision editing](https://github.com/vllm-project/semantic-router/pull/2838) — [Dashboard] reuse ExpressionBuilder for nested recipe decision editing
+  - author: shaunakgalvankar · age: 113d · reviewers: Xunzhuo · last activity: 2026-11-26
+- [#5472 [Feature] Measure native reasoning conditions in sr-bench](https://github.com/vllm-project/semantic-router/pull/5472) — [Feature] Measure native reasoning conditions in sr-bench
+  - author: 1fanwang · age: 37d · reviewers: — · last activity: 2026-11-26
+- [#5451 [Feature] Add native plain reasoning diagnostics to sr-bench](https://github.com/vllm-project/semantic-router/pull/5451) — [Feature] Add native plain reasoning diagnostics to sr-bench
+  - author: 1fanwang · age: 38d · reviewers: — · last activity: 2026-11-26
+- [#4485 [Feature] Evaluate task-scoped provider faults in sr-bench](https://github.com/vllm-project/semantic-router/pull/4485) — [Feature] Evaluate task-scoped provider faults in sr-bench
+  - author: ZireaelK · age: 60d · reviewers: 1fanwang, Xunzhuo, ZireaelK · last activity: 2026-11-26
+- [#7082 [Bug] Answer a streamed block so agent harnesses end the turn](https://github.com/vllm-project/semantic-router/pull/7082) — [Bug] Answer a streamed block so agent harnesses end the turn
+  - author: subin9 · age: 13d · reviewers: abhinav-m22, subin9 · last activity: 2026-11-25
+- [#2507 [Security] Bound external RAG API payloads](https://github.com/vllm-project/semantic-router/pull/2507) — [Security] Bound external RAG API payloads
+  - author: iroiro147 · age: 141d · reviewers: Bevisy, FAUST-BENCHOU, Xunzhuo, iroiro147 · last activity: 2026-11-24
+- [#3311 [Bug] Support NVIDIA Dynamo nvext in requests and responses](https://github.com/vllm-project/semantic-router/pull/3311) — [Bug] Support NVIDIA Dynamo nvext in requests and responses
+  - author: cr-zhao · age: 91d · reviewers: FAUST-BENCHOU, Xunzhuo, cr-zhao · last activity: 2026-11-24
+- [#5056 [Router] Recover memory store when backend becomes reachable (#4875)](https://github.com/vllm-project/semantic-router/pull/5056) — [Router] Recover memory store when backend becomes reachable (#4875)
+  - author: pranavthakur-x · age: 49d · reviewers: — · last activity: 2026-11-24
+- [#7348 [Feature] Serve a web search MCP tool for coding agents](https://github.com/vllm-project/semantic-router/pull/7348) — [Feature] Serve a web search MCP tool for coding agents
+  - author: leo922oel · age: 8d · reviewers: — · last activity: 2026-11-24
+- [#4260 [Bug] Stop injecting a superseded memory beside its correction](https://github.com/vllm-project/semantic-router/pull/4260) — [Bug] Stop injecting a superseded memory beside its correction
+  - author: 1fanwang · age: 66d · reviewers: 1fanwang, Xunzhuo · last activity: 2026-11-24
+- [#5529 [Bug] Redact residual vsr_context_retrieve calls and preserve mixed assistant content](https://github.com/vllm-project/semantic-router/pull/5529) — [Bug] Redact residual vsr_context_retrieve calls and preserve mixed assistant content
+  - author: pranavthakur-x · age: 36d · reviewers: Bevisy, Zi-Yi-Ming, abhinav-m22 · last activity: 2026-11-24
+- [#4842 [Bug] Make Router Memory stores close cleanly and fail the same way when off](https://github.com/vllm-project/semantic-router/pull/4842) — [Bug] Make Router Memory stores close cleanly and fail the same way when off
+  - author: abhinav-m22 · age: 53d · reviewers: Bevisy, Xunzhuo, abhinav-m22 · last activity: 2026-11-24
+- [#4765 [Feature] Serve external ModernBERT NLI decisions](https://github.com/vllm-project/semantic-router/pull/4765) — [Feature] Serve external ModernBERT NLI decisions
+  - author: TwilightTechie · age: 54d · reviewers: TwilightTechie, Xunzhuo, subin9 · last activity: 2026-11-23
+- [#5174 [Feature] Run the training shell scripts and Make targets through uv](https://github.com/vllm-project/semantic-router/pull/5174) — [Feature] Run the training shell scripts and Make targets through uv
+  - author: salhmed · age: 46d · reviewers: Zi-Yi-Ming, ramkrishs · last activity: 2026-11-22
+- [#4648 [Feature] Add experimental Apple MPS host runtime support](https://github.com/vllm-project/semantic-router/pull/4648) — [Feature] Add experimental Apple MPS host runtime support
+  - author: katara-Jayprakash · age: 56d · reviewers: TwilightTechie, Xunzhuo, katara-Jayprakash · last activity: 2026-11-22
+- [#5059 [Feature] Model runtime: admit late hot graph shapes under cache pressure](https://github.com/vllm-project/semantic-router/pull/5059) — [Feature] Model runtime: admit late hot graph shapes under cache pressure
+  - author: Peterren · age: 49d · reviewers: PharosEast, subin9 · last activity: 2026-11-21
+- [#6031 [Feature] Add per-session token reservations to Router session memory](https://github.com/vllm-project/semantic-router/pull/6031) — [Feature] Add per-session token reservations to Router session memory
+  - author: sohom-cs · age: 22d · reviewers: abhinav-m22, chatgpt-codex-connector, sohom-cs · last activity: 2026-11-21
+- [#5139 [CI/Build] Check that training uv.lock files stay current](https://github.com/vllm-project/semantic-router/pull/5139) — [CI/Build] Check that training uv.lock files stay current
+  - author: 1krsandeep · age: 47d · reviewers: — · last activity: 2026-11-20
+- [#5390 [Bug] Refuse a vector store format that no text extractor reads](https://github.com/vllm-project/semantic-router/pull/5390) — [Bug] Refuse a vector store format that no text extractor reads
+  - author: Saged679 · age: 41d · reviewers: Bevisy · last activity: 2026-11-20
+- [#5397 [Feature] Account for external Looper verifier token usage](https://github.com/vllm-project/semantic-router/pull/5397) — [Feature] Account for external Looper verifier token usage
+  - author: snorfyang · age: 41d · reviewers: — · last activity: 2026-11-20
+- [#5467 build(deps): bump the uv group across 12 directories with 8 updates](https://github.com/vllm-project/semantic-router/pull/5467) — build(deps): bump the uv group across 12 directories with 8 updates
+  - author: dependabot · age: 37d · reviewers: — · last activity: 2026-11-20
+- [#5755 [Feature] Keyword: match credential patterns in tool results](https://github.com/vllm-project/semantic-router/pull/5755) — [Feature] Keyword: match credential patterns in tool results
+  - author: alexbuuuuuu · age: 28d · reviewers: Zi-Yi-Ming, copilot-pull-request-reviewer · last activity: 2026-11-20
+- [#6055 build(deps): bump the uv group across 5 directories with 2 updates](https://github.com/vllm-project/semantic-router/pull/6055) — build(deps): bump the uv group across 5 directories with 2 updates
+  - author: dependabot · age: 22d · reviewers: — · last activity: 2026-11-20
+- [#6304 [Bug] Hide the secrets vSR redact let through, and keep the values it hid that are not secrets](https://github.com/vllm-project/semantic-router/pull/6304) — [Bug] Hide the secrets vSR redact let through, and keep the values it hid that are not secrets
+  - author: yaojiejia · age: 20d · reviewers: abhinav-m22, alexbuuuuuu · last activity: 2026-11-20
+- [#6781 Bump the uv group across 6 directories with 8 updates](https://github.com/vllm-project/semantic-router/pull/6781) — Bump the uv group across 6 directories with 8 updates
+  - author: dependabot · age: 15d · reviewers: — · last activity: 2026-11-20
+- [#7089 [Test] Mark single-class feedback baseline runs as non-comparable](https://github.com/vllm-project/semantic-router/pull/7089) — [Test] Mark single-class feedback baseline runs as non-comparable
+  - author: elysia395 · age: 13d · reviewers: Zi-Yi-Ming · last activity: 2026-11-19
+- [#5448 [Feature] Run DRACO rubric diagnostics through sr-bench](https://github.com/vllm-project/semantic-router/pull/5448) — [Feature] Run DRACO rubric diagnostics through sr-bench
+  - author: 1fanwang · age: 38d · reviewers: — · last activity: 2026-11-19
+- [#5450 [Feature] Add an EvalScope-derived GPQA diagnostic](https://github.com/vllm-project/semantic-router/pull/5450) — [Feature] Add an EvalScope-derived GPQA diagnostic
+  - author: 1fanwang · age: 38d · reviewers: — · last activity: 2026-11-19
+- [#5376 [Feature] Run Claude Code on Harbor tasks through the Router and report each trial](https://github.com/vllm-project/semantic-router/pull/5376) — [Feature] Run Claude Code on Harbor tasks through the Router and report each trial
+  - author: subin9 · age: 41d · reviewers: — · last activity: 2026-11-19
+- [#5377 [Feature] Replay recorded agent runs through the Router](https://github.com/vllm-project/semantic-router/pull/5377) — [Feature] Replay recorded agent runs through the Router
+  - author: subin9 · age: 41d · reviewers: — · last activity: 2026-11-19
+- [#5436 [Feature] Add a legacy MMLU-Pro diagnostic to sr-bench](https://github.com/vllm-project/semantic-router/pull/5436) — [Feature] Add a legacy MMLU-Pro diagnostic to sr-bench
+  - author: 1fanwang · age: 38d · reviewers: — · last activity: 2026-11-17
+- [#4914 [Bug] Accept flat usage detail fields on Chat responses](https://github.com/vllm-project/semantic-router/pull/4914) — [Bug] Accept flat usage detail fields on Chat responses
+  - author: skygunner · age: 51d · reviewers: 1fanwang, Xunzhuo, skygunner · last activity: 2026-11-17
+- [#4964 [Feature] Run the coding-agent session replay through sr-bench](https://github.com/vllm-project/semantic-router/pull/4964) — [Feature] Run the coding-agent session replay through sr-bench
+  - author: Vaivaswat2244 · age: 50d · reviewers: 1fanwang · last activity: 2026-11-17
+- [#5248 [Feature] Add response-cache inspection and lifecycle management CLI](https://github.com/vllm-project/semantic-router/pull/5248) — [Feature] Add response-cache inspection and lifecycle management CLI
+  - author: ZireaelK · age: 44d · reviewers: — · last activity: 2026-11-17
+- [#4884 [Feature] Router: opt-in images and videos for decision calls](https://github.com/vllm-project/semantic-router/pull/4884) — [Feature] Router: opt-in images and videos for decision calls
+  - author: rudrakshkarpe · age: 51d · reviewers: WUKUNTAI-0211, Xunzhuo, rudrakshkarpe · last activity: 2026-11-16
+- [#3527 [Test] Add selector algorithm E2E coverage foundation](https://github.com/vllm-project/semantic-router/pull/3527) — [Test] Add selector algorithm E2E coverage foundation
+  - author: LiXuanqi · age: 87d · reviewers: LiXuanqi, Xunzhuo, rishabhsinha17 · last activity: 2026-11-16
+- [#4323 [Bug] Derive Anthropic content extension checks from the direction-aware variant allow-list](https://github.com/vllm-project/semantic-router/pull/4323) — [Bug] Derive Anthropic content extension checks from the direction-aware variant allow-list
+  - author: ankit373 · age: 65d · reviewers: Bevisy, Xunzhuo, ankit373 · last activity: 2026-11-15
+- [#3721 [Feature] Add shared per-ModelRef completion-token limits at provider dispatch](https://github.com/vllm-project/semantic-router/pull/3721) — [Feature] Add shared per-ModelRef completion-token limits at provider dispatch
+  - author: sujal111 · age: 82d · reviewers: Xunzhuo, sujal111 · last activity: 2026-11-15
+- [#2897 [Bug] Match keyword signals against prior user messages](https://github.com/vllm-project/semantic-router/pull/2897) — [Bug] Match keyword signals against prior user messages
+  - author: uuzzrm · age: 109d · reviewers: AayushSaini101, Xunzhuo, abhinav-m22, uuzzrm · last activity: 2026-11-13
+- [#2887 [Router] Carry compute budget and routing evidence into Looper execution](https://github.com/vllm-project/semantic-router/pull/2887) — [Router] Carry compute budget and routing evidence into Looper execution
+  - author: shaunakgalvankar · age: 110d · reviewers: Xunzhuo · last activity: 2026-11-13
+- [#2767 [Config] Gate canonical input on a supported version](https://github.com/vllm-project/semantic-router/pull/2767) — [Config] Gate canonical input on a supported version
+  - author: ankit373 · age: 120d · reviewers: AayushSaini101, FAUST-BENCHOU, Xunzhuo, ankit373 · last activity: 2026-11-13
+- [#5053 [Feature] Add typed classification inputs and partial batch results](https://github.com/vllm-project/semantic-router/pull/5053) — [Feature] Add typed classification inputs and partial batch results
+  - author: is-Xiaoen · age: 49d · reviewers: — · last activity: 2026-11-12
+- [#6388 [Feature] Hold session token reservations in the shared Redis store](https://github.com/vllm-project/semantic-router/pull/6388) — [Feature] Hold session token reservations in the shared Redis store
+  - author: sohom-cs · age: 19d · reviewers: — · last activity: 2026-11-12
+- [#6338 [Bug] Upgrade Pillow to 13.0.0 in the training locks](https://github.com/vllm-project/semantic-router/pull/6338) — [Bug] Upgrade Pillow to 13.0.0 in the training locks
+  - author: WUKUNTAI-0211 · age: 20d · reviewers: — · last activity: 2026-11-12
+- [#5588 [Research] Measure whether a restart is a safe point to switch models](https://github.com/vllm-project/semantic-router/pull/5588) — [Research] Measure whether a restart is a safe point to switch models
+  - author: 1krsandeep · age: 34d · reviewers: Kaap10 · last activity: 2026-11-12
+- [#5473 [Feature] Run the cache probe through sr-bench](https://github.com/vllm-project/semantic-router/pull/5473) — [Feature] Run the cache probe through sr-bench
+  - author: 1fanwang · age: 37d · reviewers: — · last activity: 2026-11-11
+- [#4526 [Feature] Add a KL evaluation for KV mapper artifacts](https://github.com/vllm-project/semantic-router/pull/4526) — [Feature] Add a KL evaluation for KV mapper artifacts
+  - author: subin9 · age: 59d · reviewers: — · last activity: 2026-11-11
+- [#5379 [Proposal] Coding agents through the Router](https://github.com/vllm-project/semantic-router/pull/5379) — [Proposal] Coding agents through the Router
+  - author: subin9 · age: 41d · reviewers: WUKUNTAI-0211 · last activity: 2026-11-11
+- [#5371 [Research] Measure prefix reuse and subagent boundaries in coding-agent sessions](https://github.com/vllm-project/semantic-router/pull/5371) — [Research] Measure prefix reuse and subagent boundaries in coding-agent sessions
+  - author: subin9 · age: 41d · reviewers: — · last activity: 2026-11-11
+- [#5375 [Research] Ship the judge answers behind the routing policy results](https://github.com/vllm-project/semantic-router/pull/5375) — [Research] Ship the judge answers behind the routing policy results
+  - author: subin9 · age: 41d · reviewers: — · last activity: 2026-11-11
+- [#5518 [Bug] Support forwarded fields in request_params and validate blocked_params (#5402)](https://github.com/vllm-project/semantic-router/pull/5518) — [Bug] Support forwarded fields in request_params and validate blocked_params (#5402)
+  - author: Paramveersingh-S · age: 36d · reviewers: — · last activity: 2026-11-11
+- [#3254 [Docs] i18n: add 2026-08-24-join-vllm-sr-workgroups](https://github.com/vllm-project/semantic-router/pull/3254) — [Docs] i18n: add 2026-08-24-join-vllm-sr-workgroups
+  - author: windsonsea · age: 92d · reviewers: FAUST-BENCHOU, Xunzhuo · last activity: 2026-11-11
+- [#4819 [Feature] Add configurable decision rule depth and node limits](https://github.com/vllm-project/semantic-router/pull/4819) — [Feature] Add configurable decision rule depth and node limits
+  - author: truddy0 · age: 53d · reviewers: Xunzhuo · last activity: 2026-11-11
+- [#5108 [Feature] Prefer MiniMax Flash and retain explicit legacy models](https://github.com/vllm-project/semantic-router/pull/5108) — [Feature] Prefer MiniMax Flash and retain explicit legacy models
+  - author: octo-patch · age: 48d · reviewers: — · last activity: 2026-11-10
+- [#5088 [Feature] Add a locked uv environment for the safety classifier](https://github.com/vllm-project/semantic-router/pull/5088) — [Feature] Add a locked uv environment for the safety classifier
+  - author: skygunner · age: 48d · reviewers: — · last activity: 2026-11-10
+- [#5089 [Feature] Add a locked uv environment for the sequence repair trainer](https://github.com/vllm-project/semantic-router/pull/5089) — [Feature] Add a locked uv environment for the sequence repair trainer
+  - author: skygunner · age: 48d · reviewers: — · last activity: 2026-11-10
+- [#5087 [Feature] Add a locked uv environment for the cache embedding trainer](https://github.com/vllm-project/semantic-router/pull/5087) — [Feature] Add a locked uv environment for the cache embedding trainer
+  - author: skygunner · age: 48d · reviewers: — · last activity: 2026-11-10
+- [#5575 [Feature] Preserve configured agent identity across stateless Responses calls](https://github.com/vllm-project/semantic-router/pull/5575) — [Feature] Preserve configured agent identity across stateless Responses calls
+  - author: 1krsandeep · age: 34d · reviewers: theohsiung · last activity: 2026-11-10
+- [#5576 [Feature] Run Codex CLI on Harbor tasks through the Router](https://github.com/vllm-project/semantic-router/pull/5576) — [Feature] Run Codex CLI on Harbor tasks through the Router
+  - author: 1krsandeep · age: 34d · reviewers: — · last activity: 2026-11-10
+- [#4030 [Test] Derive the baseline-suite effective selection and gate its drift](https://github.com/vllm-project/semantic-router/pull/4030) — [Test] Derive the baseline-suite effective selection and gate its drift
+  - author: gavinkvx · age: 71d · reviewers: Xunzhuo, gavinkvx · last activity: 2026-11-10
+- [#3518 [Feature] Add typed success estimates and immutable evidence snapshots](https://github.com/vllm-project/semantic-router/pull/3518) — [Feature] Add typed success estimates and immutable evidence snapshots
+  - author: sujal111 · age: 87d · reviewers: WUKUNTAI-0211, Xunzhuo, sujal111 · last activity: 2026-11-10
+- [#3502 [Feature] Remove full-keyspace Redis scans with bounded conversation secondary index](https://github.com/vllm-project/semantic-router/pull/3502) — [Feature] Remove full-keyspace Redis scans with bounded conversation secondary index
+  - author: Zheng-Lu · age: 88d · reviewers: FAUST-BENCHOU, Xunzhuo, Zheng-Lu, gagandhakrey · last activity: 2026-11-10
+- [#5543 [Research] Add the paid-exploration stream and local SWE judge inputs](https://github.com/vllm-project/semantic-router/pull/5543) — [Research] Add the paid-exploration stream and local SWE judge inputs
+  - author: 1krsandeep · age: 35d · reviewers: — · last activity: 2026-11-10
+- [#5542 [Feature] Opt in to FlashAttention-3 for Hopper state-once attention](https://github.com/vllm-project/semantic-router/pull/5542) — [Feature] Opt in to FlashAttention-3 for Hopper state-once attention
+  - author: 1krsandeep · age: 35d · reviewers: — · last activity: 2026-11-10
+- [#4001 [Test] Cover context compression effects at the provider boundary](https://github.com/vllm-project/semantic-router/pull/4001) — [Test] Cover context compression effects at the provider boundary
+  - author: P-Slark · age: 72d · reviewers: P-Slark, Xunzhuo · last activity: 2026-11-10
+- [#4002 [Test] Cover RAG provider injection](https://github.com/vllm-project/semantic-router/pull/4002) — [Test] Cover RAG provider injection
+  - author: P-Slark · age: 72d · reviewers: P-Slark, Xunzhuo · last activity: 2026-11-10
+- [#3987 [Feature] Deduplicate adjacent repeated context turns without changing conversation semantics](https://github.com/vllm-project/semantic-router/pull/3987) — [Feature] Deduplicate adjacent repeated context turns without changing conversation semantics
+  - author: yaojiejia · age: 72d · reviewers: Xunzhuo, yaojiejia · last activity: 2026-11-10
+- [#4989 [Bug] Bound Router Replay retention, pagination, and record size across stores](https://github.com/vllm-project/semantic-router/pull/4989) — [Bug] Bound Router Replay retention, pagination, and record size across stores
+  - author: theminjunchoi · age: 50d · reviewers: Xunzhuo, theminjunchoi · last activity: 2026-11-10
+- [#2391 [Inference] Add backend telemetry contract](https://github.com/vllm-project/semantic-router/pull/2391) — [Inference] Add backend telemetry contract
+  - author: haowu1234 · age: 148d · reviewers: FAUST-BENCHOU, Xunzhuo, haowu1234 · last activity: 2026-11-10
+- [#4426 [Feature] Add a version-1 handoff envelope with idempotent retries, cancellation, and receipts](https://github.com/vllm-project/semantic-router/pull/4426) — [Feature] Add a version-1 handoff envelope with idempotent retries, cancellation, and receipts
+  - author: charles-chenzz · age: 62d · reviewers: — · last activity: 2026-11-10
+- [#2873 [Dashboard] consume exact recipe-scoped EvalTrace in Topology](https://github.com/vllm-project/semantic-router/pull/2873) — [Dashboard] consume exact recipe-scoped EvalTrace in Topology
+  - author: shaunakgalvankar · age: 112d · reviewers: Xunzhuo · last activity: 2026-11-10
+- [#4902 [Feature] Add SystemOne relevance scoring for retrieved RAG candidates](https://github.com/vllm-project/semantic-router/pull/4902) — [Feature] Add SystemOne relevance scoring for retrieved RAG candidates
+  - author: rudrakshkarpe · age: 51d · reviewers: Xunzhuo · last activity: 2026-11-10
+- [#4849 [Feature] Carry agent lineage and delegated-role facts into model selection](https://github.com/vllm-project/semantic-router/pull/4849) — [Feature] Carry agent lineage and delegated-role facts into model selection
+  - author: patpanda94 · age: 52d · reviewers: Xunzhuo, patpanda94 · last activity: 2026-11-10
+- [#4336 [Research] Establish shared Jev/Kai/Vela pilot and capture Jev evidence](https://github.com/vllm-project/semantic-router/pull/4336) — [Research] Establish shared Jev/Kai/Vela pilot and capture Jev evidence
+  - author: yuki-uix · age: 64d · reviewers: Xunzhuo · last activity: 2026-11-10
+- [#4797 [Feature] Enable safe local sticky tool selection in ExtProc (#3347 Phase 3)](https://github.com/vllm-project/semantic-router/pull/4797) — [Feature] Enable safe local sticky tool selection in ExtProc (#3347 Phase 3)
+  - author: Zheng-Lu · age: 53d · reviewers: Xunzhuo, Zheng-Lu · last activity: 2026-11-10
+- [#5235 [Bug] Add preserve_unknown_chat_fields to forward unknown OpenAI Chat fields](https://github.com/vllm-project/semantic-router/pull/5235) — [Bug] Add preserve_unknown_chat_fields to forward unknown OpenAI Chat fields
+  - author: yyzxw · age: 44d · reviewers: — · last activity: 2026-11-10
+- [#2665 [Bug] Make password resets transactional](https://github.com/vllm-project/semantic-router/pull/2665) — [Bug] Make password resets transactional
+  - author: haowu1234 · age: 130d · reviewers: FAUST-BENCHOU, Xunzhuo · last activity: 2026-11-10
+- [#5221 [Research] Adopt BOTH-policy ruling, record human spot-check, add second-labeler sheet (#3198)](https://github.com/vllm-project/semantic-router/pull/5221) — [Research] Adopt BOTH-policy ruling, record human spot-check, add second-labeler sheet (#3198)
+  - author: ramkrishs · age: 45d · reviewers: — · last activity: 2026-11-10
+- [#4677 [Feature] Helm chart for the operator](https://github.com/vllm-project/semantic-router/pull/4677) — [Feature] Helm chart for the operator
+  - author: joshuacox · age: 56d · reviewers: Xunzhuo · last activity: 2026-11-10
+- [#5639 build(deps): bump the uv group across 6 directories with 2 updates](https://github.com/vllm-project/semantic-router/pull/5639) — build(deps): bump the uv group across 6 directories with 2 updates
+  - author: dependabot · age: 33d · reviewers: — · last activity: 2026-11-10
+- [#5731 [Feature] SGLang adapter for backend telemetry and load-aware balancing](https://github.com/vllm-project/semantic-router/pull/5731) — [Feature] SGLang adapter for backend telemetry and load-aware balancing
+  - author: sohom-cs · age: 29d · reviewers: — · last activity: 2026-11-09
+- [#2461 [CI/Build] Add optional maintainer board apply mode](https://github.com/vllm-project/semantic-router/pull/2461) — [CI/Build] Add optional maintainer board apply mode
+  - author: haritha3320 · age: 142d · reviewers: FAUST-BENCHOU, Xunzhuo · last activity: 2026-11-02
+- [#2307 [Feature] Add LinUCB and Linear Thompson routing strategies](https://github.com/vllm-project/semantic-router/pull/2307) — [Feature] Add LinUCB and Linear Thompson routing strategies
+  - author: haowu1234 · age: 154d · reviewers: FAUST-BENCHOU, Xunzhuo · last activity: 2026-11-02
+- [#4081 [Feature] Native /v1/audio/speech routing to speech backends (non-streaming MVP)](https://github.com/vllm-project/semantic-router/pull/4081) — [Feature] Native /v1/audio/speech routing to speech backends (non-streaming MVP)
+  - author: sachin7695 · age: 69d · reviewers: — · last activity: 2026-10-15
+- [#4173 [Research] Add a counterfactual and state-reduction audit PoC for Router Replay](https://github.com/vllm-project/semantic-router/pull/4173) — [Research] Add a counterfactual and state-reduction audit PoC for Router Replay
+  - author: LioEinaudi · age: 68d · reviewers: — · last activity: 2026-09-25
+- [#1718 [Bug] Fix Anthropic thinking support](https://github.com/vllm-project/semantic-router/pull/1718) — [Bug] Fix Anthropic thinking support
+  - author: eformat · age: 239d · reviewers: — · last activity: 2026-09-07
+- [#2392 [Inference] Add vLLM backend telemetry adapter](https://github.com/vllm-project/semantic-router/pull/2392) — [Inference] Add vLLM backend telemetry adapter
+  - author: haowu1234 · age: 147d · reviewers: Xunzhuo · last activity: 2026-09-07
+- [#2397 [Inference] Add Envoy backend endpoint selection](https://github.com/vllm-project/semantic-router/pull/2397) — [Inference] Add Envoy backend endpoint selection
+  - author: haowu1234 · age: 147d · reviewers: Xunzhuo · last activity: 2026-09-07
+- [#2408 [Inference] Add artifact-aware AMD ONNX provider policy](https://github.com/vllm-project/semantic-router/pull/2408) — [Inference] Add artifact-aware AMD ONNX provider policy
+  - author: haowu1234 · age: 147d · reviewers: Xunzhuo · last activity: 2026-09-07
+- [#61276 [Transformers backend] Run the output head of causal models](https://github.com/vllm-project/vllm/pull/61276) — [Transformers backend] Run the output head of causal models
+  - author: hmellor · age: 50d · reviewers: Isotr0py, claude, hmellor · last activity: 2026-12-02
+- [#71276 [Feature][Nemotron Shortcut] Long-context BF16 serving: bounded SDSA workspaces and SDSA decode context parallelism](https://github.com/vllm-project/vllm/pull/71276) — [Feature][Nemotron Shortcut] Long-context BF16 serving: bounded SDSA workspaces and SDSA decode context parallelism
+  - author: danielafrimi · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#71130 [CI] Run tests from the repository root](https://github.com/vllm-project/vllm/pull/71130) — [CI] Run tests from the repository root
+  - author: hmellor · age: 0d · reviewers: Thangnguyenvn98, claude · last activity: 2026-12-02
+- [#70529 [Model][Determinism] Inkling 2: batch invariance on A100, H100 and B200](https://github.com/vllm-project/vllm/pull/70529) — [Model][Determinism] Inkling 2: batch invariance on A100, H100 and B200
+  - author: devanshi-code18 · age: 3d · reviewers: claude · last activity: 2026-12-02
+- [#71259 [Rust Frontend][gRPC] Add prefix cache reset and profiling Control RPCs](https://github.com/vllm-project/vllm/pull/71259) — [Rust Frontend][gRPC] Add prefix cache reset and profiling Control RPCs
+  - author: chenzl25 · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#69094 feat: alignment on rust frontend with max_tokenize_tokens](https://github.com/vllm-project/vllm/pull/69094) — feat: alignment on rust frontend with max_tokenize_tokens
+  - author: seansie0830 · age: 11d · reviewers: bzsuni, claude, seansie0830 · last activity: 2026-12-02
+- [#68943 [Rust Frontend] Add `Render.DerenderStream` for chat](https://github.com/vllm-project/vllm/pull/68943) — [Rust Frontend] Add `Render.DerenderStream` for chat
+  - author: hickeyma · age: 11d · reviewers: ahg-g, claude, hickeyma · last activity: 2026-12-02
+- [#67685 [ROCm][Model] Add Inkling 2 Small support on ROCm](https://github.com/vllm-project/vllm/pull/67685) — [ROCm][Model] Add Inkling 2 Small support on ROCm
+  - author: indivats · age: 17d · reviewers: claude, jamesETsmith, simondanielsson, vllmellm · last activity: 2026-12-02
+- [#65786 [Bugfix][KV Offload] Preserve block extra keys across async request cleanup](https://github.com/vllm-project/vllm/pull/65786) — [Bugfix][KV Offload] Preserve block extra keys across async request cleanup
+  - author: dada2623 · age: 27d · reviewers: claude, orozery, ptimizeroracle, vMaroon · last activity: 2026-12-02
+- [#68577 [Model][LoRA] Enable LoRA for Nomic BERT embedding models](https://github.com/vllm-project/vllm/pull/68577) — [Model][LoRA] Enable LoRA for Nomic BERT embedding models
+  - author: LantaoJin · age: 13d · reviewers: LantaoJin, claude, linitra24 · last activity: 2026-12-02
+- [#71278 [ROCm][Perf][MoE] Pack the MXFP4 naive DP dispatch into one all-gather](https://github.com/vllm-project/vllm/pull/71278) — [ROCm][Perf][MoE] Pack the MXFP4 naive DP dispatch into one all-gather
+  - author: llying-001 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#68044 [Feature] Report per-request prefill progress over gRPC](https://github.com/vllm-project/vllm/pull/68044) — [Feature] Report per-request prefill progress over gRPC
+  - author: KaisennHu · age: 15d · reviewers: KaisennHu, claude, gty111, hmellor, wuhang2014 · last activity: 2026-12-02
+- [#71277 [ROCm][Perf][MoE] Quantize to MXFP4 before the naive DP all-gather for AITER MoE](https://github.com/vllm-project/vllm/pull/71277) — [ROCm][Perf][MoE] Quantize to MXFP4 before the naive DP all-gather for AITER MoE
+  - author: llying-001 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#70073 [KV Offload] Refactor the CPU offload worker behind a per-platform API](https://github.com/vllm-project/vllm/pull/70073) — [KV Offload] Refactor the CPU offload worker behind a per-platform API
+  - author: orozery · age: 6d · reviewers: Etelis, claude, paolo-perrone · last activity: 2026-12-02
+- [#71029 [Rust Frontend] Accept metadata-only generate features with remote prefill KV](https://github.com/vllm-project/vllm/pull/71029) — [Rust Frontend] Accept metadata-only generate features with remote prefill KV
+  - author: BugenZhao · age: 1d · reviewers: BugenZhao, claude, gty111 · last activity: 2026-12-02
+- [#71272 [KV Connector][UMBP] Add mesh restores for TP-replicated KV cache](https://github.com/vllm-project/vllm/pull/71272) — [KV Connector][UMBP] Add mesh restores for TP-replicated KV cache
+  - author: BadrBasowid · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#69609 [V1][KV Cache] Bind GDN and FlashInfer NVFP4 caches with get_runtime_views](https://github.com/vllm-project/vllm/pull/69609) — [V1][KV Cache] Bind GDN and FlashInfer NVFP4 caches with get_runtime_views
+  - author: Angazenn · age: 8d · reviewers: — · last activity: 2026-12-02
+- [#71117 [Model] Add Ergo support](https://github.com/vllm-project/vllm/pull/71117) — [Model] Add Ergo support
+  - author: sawsa307 · age: 0d · reviewers: BugenZhao, claude · last activity: 2026-12-02
+- [#69654 [9/9][byog] Add Dockerfile.byog, lockfile, CPU test rig, and Buildkite CI](https://github.com/vllm-project/vllm/pull/69654) — [9/9][byog] Add Dockerfile.byog, lockfile, CPU test rig, and Buildkite CI
+  - author: khluu · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#69645 [1/9][byog] Add execution contracts and plugin/launcher interfaces](https://github.com/vllm-project/vllm/pull/69645) — [1/9][byog] Add execution contracts and plugin/launcher interfaces
+  - author: khluu · age: 7d · reviewers: claude, jamesETsmith, johncalesp, khluu · last activity: 2026-12-02
+- [#69644 [BYOG][Phase 0] Lean end-to-end walking skeleton (umbrella CI demo)](https://github.com/vllm-project/vllm/pull/69644) — [BYOG][Phase 0] Lean end-to-end walking skeleton (umbrella CI demo)
+  - author: khluu · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#69650 [6/9][byog] Add job coordinator for server lifecycle, timeouts, and cleanup](https://github.com/vllm-project/vllm/pull/69650) — [6/9][byog] Add job coordinator for server lifecycle, timeouts, and cleanup
+  - author: khluu · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#69649 [5/9][byog] Add NVIDIA server launcher with PGID cleanup and VRAM check](https://github.com/vllm-project/vllm/pull/69649) — [5/9][byog] Add NVIDIA server launcher with PGID cleanup and VRAM check
+  - author: khluu · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#69648 [4/9][byog] Add result packaging, eval JSONL writer, and bundle validator](https://github.com/vllm-project/vllm/pull/69648) — [4/9][byog] Add result packaging, eval JSONL writer, and bundle validator
+  - author: khluu · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#69647 [3/9][byog] Add auto-discovered catalog and single-job spec resolver](https://github.com/vllm-project/vllm/pull/69647) — [3/9][byog] Add auto-discovered catalog and single-job spec resolver
+  - author: khluu · age: 7d · reviewers: — · last activity: 2026-12-02
+- [#57968 [RL] Deliver routed experts through shared objects under namespaces](https://github.com/vllm-project/vllm/pull/57968) — [RL] Deliver routed experts through shared objects under namespaces
+  - author: aoshen02 · age: 71d · reviewers: WoosukKwon, aoshen02, claude · last activity: 2026-12-02
+- [#68903 [WIP] Support Mooncake Store SSD offloading](https://github.com/vllm-project/vllm/pull/68903) — [WIP] Support Mooncake Store SSD offloading
+  - author: Akine-Ko · age: 12d · reviewers: — · last activity: 2026-12-02
+- [#65605 [Frontend] Add generative box answers for multimodal models on /v1/systemone](https://github.com/vllm-project/vllm/pull/65605) — [Frontend] Add generative box answers for multimodal models on /v1/systemone
+  - author: Mlight7 · age: 28d · reviewers: Isotr0py, claude · last activity: 2026-12-02
+- [#68379 [WIP] Fault tolerant scale up](https://github.com/vllm-project/vllm/pull/68379) — [WIP] Fault tolerant scale up
+  - author: fangyuchu · age: 13d · reviewers: — · last activity: 2026-12-02
+- [#70824 [Rust Frontend] Forward selected request headers to remote generation](https://github.com/vllm-project/vllm/pull/70824) — [Rust Frontend] Forward selected request headers to remote generation
+  - author: sagearc · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#61902 [ROCm][Perf] Opt-in flag for the act+MXFP4 quant fusion](https://github.com/vllm-project/vllm/pull/61902) — [ROCm][Perf] Opt-in flag for the act+MXFP4 quant fusion
+  - author: fyun89 · age: 47d · reviewers: claude, fyun89, vllmellm · last activity: 2026-12-02
+- [#70942 [3/4][Rust Frontend] Skip media fetch and decode on shm mm cache hits](https://github.com/vllm-project/vllm/pull/70942) — [3/4][Rust Frontend] Skip media fetch and decode on shm mm cache hits
+  - author: Isotr0py · age: 1d · reviewers: chenzl25, claude · last activity: 2026-12-02
+- [#64464 [Kernel][MoE] Add HPC-Ops MoE backend for SM120 (FP8 and MXFP4)](https://github.com/vllm-project/vllm/pull/64464) — [Kernel][MoE] Add HPC-Ops MoE backend for SM120 (FP8 and MXFP4)
+  - author: rynwang · age: 34d · reviewers: — · last activity: 2026-12-02
+- [#64371 [KV Connector][NIXL] Add connector checkpoint hooks and restore NIXL P/D workers independently](https://github.com/vllm-project/vllm/pull/64371) — [KV Connector][NIXL] Add connector checkpoint hooks and restore NIXL P/D workers independently
+  - author: galletas1712 · age: 34d · reviewers: NickLucche, claude, galletas1712, matteso1, tlrmchlsmth · last activity: 2026-12-02
+- [#71265 [Rust Frontend] Add the gRPC Embed RPC (stacked on #54648)](https://github.com/vllm-project/vllm/pull/71265) — [Rust Frontend] Add the gRPC Embed RPC (stacked on #54648)
+  - author: chenzl25 · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#70747 [Feature][Distributed] Add DP-subgroup vocabulary sharding](https://github.com/vllm-project/vllm/pull/70747) — [Feature][Distributed] Add DP-subgroup vocabulary sharding
+  - author: yangwei-7252 · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#69997 [KV Offload] Initialize Tiering secondary tiers in the background](https://github.com/vllm-project/vllm/pull/69997) — [KV Offload] Initialize Tiering secondary tiers in the background
+  - author: AmitEtelis · age: 6d · reviewers: AmitEtelis, claude, orozery · last activity: 2026-12-02
+- [#50573 [CPU] Added SVE128 and SVE256 support to vectorizer backend. ](https://github.com/vllm-project/vllm/pull/50573) — [CPU] Added SVE128 and SVE256 support to vectorizer backend.
+  - author: almayne · age: 123d · reviewers: almayne, bigPYJ1151, claude, fadara01, michalowski-arm · last activity: 2026-12-02
+- [#69141 [Model][Quantization] Inkling 2: compressed-tensors routed experts (W4A16/W4A8/W8A8)](https://github.com/vllm-project/vllm/pull/69141) — [Model][Quantization] Inkling 2: compressed-tensors routed experts (W4A16/W4A8/W8A8)
+  - author: Ar4ikov · age: 10d · reviewers: Ar4ikov, claude · last activity: 2026-12-02
+- [#56814 [Security] Reject reserved transfer keys in vllm_xargs](https://github.com/vllm-project/vllm/pull/56814) — [Security] Reject reserved transfer keys in vllm_xargs
+  - author: jperezdealgaba · age: 78d · reviewers: claude · last activity: 2026-12-02
+- [#71187 [Perf][UMBP] Recheck confirmed lazy keys off the scheduler thread](https://github.com/vllm-project/vllm/pull/71187) — [Perf][UMBP] Recheck confirmed lazy keys off the scheduler thread
+  - author: ChengYM5685 · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#64862 [Rust Frontend] Support beam search (use_beam_search, length_penalty)](https://github.com/vllm-project/vllm/pull/64862) — [Rust Frontend] Support beam search (use_beam_search, length_penalty)
+  - author: aaroncheng00 · age: 32d · reviewers: aaroncheng00, chenzl25, claude, liulanze · last activity: 2026-12-02
+- [#71223 [Perf][Model] Ergo: DeepGEMM MegaMoE, sequence-parallel residual and fused prefill collectives](https://github.com/vllm-project/vllm/pull/71223) — [Perf][Model] Ergo: DeepGEMM MegaMoE, sequence-parallel residual and fused prefill collectives
+  - author: sawsa307 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#64142 [ROCm][Perf] Re-land the AITER preshuffled FP8 block-scale GEMM, plain GEMM first](https://github.com/vllm-project/vllm/pull/64142) — [ROCm][Perf] Re-land the AITER preshuffled FP8 block-scale GEMM, plain GEMM first
+  - author: amd-sriram · age: 35d · reviewers: amd-sriram, claude, okorzh-amd, simondanielsson, xiaohong42 · last activity: 2026-12-02
+- [#71263 [XPU][Model] Triton-only Inkling 2 on Intel XPU: text models, DSpark and vision](https://github.com/vllm-project/vllm/pull/71263) — [XPU][Model] Triton-only Inkling 2 on Intel XPU: text models, DSpark and vision
+  - author: afierka-intel · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#70721 [XPU][Model] Add Inkling 2 XPU support (NVFP4/MXFP8 MoE, DSpark, Vision, Xe2 attention)](https://github.com/vllm-project/vllm/pull/70721) — [XPU][Model] Add Inkling 2 XPU support (NVFP4/MXFP8 MoE, DSpark, Vision, Xe2 attention)
+  - author: riceharvest · age: 2d · reviewers: claude · last activity: 2026-12-02
+- [#65953 [Feat][KV Offload] Add opt. Hot-Cache Speed up in Disk Mode ](https://github.com/vllm-project/vllm/pull/65953) — [Feat][KV Offload] Add opt. Hot-Cache Speed up in Disk Mode
+  - author: silence-breaker · age: 26d · reviewers: LCAIZJ, andakai, claude, ivanium, silence-breaker · last activity: 2026-12-02
+- [#61363 [Bugfix][Frontend] Keep special tokens when truncating from an explicit side](https://github.com/vllm-project/vllm/pull/61363) — [Bugfix][Frontend] Keep special tokens when truncating from an explicit side
+  - author: roydonsequeira · age: 50d · reviewers: DarkLight1337, claude, roydonsequeira, vadiklyutiy · last activity: 2026-12-02
+- [#67500 [ROCm][Kimi-K3] Fuse the FP8 per-token quant into the HIP communicator's AttnRes epilogue](https://github.com/vllm-project/vllm/pull/67500) — [ROCm][Kimi-K3] Fuse the FP8 per-token quant into the HIP communicator's AttnRes epilogue
+  - author: jakki-amd · age: 18d · reviewers: — · last activity: 2026-12-02
+- [#67501 [ROCm][Kimi-K3] Run the token-sharded prefill's residual RS / AG on AITER's INT4 collectives](https://github.com/vllm-project/vllm/pull/67501) — [ROCm][Kimi-K3] Run the token-sharded prefill's residual RS / AG on AITER's INT4 collectives
+  - author: jakki-amd · age: 18d · reviewers: — · last activity: 2026-12-02
+- [#68821 [Feature][KV Connector] Add PeerL1Connector to restore prefix KV from peer DP ranks and PD decode instances](https://github.com/vllm-project/vllm/pull/68821) — [Feature][KV Connector] Add PeerL1Connector to restore prefix KV from peer DP ranks and PD decode instances
+  - author: maning00 · age: 12d · reviewers: — · last activity: 2026-12-02
+- [#67445 [ROCm][RDNA] ROCM_RDNA_ATTN: gfx1150..gfx1153 and RDNA4 tables, default on gfx115x](https://github.com/vllm-project/vllm/pull/67445) — [ROCm][RDNA] ROCM_RDNA_ATTN: gfx1150..gfx1153 and RDNA4 tables, default on gfx115x
+  - author: roberteg16 · age: 19d · reviewers: claude, dllehr-amd, nemanjaudovic · last activity: 2026-12-02
+- [#66675 [Perf] Select and tune Marlin for Mamba2 NVFP4 projections](https://github.com/vllm-project/vllm/pull/66675) — [Perf] Select and tune Marlin for Mamba2 NVFP4 projections
+  - author: hnover-nv · age: 22d · reviewers: claude, hnover-nv, stecasta · last activity: 2026-12-02
+- [#67111 [Bugfix][Multimodal] Size multimodal profiling from the processor's effective kwargs](https://github.com/vllm-project/vllm/pull/67111) — [Bugfix][Multimodal] Size multimodal profiling from the processor's effective kwargs
+  - author: subhashpolisetti · age: 20d · reviewers: DarkLight1337, claude, subhashpolisetti · last activity: 2026-12-02
+- [#69431 [Model] Nemotron Shortcut: GDP replay decode path (FlashInfer gdp_conv_replay)](https://github.com/vllm-project/vllm/pull/69431) — [Model] Nemotron Shortcut: GDP replay decode path (FlashInfer gdp_conv_replay)
+  - author: igoldbergNV · age: 8d · reviewers: claude · last activity: 2026-12-02
+- [#67499 [ROCm][Kimi-K3] Run the specialized decode with online FP8 linears](https://github.com/vllm-project/vllm/pull/67499) — [ROCm][Kimi-K3] Run the specialized decode with online FP8 linears
+  - author: jakki-amd · age: 18d · reviewers: claude, xaguilar-amd · last activity: 2026-12-02
+- [#70759 [KV Offload] Replace get_load_source with commit_hits](https://github.com/vllm-project/vllm/pull/70759) — [KV Offload] Replace get_load_source with commit_hits
+  - author: orozery · age: 2d · reviewers: Etelis, claude · last activity: 2026-12-02
+- [#63729 [ROCm][Muse Spark] Support EPLB with FP8 and BF16 experts](https://github.com/vllm-project/vllm/pull/63729) — [ROCm][Muse Spark] Support EPLB with FP8 and BF16 experts
+  - author: mjkvaak-amd · age: 36d · reviewers: akii96, claude, mjkvaak-amd, okorzh-amd, simondanielsson · last activity: 2026-12-02
+- [#70278 [Frontend] Enable cache reset without developer mode](https://github.com/vllm-project/vllm/pull/70278) — [Frontend] Enable cache reset without developer mode
+  - author: Karthikvenugopal · age: 5d · reviewers: BugenZhao, Karthikvenugopal, claude · last activity: 2026-12-02
+- [#70670 [Bugfix][Frontend] Offload non-streaming chat parsing with cancellation-safe admission](https://github.com/vllm-project/vllm/pull/70670) — [Bugfix][Frontend] Offload non-streaming chat parsing with cancellation-safe admission
+  - author: aditya3799 · age: 2d · reviewers: DarkLight1337, aditya3799, bzsuni, claude · last activity: 2026-12-02
+- [#70192 [KV Offload] Report pending work, events and stats from on_step_end](https://github.com/vllm-project/vllm/pull/70192) — [KV Offload] Report pending work, events and stats from on_step_end
+  - author: sssqqeer · age: 5d · reviewers: claude, orozery · last activity: 2026-12-02
+- [#66154 [KV Offload] Bound PUT staging and schedule aligned batches](https://github.com/vllm-project/vllm/pull/66154) — [KV Offload] Bound PUT staging and schedule aligned batches
+  - author: hxieustc · age: 25d · reviewers: claude · last activity: 2026-12-02
+- [#59108 [Bugfix][Frontend] Reject chat turns the template silently drops](https://github.com/vllm-project/vllm/pull/59108) — [Bugfix][Frontend] Reject chat turns the template silently drops
+  - author: Shr3yash · age: 64d · reviewers: DarkLight1337, Shr3yash, claude · last activity: 2026-12-02
+- [#69223 [MM][CG] Add encoder CUDA graph support for Phi-4-reasoning-vision](https://github.com/vllm-project/vllm/pull/69223) — [MM][CG] Add encoder CUDA graph support for Phi-4-reasoning-vision
+  - author: shuoyue21 · age: 10d · reviewers: claude, copilot-pull-request-reviewer, shen-shanshan · last activity: 2026-12-02
+- [#55583 [Feat][MM Cache] Skip media loading & decoding if UUID based cache lookup succeeds](https://github.com/vllm-project/vllm/pull/55583) — [Feat][MM Cache] Skip media loading & decoding if UUID based cache lookup succeeds
+  - author: Jankwi · age: 86d · reviewers: Isotr0py, Jankwi, claude, coderabbitai · last activity: 2026-12-02
+- [#68465 [Model] Mamba2: low-rank projection slices with a per-slice rank](https://github.com/vllm-project/vllm/pull/68465) — [Model] Mamba2: low-rank projection slices with a per-slice rank
+  - author: askliar · age: 13d · reviewers: claude · last activity: 2026-12-02
+- [#68464 [Model] Mamba2: per-slice in_proj quantization, one fused linear per format](https://github.com/vllm-project/vllm/pull/68464) — [Model] Mamba2: per-slice in_proj quantization, one fused linear per format
+  - author: askliar · age: 13d · reviewers: claude · last activity: 2026-12-02
+- [#57325 [Feature][KV Offload] Support joint GPU/CPU prefix cache lookup](https://github.com/vllm-project/vllm/pull/57325) — [Feature][KV Offload] Support joint GPU/CPU prefix cache lookup
+  - author: iMMIQ · age: 76d · reviewers: claude, vMaroon · last activity: 2026-12-02
+- [#48352 [V1][LoRA] Version prefix-cache keys for local runtime LoRA reloads](https://github.com/vllm-project/vllm/pull/48352) — [V1][LoRA] Version prefix-cache keys for local runtime LoRA reloads
+  - author: Incheonkirin · age: 143d · reviewers: claude, hlin99 · last activity: 2026-12-02
+- [#69723 [Model] Add NemotronForDecision: bidirectional decision reads, one per question or packed](https://github.com/vllm-project/vllm/pull/69723) — [Model] Add NemotronForDecision: bidirectional decision reads, one per question or packed
+  - author: vanshilshah97 · age: 7d · reviewers: claude, simon-veitner-redhat · last activity: 2026-12-02
+- [#64364 [Perf][DSv4.1] Improve the TP4 concurrency-1 specialized decode](https://github.com/vllm-project/vllm/pull/64364) — [Perf][DSv4.1] Improve the TP4 concurrency-1 specialized decode
+  - author: abmfy · age: 34d · reviewers: abmfy, claude, zyongye · last activity: 2026-12-02
+- [#71249 [Stacked on #69415][ROCm][Core] Keep the amd_kernels serving transient free without the extensible KV cache](https://github.com/vllm-project/vllm/pull/71249) — [Stacked on #69415][ROCm][Core] Keep the amd_kernels serving transient free without the extensible KV cache
+  - author: shen-shanshan · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#70499 [KV Offload] Act on prefetch hints instead of waiting for the request](https://github.com/vllm-project/vllm/pull/70499) — [KV Offload] Act on prefetch hints instead of waiting for the request
+  - author: liteboy-bit · age: 4d · reviewers: bzsuni, claude, liteboy-bit · last activity: 2026-12-02
+- [#71174 [Bugfix][Transformers backend] Load GPTQ and CSF NVFP4 checkpoints of modules the converters split](https://github.com/vllm-project/vllm/pull/71174) — [Bugfix][Transformers backend] Load GPTQ and CSF NVFP4 checkpoints of modules the converters split
+  - author: lucamotz · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#71099 [Feature][KV Offload] Keep a sliding-window drafter's KV in a window pool in SimpleCPUOffloadConnector](https://github.com/vllm-project/vllm/pull/71099) — [Feature][KV Offload] Keep a sliding-window drafter's KV in a window pool in SimpleCPUOffloadConnector
+  - author: kliuae · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#53918 [ROCm][Perf] Enable AITER fuse_qk_norm_rope_kvcache for Gemma4 (head_dim 512 + V-norm)](https://github.com/vllm-project/vllm/pull/53918) — [ROCm][Perf] Enable AITER fuse_qk_norm_rope_kvcache for Gemma4 (head_dim 512 + V-norm)
+  - author: mpashkovskii · age: 97d · reviewers: claude, frida-andersson, mpashkovskii, okorzh-amd, simondanielsson, tpopp · last activity: 2026-12-02
+- [#69091 [Recipes Tool][XPU] Enable Intel Arc Pro B70 with extensible hardware detection backends and sweep tuning](https://github.com/vllm-project/vllm/pull/69091) — [Recipes Tool][XPU] Enable Intel Arc Pro B70 with extensible hardware detection backends and sweep tuning
+  - author: louie-tsai · age: 11d · reviewers: claude, jikunshang, louie-tsai · last activity: 2026-12-02
+- [#69357 [Frontend] Add multimodal options to offline pooling APIs.](https://github.com/vllm-project/vllm/pull/69357) — [Frontend] Add multimodal options to offline pooling APIs.
+  - author: noooop · age: 9d · reviewers: DarkLight1337, claude, noooop, taneem-ibrahim · last activity: 2026-12-02
+- [#70346 [Transformers backend][LoRA] Load adapters of modules the checkpoint converters split](https://github.com/vllm-project/vllm/pull/70346) — [Transformers backend][LoRA] Load adapters of modules the checkpoint converters split
+  - author: lucamotz · age: 4d · reviewers: — · last activity: 2026-12-02
+- [#71245 [ROCm] Enable Amazon-FMR Ergo MXFP4 on AMD Instinct](https://github.com/vllm-project/vllm/pull/71245) — [ROCm] Enable Amazon-FMR Ergo MXFP4 on AMD Instinct
+  - author: haic0 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#66927 [Core][DP] Add a cost-based cross-DP prefill hold](https://github.com/vllm-project/vllm/pull/66927) — [Core][DP] Add a cost-based cross-DP prefill hold
+  - author: Yiranwu · age: 21d · reviewers: claude, njhill, whx-sjtu · last activity: 2026-12-02
+- [#71241 [Bugfix][Parser] Apply schema type coercion to Kimi K2 streamed tool-call arguments](https://github.com/vllm-project/vllm/pull/71241) — [Bugfix][Parser] Apply schema type coercion to Kimi K2 streamed tool-call arguments
+  - author: chriselli-dev · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#70118 [KV Connector][NIXL] Validate received KV blocks against a producer metadata pool](https://github.com/vllm-project/vllm/pull/70118) — [KV Connector][NIXL] Validate received KV blocks against a producer metadata pool
+  - author: liranschour · age: 5d · reviewers: claude · last activity: 2026-12-02
+- [#71007 [Rust Frontend] Add Nemotron Shortcut image and video support](https://github.com/vllm-project/vllm/pull/71007) — [Rust Frontend] Add Nemotron Shortcut image and video support
+  - author: TomerBN-Nvidia · age: 1d · reviewers: claude · last activity: 2026-12-02
+- [#71105 [Bugfix][Parser] Coerce Mistral v11+ and PLaMo3 streaming tool-call arguments](https://github.com/vllm-project/vllm/pull/71105) — [Bugfix][Parser] Coerce Mistral v11+ and PLaMo3 streaming tool-call arguments
+  - author: Dyslex7c · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#71239 [Perf][DSv4.1] Overlap attention output reduction with mHC on SM120 PCIe](https://github.com/vllm-project/vllm/pull/71239) — [Perf][DSv4.1] Overlap attention output reduction with mHC on SM120 PCIe
+  - author: taishan1994 · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#59207 [Bugfix] Implement fail-fast blocking during the startup phase](https://github.com/vllm-project/vllm/pull/59207) — [Bugfix] Implement fail-fast blocking during the startup phase
+  - author: willweimike · age: 63d · reviewers: claude · last activity: 2026-12-02
+- [#71218 [Perf][Inkling2] Fuse separate-input QKV projection on Blackwell (M <= 128)](https://github.com/vllm-project/vllm/pull/71218) — [Perf][Inkling2] Fuse separate-input QKV projection on Blackwell (M <= 128)
+  - author: huangzhilin-hzl · age: 0d · reviewers: claude, devanshi-code18 · last activity: 2026-12-02
+- [#69606 [Feat] [AMD] dspark: UltraQuant verify decode and windowed AITER draft](https://github.com/vllm-project/vllm/pull/69606) — [Feat] [AMD] dspark: UltraQuant verify decode and windowed AITER draft
+  - author: amd-preetesh · age: 8d · reviewers: aditi-amd, amd-preetesh, claude · last activity: 2026-12-02
+- [#70994 [Core][Mamba] Normalize Mamba block-slot semantics with detached prefill checkpoints](https://github.com/vllm-project/vllm/pull/70994) — [Core][Mamba] Normalize Mamba block-slot semantics with detached prefill checkpoints
+  - author: ZJY0516 · age: 1d · reviewers: chatgpt-codex-connector, claude · last activity: 2026-12-02
+- [#59804 [Bugfix][Sampler] Keep tokens top-p must keep in Triton top-k/top-p search](https://github.com/vllm-project/vllm/pull/59804) — [Bugfix][Sampler] Keep tokens top-p must keep in Triton top-k/top-p search
+  - author: he-yufeng · age: 60d · reviewers: claude · last activity: 2026-12-02
+- [#58962 [ROCM][KVConnector][MoRIIO] Add WRITE-mode consumer timeout](https://github.com/vllm-project/vllm/pull/58962) — [ROCM][KVConnector][MoRIIO] Add WRITE-mode consumer timeout
+  - author: amirakb89 · age: 65d · reviewers: ErliCai, amirakb89, claude, okorzh-amd, simondanielsson · last activity: 2026-12-02
+- [#70113 [Spec Decode] DNeo parallel drafter on the DFlash runtime](https://github.com/vllm-project/vllm/pull/70113) — [Spec Decode] DNeo parallel drafter on the DFlash runtime
+  - author: olka-amd · age: 6d · reviewers: claude, okorzh-amd · last activity: 2026-12-02
+- [#70937 [Feature][KV Offload] Support partial prefix hits with lazy SimpleCPUOffload](https://github.com/vllm-project/vllm/pull/70937) — [Feature][KV Offload] Support partial prefix hits with lazy SimpleCPUOffload
+  - author: SherifWaly · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#70716 [Perf][Qwen3.5][CUDA] Add eager sequence parallelism for dense BF16](https://github.com/vllm-project/vllm/pull/70716) — [Perf][Qwen3.5][CUDA] Add eager sequence parallelism for dense BF16
+  - author: wangyicong52 · age: 2d · reviewers: claude · last activity: 2026-12-02
+- [#70779 [Rust Frontend] Add metadata-only multimodal render payload](https://github.com/vllm-project/vllm/pull/70779) — [Rust Frontend] Add metadata-only multimodal render payload
+  - author: subinz1 · age: 2d · reviewers: ahg-g, claude, subinz1 · last activity: 2026-12-02
+- [#71070 [KV Offload][Perf] Deprioritize superseded Mamba states in SimpleCPUOffload](https://github.com/vllm-project/vllm/pull/71070) — [KV Offload][Perf] Deprioritize superseded Mamba states in SimpleCPUOffload
+  - author: ZJY0516 · age: 0d · reviewers: chatgpt-codex-connector, claude · last activity: 2026-12-02
+- [#70543 [Core] Report a busy EngineCore that stops making progress in `/health_generate`](https://github.com/vllm-project/vllm/pull/70543) — [Core] Report a busy EngineCore that stops making progress in `/health_generate`
+  - author: SumanthRH · age: 3d · reviewers: claude · last activity: 2026-12-02
+- [#71224 [Core] Allocate the KV cache in slabs so groups can have differently sized blocks](https://github.com/vllm-project/vllm/pull/71224) — [Core] Allocate the KV cache in slabs so groups can have differently sized blocks
+  - author: LucasWilkinson · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#54648 [Rust Frontend] Add embeddings to text and API layers](https://github.com/vllm-project/vllm/pull/54648) — [Rust Frontend] Add embeddings to text and API layers
+  - author: BugenZhao · age: 92d · reviewers: chenzl25, claude · last activity: 2026-12-02
+- [#70453 [SP] Use module hooks and pluggable fused boundaries](https://github.com/vllm-project/vllm/pull/70453) — [SP] Use module hooks and pluggable fused boundaries
+  - author: z00995494 · age: 4d · reviewers: — · last activity: 2026-12-02
+- [#71217 [XPU] Add XPU auto NUMA binding tests (on top of #69845)](https://github.com/vllm-project/vllm/pull/71217) — [XPU] Add XPU auto NUMA binding tests (on top of #69845)
+  - author: chaojun-zhang · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#71225 [Core] Add SLO scheduler driven by TPOT and TTFT percentile targets](https://github.com/vllm-project/vllm/pull/71225) — [Core] Add SLO scheduler driven by TPOT and TTFT percentile targets
+  - author: ukannika · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#71016 [ROCm][Perf] Fuse MiMo-V2 partial RoPE, value scale and fp8 KV-cache update](https://github.com/vllm-project/vllm/pull/71016) — [ROCm][Perf] Fuse MiMo-V2 partial RoPE, value scale and fp8 KV-cache update
+  - author: abrahamzewoudie · age: 1d · reviewers: claude · last activity: 2026-12-02
+- [#65546 [Frontend] Add endpoint plugin startup and cleanup hooks](https://github.com/vllm-project/vllm/pull/65546) — [Frontend] Add endpoint plugin startup and cleanup hooks
+  - author: pdtgct · age: 28d · reviewers: DarkLight1337, claude, hickeyma, pdtgct · last activity: 2026-12-02
+- [#65510 [Mamba] Store ReplaySSM ring trackers in the Mamba page for Mamba2 and GDN; put the dt ring last](https://github.com/vllm-project/vllm/pull/65510) — [Mamba] Store ReplaySSM ring trackers in the Mamba page for Mamba2 and GDN; put the dt ring last
+  - author: tomeras91 · age: 28d · reviewers: claude, roikoren755, tomasruizt, tomeras91, vadiklyutiy · last activity: 2026-12-02
+- [#70497 [Core] Add topology-aware --moe-dp-mode to avoid cross-DP MoE-TP on non-NVLink GPUs](https://github.com/vllm-project/vllm/pull/70497) — [Core] Add topology-aware --moe-dp-mode to avoid cross-DP MoE-TP on non-NVLink GPUs
+  - author: wsj040303 · age: 4d · reviewers: claude · last activity: 2026-12-02
+- [#69478 [Model] Gemma 4 slot decision models (bison-1, groundhog-1)](https://github.com/vllm-project/vllm/pull/69478) — [Model] Gemma 4 slot decision models (bison-1, groundhog-1)
+  - author: simon-veitner-redhat · age: 8d · reviewers: LucasWilkinson, claude · last activity: 2026-12-02
+- [#71210 [Stacked on #69097][ROCm][Bugfix][DSv4.1] amd_kernels prefill warm-up: walk the GEMM sizes largest first](https://github.com/vllm-project/vllm/pull/71210) — [Stacked on #69097][ROCm][Bugfix][DSv4.1] amd_kernels prefill warm-up: walk the GEMM sizes largest first
+  - author: shen-shanshan · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#70454 [Bugfix][Core] Tag MultiprocExecutor RPCs with call_id to discard stale worker replies](https://github.com/vllm-project/vllm/pull/70454) — [Bugfix][Core] Tag MultiprocExecutor RPCs with call_id to discard stale worker replies
+  - author: aoshen02 · age: 4d · reviewers: aoshen02, claude, taneem-ibrahim · last activity: 2026-12-02
+- [#64721 [Feature][Frontend] Accept forwarded multimodal features with reused prompt token ids](https://github.com/vllm-project/vllm/pull/64721) — [Feature][Frontend] Accept forwarded multimodal features with reused prompt token ids
+  - author: praveingk · age: 32d · reviewers: claude, gty111, hickeyma, shimib · last activity: 2026-12-02
+- [#71048 [Bugfix][UMBP] Store lazy-offload blocks before allocation evicts them](https://github.com/vllm-project/vllm/pull/71048) — [Bugfix][UMBP] Store lazy-offload blocks before allocation evicts them
+  - author: isytwu · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#71078 [Bugfix][Parser] GLM-4.7: literal tool markers in code, envelope-only think delimiters, gate consistency](https://github.com/vllm-project/vllm/pull/71078) — [Bugfix][Parser] GLM-4.7: literal tool markers in code, envelope-only think delimiters, gate consistency
+  - author: michael-gpu · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#71206 [Perf][Engine][Frontend] Make large prompt_logprobs non-blocking and faster](https://github.com/vllm-project/vllm/pull/71206) — [Perf][Engine][Frontend] Make large prompt_logprobs non-blocking and faster
+  - author: mcocdaa · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#71202 [Bugfix][Multimodal] Match Qwen processor normalization order on device](https://github.com/vllm-project/vllm/pull/71202) — [Bugfix][Multimodal] Match Qwen processor normalization order on device
+  - author: iwantknow1 · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#69060 [Bugfix][Rust Frontend] Preserve pre-v11 Mistral tool calls](https://github.com/vllm-project/vllm/pull/69060) — [Bugfix][Rust Frontend] Preserve pre-v11 Mistral tool calls
+  - author: RudraBhaskar9439 · age: 11d · reviewers: claude · last activity: 2026-12-02
+- [#54144 [Rust Frontend] Add pooling support to engine core client and LLM](https://github.com/vllm-project/vllm/pull/54144) — [Rust Frontend] Add pooling support to engine core client and LLM
+  - author: BugenZhao · age: 96d · reviewers: claude · last activity: 2026-12-02
+- [#70150 [CPU][Sampler] Exact C++ top-k/top-p kernel for x86](https://github.com/vllm-project/vllm/pull/70150) — [CPU][Sampler] Exact C++ top-k/top-p kernel for x86
+  - author: bigPYJ1151 · age: 5d · reviewers: — · last activity: 2026-12-02
+- [#60916 [Rust Frontend] generate: logprobs_format="npy" returns output logprobs as .npy arrays](https://github.com/vllm-project/vllm/pull/60916) — [Rust Frontend] generate: logprobs_format="npy" returns output logprobs as .npy arrays
+  - author: hao-aaron · age: 53d · reviewers: claude · last activity: 2026-12-02
+- [#71215 [ROCm][Qwen4Exp] Allow GDN RecoverSSM on the AMD Qwen4Exp model](https://github.com/vllm-project/vllm/pull/71215) — [ROCm][Qwen4Exp] Allow GDN RecoverSSM on the AMD Qwen4Exp model
+  - author: maeehart · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#67590 [Spec Decode][Mamba] RecoverSSM for Qwen GDN alongside KDA (port of #58863 stack)](https://github.com/vllm-project/vllm/pull/67590) — [Spec Decode][Mamba] RecoverSSM for Qwen GDN alongside KDA (port of #58863 stack)
+  - author: TSUMUGI-XE · age: 18d · reviewers: claude, michael-gpu · last activity: 2026-12-02
+- [#63790 [Bugfix][V1][Multimodal] Fail only offending request on feature/placeholder embed mismatch](https://github.com/vllm-project/vllm/pull/63790) — [Bugfix][V1][Multimodal] Fail only offending request on feature/placeholder embed mismatch
+  - author: abhayjoshi201 · age: 36d · reviewers: Isotr0py, abhayjoshi201, claude · last activity: 2026-12-02
+- [#70094 [Models][LoRA] Support Muse Spark packed attention and routed experts on Hopper](https://github.com/vllm-project/vllm/pull/70094) — [Models][LoRA] Support Muse Spark packed attention and routed experts on Hopper
+  - author: HaoyangPing0324 · age: 6d · reviewers: HaoyangPing0324, claude, jeejeelee · last activity: 2026-12-02
+- [#71176 [Core][PP] Plan the KV cache config across all pipeline stages](https://github.com/vllm-project/vllm/pull/71176) — [Core][PP] Plan the KV cache config across all pipeline stages
+  - author: xsxszab · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#60689 [Perf][Gemma4] Fuse MTP speculative decoding layers and sparse gather-GEMV LM head](https://github.com/vllm-project/vllm/pull/60689) — [Perf][Gemma4] Fuse MTP speculative decoding layers and sparse gather-GEMV LM head
+  - author: lucianommartins · age: 54d · reviewers: claude · last activity: 2026-12-02
+- [#67811 [Scheduler][RFC] Opt-in adaptive prefill time budget](https://github.com/vllm-project/vllm/pull/67811) — [Scheduler][RFC] Opt-in adaptive prefill time budget
+  - author: matrixarkai · age: 16d · reviewers: claude · last activity: 2026-12-02
+- [#71200 [EPD] Add opt-in Generate forwarding for Chat requests](https://github.com/vllm-project/vllm/pull/71200) — [EPD] Add opt-in Generate forwarding for Chat requests
+  - author: gty111 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#69873 [KV Offload] Offload the last retained Mamba/GDN decode state to CPU](https://github.com/vllm-project/vllm/pull/69873) — [KV Offload] Offload the last retained Mamba/GDN decode state to CPU
+  - author: Alex-ai-future · age: 7d · reviewers: Alex-ai-future, claude, orozery · last activity: 2026-12-02
+- [#71193 [Attention] Unified per-group attention backend instances (RFC #42449 part 1)](https://github.com/vllm-project/vllm/pull/71193) — [Attention] Unified per-group attention backend instances (RFC #42449 part 1)
+  - author: MatthewBonanni · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#48761 [WIP][XPU][Test]add xpu yaml](https://github.com/vllm-project/vllm/pull/48761) — [WIP][XPU][Test]add xpu yaml
+  - author: wincent8 · age: 139d · reviewers: — · last activity: 2026-12-02
+- [#67350 [PP][MRV2] Add per-field tensor layouts for pipeline transport](https://github.com/vllm-project/vllm/pull/67350) — [PP][MRV2] Add per-field tensor layouts for pipeline transport
+  - author: LostFox11 · age: 19d · reviewers: claude · last activity: 2026-12-02
+- [#69539 [Rust Frontend][gRPC] Stream KV cache events](https://github.com/vllm-project/vllm/pull/69539) — [Rust Frontend][gRPC] Stream KV cache events
+  - author: JulienDarve · age: 8d · reviewers: JulienDarve, bzsuni, chenzl25, claude, reidliu41, sagearc · last activity: 2026-12-02
+- [#66734 [Bugfix] DBO and async EP fixes: Quark MoE shared experts, text-only multimodal DBO, padding-only DBO microbatch](https://github.com/vllm-project/vllm/pull/66734) — [Bugfix] DBO and async EP fixes: Quark MoE shared experts, text-only multimodal DBO, padding-only DBO microbatch
+  - author: ChengYM5685 · age: 22d · reviewers: ChengYM5685, claude, okorzh-amd · last activity: 2026-12-02
+- [#60909 [Bugfix] Pin long-lived host buffers at their exact size](https://github.com/vllm-project/vllm/pull/60909) — [Bugfix] Pin long-lived host buffers at their exact size
+  - author: lobo235 · age: 53d · reviewers: Etelis, claude · last activity: 2026-12-02
+- [#70101 [Kernel] Add CUTLASS FP8 scaled_mm kernels for SM110](https://github.com/vllm-project/vllm/pull/70101) — [Kernel] Add CUTLASS FP8 scaled_mm kernels for SM110
+  - author: yeh-sudo · age: 6d · reviewers: claude · last activity: 2026-12-02
+- [#63322 [ROCm][Perf] Muse Spark: compute pooler/unpooler output columns per rank for replicated token rows](https://github.com/vllm-project/vllm/pull/63322) — [ROCm][Perf] Muse Spark: compute pooler/unpooler output columns per rank for replicated token rows
+  - author: fanxingran · age: 40d · reviewers: claude · last activity: 2026-12-02
+- [#63402 [ROCm][Quantization] Add int8 lm_head quantization (per-channel and per-group-32) for RDNA (gfx11/gfx12)](https://github.com/vllm-project/vllm/pull/63402) — [ROCm][Quantization] Add int8 lm_head quantization (per-channel and per-group-32) for RDNA (gfx11/gfx12)
+  - author: zohaibm-amd · age: 39d · reviewers: claude, dllehr-amd, fxmarty-amd, mgehre-amd, xiao-llm, zohaibm-amd · last activity: 2026-12-02
+- [#70531 [Rust Frontend] Return the GenerateRequest from the raw-JSON Render RPC](https://github.com/vllm-project/vllm/pull/70531) — [Rust Frontend] Return the GenerateRequest from the raw-JSON Render RPC
+  - author: shimib · age: 3d · reviewers: ahg-g, chenzl25, claude, hickeyma, shimib · last activity: 2026-12-02
+- [#71185 [Spec Decode] Add DMTP: native MTP first token + DFlash2 block drafting](https://github.com/vllm-project/vllm/pull/71185) — [Spec Decode] Add DMTP: native MTP first token + DFlash2 block drafting
+  - author: cuihangbin · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#69998 [Kimi K3][Specialized decode] Low-latency TP8 x DCP8 and DCP16 decode paths, wide steps to 480 rows, hybrid EpMoe schedule](https://github.com/vllm-project/vllm/pull/69998) — [Kimi K3][Specialized decode] Low-latency TP8 x DCP8 and DCP16 decode paths, wide steps to 480 rows, hybrid EpMoe sch...
+  - author: mispa-ms · age: 6d · reviewers: ZJY0516, claude · last activity: 2026-12-02
+- [#62909 [ROCm][Kernel] Tune the GatedDeltaNet Triton prefill kernels on gfx942](https://github.com/vllm-project/vllm/pull/62909) — [ROCm][Kernel] Tune the GatedDeltaNet Triton prefill kernels on gfx942
+  - author: phambinhfin · age: 41d · reviewers: amd-mghanimi, frida-andersson, phambinhfin · last activity: 2026-12-02
+- [#68638 [Feature][Frontend] Allow disabling SageMaker HTTP integration](https://github.com/vllm-project/vllm/pull/68638) — [Feature][Frontend] Allow disabling SageMaker HTTP integration
+  - author: Ronald1995 · age: 13d · reviewers: claude · last activity: 2026-12-02
+- [#56412 [Quantization][XPU][ARK] Add ARK W4A8(moe) Support](https://github.com/vllm-project/vllm/pull/56412) — [Quantization][XPU][ARK] Add ARK W4A8(moe) Support
+  - author: Zhenzhong1 · age: 82d · reviewers: Zhenzhong1, chatgpt-codex-connector, claude, copilot-pull-request-reviewer, yiliu30 · last activity: 2026-12-02
+- [#66788 [KV Events] Add source attribution and resource sharing scope](https://github.com/vllm-project/vllm/pull/66788) — [KV Events] Add source attribution and resource sharing scope
+  - author: Chase-Rong · age: 22d · reviewers: claude · last activity: 2026-12-02
+- [#67381 [ROCm][Muse Spark] Online fp8_per_channel dense linears on gfx950](https://github.com/vllm-project/vllm/pull/67381) — [ROCm][Muse Spark] Online fp8_per_channel dense linears on gfx950
+  - author: mawong-amd · age: 19d · reviewers: Fangzhou-Ai, claude, micah-wil, sawsa307 · last activity: 2026-12-02
+- [#70830 [Feat][LoRA] Version adapter weights in prefix-cache keys with lora_cache_key](https://github.com/vllm-project/vllm/pull/70830) — [Feat][LoRA] Version adapter weights in prefix-cache keys with lora_cache_key
+  - author: hlin99 · age: 1d · reviewers: claude · last activity: 2026-12-02
+- [#71075 [Perf][GDN] Slice spec-prefix mixed batches to enable fused MTP decode](https://github.com/vllm-project/vllm/pull/71075) — [Perf][GDN] Slice spec-prefix mixed batches to enable fused MTP decode
+  - author: wjinxu · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#67145 [ROCm][Attention] AITER FA: FP8-query prefill attention (use_prefill_query_quantization)](https://github.com/vllm-project/vllm/pull/67145) — [ROCm][Attention] AITER FA: FP8-query prefill attention (use_prefill_query_quantization)
+  - author: mawong-amd · age: 20d · reviewers: claude, mawong-amd, mjkvaak-amd, sawsa307, simondanielsson · last activity: 2026-12-02
+- [#69006 [Attention][DCP] Add opt-in FlashInfer fused DCP A2A + LSE combine for MLA](https://github.com/vllm-project/vllm/pull/69006) — [Attention][DCP] Add opt-in FlashInfer fused DCP A2A + LSE combine for MLA
+  - author: dongha-yoon · age: 11d · reviewers: kwen2501 · last activity: 2026-12-02
+- [#67463 [Bugfix][LoRA] Set multimodal tower/connector LoRA mappings per encoder batch](https://github.com/vllm-project/vllm/pull/67463) — [Bugfix][LoRA] Set multimodal tower/connector LoRA mappings per encoder batch
+  - author: yibol9768-alt · age: 18d · reviewers: Nan2018, claude · last activity: 2026-12-02
+- [#70882 [ROCm] Support `nvfp4_per_token` quantization on MI350, used by default for `MiniMaxAI/MiniMaxM3.1-Flash`](https://github.com/vllm-project/vllm/pull/70882) — [ROCm] Support `nvfp4_per_token` quantization on MI350, used by default for `MiniMaxAI/MiniMaxM3.1-Flash`
+  - author: fxmarty-amd · age: 1d · reviewers: BowenBao, claude, fxmarty-amd · last activity: 2026-12-02
+- [#70913 [Frontend][Multimodal] Support Azure Blob Storage in features.kwargs_refs](https://github.com/vllm-project/vllm/pull/70913) — [Frontend][Multimodal] Support Azure Blob Storage in features.kwargs_refs
+  - author: johnsonshi · age: 1d · reviewers: chatgpt-codex-connector, claude, gty111, johnsonshi · last activity: 2026-12-02
+- [#69734 [ROCm][Perf][MiniMax-M3.1] Mono decode over the NVFP4 K/V and index caches](https://github.com/vllm-project/vllm/pull/69734) — [ROCm][Perf][MiniMax-M3.1] Mono decode over the NVFP4 K/V and index caches
+  - author: micah-wil · age: 7d · reviewers: Fangzhou-Ai, claude · last activity: 2026-12-02
+- [#70843 [Model][SpecDecode] Support GLM-5.3-Flash DFly2 drafter (DFlyGlm53DraftModel)](https://github.com/vllm-project/vllm/pull/70843) — [Model][SpecDecode] Support GLM-5.3-Flash DFly2 drafter (DFlyGlm53DraftModel)
+  - author: JaredforReal · age: 1d · reviewers: chaunceyjiang, claude, copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#71114 [HiSparse] Support the Nemotron Shortcut model, with a TP-shared host pool](https://github.com/vllm-project/vllm/pull/71114) — [HiSparse] Support the Nemotron Shortcut model, with a TP-shared host pool
+  - author: NVShreyas · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#69907 [Kernel] gemm BF16 set FI cute-dsl for small BS be default](https://github.com/vllm-project/vllm/pull/69907) — [Kernel] gemm BF16 set FI cute-dsl for small BS be default
+  - author: arpera · age: 6d · reviewers: arpera, claude, gau-nernst · last activity: 2026-12-02
+- [#68387 [HY4 Flash] Capability 12 (DGX Spark) attention and ModelOpt NVFP4 experts](https://github.com/vllm-project/vllm/pull/68387) — [HY4 Flash] Capability 12 (DGX Spark) attention and ModelOpt NVFP4 experts
+  - author: atakann · age: 13d · reviewers: claude, hlin99 · last activity: 2026-12-02
+- [#69254 [Bugfix][ROCm][KV Offload] Check the CPU offload region against the amdkfd system memory limit](https://github.com/vllm-project/vllm/pull/69254) — [Bugfix][ROCm][KV Offload] Check the CPU offload region against the amdkfd system memory limit
+  - author: yuzhouo7 · age: 9d · reviewers: claude · last activity: 2026-12-02
+- [#68160 [Quantization][ROCm] Remove `AITER_BF16_FP8_MOE_BOUND` patching in vLLM following AITER 0.1.29 bump, honoring activation requests for `AITER_MXFP4_BF16` MOE backend](https://github.com/vllm-project/vllm/pull/68160) — [Quantization][ROCm] Remove `AITER_BF16_FP8_MOE_BOUND` patching in vLLM following AITER 0.1.29 bump, honoring activat...
+  - author: fxmarty-amd · age: 14d · reviewers: BowenBao, claude, fxmarty-amd, shantipriya-amd · last activity: 2026-12-02
+- [#70131 [Model] GLM-5.3-Flash: KDA ReplaySSM decode and verify kernel](https://github.com/vllm-project/vllm/pull/70131) — [Model] GLM-5.3-Flash: KDA ReplaySSM decode and verify kernel
+  - author: simon-veitner-redhat · age: 5d · reviewers: ZJY0516, claude, gcanlin, simon-veitner-redhat, tomasruizt · last activity: 2026-12-02
+- [#52621 [Bugfix] Honor stop strings in beam search](https://github.com/vllm-project/vllm/pull/52621) — [Bugfix] Honor stop strings in beam search
+  - author: gakkiri · age: 106d · reviewers: DarkLight1337, claude, gakkiri · last activity: 2026-12-02
+- [#52645 [Bugfix][Parser] Recover DeepSeek V4 tool calls with malformed DSML wrappers](https://github.com/vllm-project/vllm/pull/52645) — [Bugfix][Parser] Recover DeepSeek V4 tool calls with malformed DSML wrappers
+  - author: jinbagi · age: 106d · reviewers: chatgpt-codex-connector, claude, jinbagi · last activity: 2026-12-02
+- [#52658 [Rust Frontend] Add Hunyuan A13B reasoning parser](https://github.com/vllm-project/vllm/pull/52658) — [Rust Frontend] Add Hunyuan A13B reasoning parser
+  - author: 7v15 · age: 106d · reviewers: claude · last activity: 2026-12-02
+- [#52974 [ROCm] Triton NVFP4 W4A16 GEMM for gfx90a + weight-only NVFP4 dispatcher fixes](https://github.com/vllm-project/vllm/pull/52974) — [ROCm] Triton NVFP4 W4A16 GEMM for gfx90a + weight-only NVFP4 dispatcher fixes
+  - author: davetha · age: 104d · reviewers: claude · last activity: 2026-12-02
+- [#53512 [Frontend] Optional post-generation hook on EndpointPlugin](https://github.com/vllm-project/vllm/pull/53512) — [Frontend] Optional post-generation hook on EndpointPlugin
+  - author: ShauryaVM · age: 100d · reviewers: DarkLight1337, ShauryaVM, claude, depthfirst-app · last activity: 2026-12-02
+- [#53765 fix(parser): enforce required tool choice with gemma4 tool parser](https://github.com/vllm-project/vllm/pull/53765) — fix(parser): enforce required tool choice with gemma4 tool parser
+  - author: laulopezreal · age: 98d · reviewers: claude · last activity: 2026-12-02
+- [#54505 [CPU] Support mamba prefix-caching block tables in the CPU conv/SSM wrappers](https://github.com/vllm-project/vllm/pull/54505) — [CPU] Support mamba prefix-caching block tables in the CPU conv/SSM wrappers
+  - author: kushalpatil07 · age: 93d · reviewers: claude · last activity: 2026-12-02
+- [#54507 [Bugfix] Autotune FlashInfer decode kernels before CUDA graph capture](https://github.com/vllm-project/vllm/pull/54507) — [Bugfix] Autotune FlashInfer decode kernels before CUDA graph capture
+  - author: mingg26 · age: 93d · reviewers: claude · last activity: 2026-12-02
+- [#54612 [Perf] Qwen3-Next (GDN): decode-path kernel optimizations for all-mode prefix caching + MTP](https://github.com/vllm-project/vllm/pull/54612) — [Perf] Qwen3-Next (GDN): decode-path kernel optimizations for all-mode prefix caching + MTP
+  - author: anuragdutt · age: 92d · reviewers: claude, copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#69777 [Core] Schedule completed KV loads at their admission position](https://github.com/vllm-project/vllm/pull/69777) — [Core] Schedule completed KV loads at their admission position
+  - author: njhill · age: 7d · reviewers: paolo-perrone, wenduo · last activity: 2026-12-02
+- [#71120 [CI] Bump Transformers version to 5.25.0](https://github.com/vllm-project/vllm/pull/71120) — [CI] Bump Transformers version to 5.25.0
+  - author: hmellor · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#65403 [Perf][Sparse MLA][GLM-5.3] Index-group workspace savings and stale-read fix](https://github.com/vllm-project/vllm/pull/65403) — [Perf][Sparse MLA][GLM-5.3] Index-group workspace savings and stale-read fix
+  - author: gaby · age: 28d · reviewers: apex-mochen, chatgpt-codex-connector, claude · last activity: 2026-12-02
+- [#71184 [Feature][Frontend][Responses] Tool search: keep loaded tools across `previous_response_id`](https://github.com/vllm-project/vllm/pull/71184) — [Feature][Frontend][Responses] Tool search: keep loaded tools across `previous_response_id`
+  - author: YaashuDave · age: 0d · reviewers: claude · last activity: 2026-12-02
+- [#69031 [Quantization][KV Cache] support NVFP4 KV cache for full attention + FP8 for sliding-window layers](https://github.com/vllm-project/vllm/pull/69031) — [Quantization][KV Cache] support NVFP4 KV cache for full attention + FP8 for sliding-window layers
+  - author: EdalatiAli · age: 11d · reviewers: aarnphm, claude · last activity: 2026-12-02
+- [#69921 [Rust Frontend] return sampling mask validation](https://github.com/vllm-project/vllm/pull/69921) — [Rust Frontend] return sampling mask validation
+  - author: Mohammed-Saajid · age: 6d · reviewers: claude · last activity: 2026-12-02
+- [#66567 [Core] Share snapshot resource operations across sessions and checkpoints](https://github.com/vllm-project/vllm/pull/66567) — [Core] Share snapshot resource operations across sessions and checkpoints
+  - author: fuhefei · age: 22d · reviewers: claude, fuhefei, matteso1 · last activity: 2026-12-02
+- [#66521 [Perf][Sampler] CUDA top-k/top-p masking kernel for Hopper and Blackwell](https://github.com/vllm-project/vllm/pull/66521) — [Perf][Sampler] CUDA top-k/top-p masking kernel for Hopper and Blackwell
+  - author: tomasruizt · age: 23d · reviewers: — · last activity: 2026-12-02
+- [#69963 [Bugfix][Tool Parser] Allow empty Qwen XML tool calls without extra newline](https://github.com/vllm-project/vllm/pull/69963) — [Bugfix][Tool Parser] Allow empty Qwen XML tool calls without extra newline
+  - author: er-s-an · age: 6d · reviewers: bzsuni, claude, er-s-an, wjunLu · last activity: 2026-12-02
+- [#62082 [Feature][Elastic EP] Correlate external scaling operations](https://github.com/vllm-project/vllm/pull/62082) — [Feature][Elastic EP] Correlate external scaling operations
+  - author: julienmancuso · age: 46d · reviewers: claude, itayalroy, julienmancuso, lqh-hh, tlrmchlsmth · last activity: 2026-12-02
+- [#66464 [Engram] PLE disk_offload: batched O_DIRECT reader (io_uring with pread fallback)](https://github.com/vllm-project/vllm/pull/66464) — [Engram] PLE disk_offload: batched O_DIRECT reader (io_uring with pread fallback)
+  - author: SeokMinKo · age: 23d · reviewers: FireHorseAutumn, SeokMinKo, chatgpt-codex-connector, claude · last activity: 2026-12-02
+- [#68224 [MoE] Consume expanded DeepEP FP8/FP4 rows directly in DeepGEMM](https://github.com/vllm-project/vllm/pull/68224) — [MoE] Consume expanded DeepEP FP8/FP4 rows directly in DeepGEMM
+  - author: bnellnm · age: 14d · reviewers: bnellnm, claude, tlrmchlsmth · last activity: 2026-12-02
+- [#56523 [MoE] Complete transition of packed mxfp4 quantization methods to the mxfp4 oracle](https://github.com/vllm-project/vllm/pull/56523) — [MoE] Complete transition of packed mxfp4 quantization methods to the mxfp4 oracle
+  - author: bnellnm · age: 81d · reviewers: bnellnm, claude, fxmarty-amd, hshen14, waynehacking8, yiliu30 · last activity: 2026-12-02
+- [#70269 [Perf][Model] Inkling 2: SM8x decode kernels (low-M projections on SM80/SM86, fused router on SM86)](https://github.com/vllm-project/vllm/pull/70269) — [Perf][Model] Inkling 2: SM8x decode kernels (low-M projections on SM80/SM86, fused router on SM86)
+  - author: LDD19 · age: 5d · reviewers: claude, devanshi-code18 · last activity: 2026-12-02
+- [#66941 [Engram] PLE disk_offload: read the next prefill chunk's rows during the current step](https://github.com/vllm-project/vllm/pull/66941) — [Engram] PLE disk_offload: read the next prefill chunk's rows during the current step
+  - author: SeokMinKo · age: 21d · reviewers: — · last activity: 2026-12-02
+- [#71123 [KV Connector][NIXL] Pull from a non-DCP prefill into a token-interleaved DCP decode](https://github.com/vllm-project/vllm/pull/71123) — [KV Connector][NIXL] Pull from a non-DCP prefill into a token-interleaved DCP decode
+  - author: mispa-ms · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#71039 [Bugfix][Rust Frontend] Match rendered video markers in tokenized prompts](https://github.com/vllm-project/vllm/pull/71039) — [Bugfix][Rust Frontend] Match rendered video markers in tokenized prompts
+  - author: sunil1511 · age: 0d · reviewers: Isotr0py, claude, krishung5 · last activity: 2026-12-02
+- [#59714 [Feature][Programmatic KV] Add KV hint dispatch hooks and the vllm.set_priority contract](https://github.com/vllm-project/vllm/pull/59714) — [Feature][Programmatic KV] Add KV hint dispatch hooks and the vllm.set_priority contract
+  - author: karen-sy · age: 61d · reviewers: claude · last activity: 2026-12-02
+- [#54343 [Benchmark] Add multilingual character throughput metrics to bench serve (#51963)](https://github.com/vllm-project/vllm/pull/54343) — [Benchmark] Add multilingual character throughput metrics to bench serve (#51963)
+  - author: FinalSunFlower · age: 95d · reviewers: RichardoMrMu, claude · last activity: 2026-12-02
+- [#69775 [Kernel] ReplaySSM: cache SSM inputs for faster Gated DeltaNet speculative decode](https://github.com/vllm-project/vllm/pull/69775) — [Kernel] ReplaySSM: cache SSM inputs for faster Gated DeltaNet speculative decode
+  - author: Johnny-Liou · age: 7d · reviewers: claude, fuscof-ibm, vadiklyutiy · last activity: 2026-12-01
+- [#71006 [ROCm][Perf][DeepSeek-V4] Compressor window shard and row-local layer input on SP steps](https://github.com/vllm-project/vllm/pull/71006) — [ROCm][Perf][DeepSeek-V4] Compressor window shard and row-local layer input on SP steps
+  - author: peizhang56 · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#69422 [Perf][Gemma4] Run attention and FFN only for logit rows in the last KV-producing layer](https://github.com/vllm-project/vllm/pull/69422) — [Perf][Gemma4] Run attention and FFN only for logit rows in the last KV-producing layer
+  - author: rubenmarias · age: 8d · reviewers: claude, vadiklyutiy · last activity: 2026-12-01
+- [#68191 [Bugfix][Rust Frontend] Kimi K3: resolve tool results by name or call order, return 400 when unresolvable](https://github.com/vllm-project/vllm/pull/68191) — [Bugfix][Rust Frontend] Kimi K3: resolve tool results by name or call order, return 400 when unresolvable
+  - author: awops · age: 14d · reviewers: claude · last activity: 2026-12-01
+- [#64084 [ROCm][Muse Spark] Quark MXFP4 support on gfx942](https://github.com/vllm-project/vllm/pull/64084) — [ROCm][Muse Spark] Quark MXFP4 support on gfx942
+  - author: olka-amd · age: 35d · reviewers: claude, frida-andersson, olka-amd, simondanielsson · last activity: 2026-12-01
+- [#70176 [Fast Start][ROCm] Share AITER's compiled kernels through a warmup store](https://github.com/vllm-project/vllm/pull/70176) — [Fast Start][ROCm] Share AITER's compiled kernels through a warmup store
+  - author: gchinora · age: 5d · reviewers: AndreasKaratzas · last activity: 2026-12-01
+- [#69505 [KV Offload][Scheduler] Re-admit promoted waiting requests and wire P2P async load](https://github.com/vllm-project/vllm/pull/69505) — [KV Offload][Scheduler] Re-admit promoted waiting requests and wire P2P async load
+  - author: cheng-hsiang-chiu · age: 8d · reviewers: cheng-hsiang-chiu, claude, paolo-perrone · last activity: 2026-12-01
+- [#70196 [Bugfix][Model] MiMo-V2: load the ModelOpt NVFP4 checkpoint (fused qkv_proj, mimo_fp8 scales, MTP draft)](https://github.com/vllm-project/vllm/pull/70196) — [Bugfix][Model] MiMo-V2: load the ModelOpt NVFP4 checkpoint (fused qkv_proj, mimo_fp8 scales, MTP draft)
+  - author: atakann · age: 5d · reviewers: claude · last activity: 2026-12-01
+- [#66673 [Bugfix][Spec Decode] Break the online acceptance estimator's separation feedback loop with a circuit breaker](https://github.com/vllm-project/vllm/pull/66673) — [Bugfix][Spec Decode] Break the online acceptance estimator's separation feedback loop with a circuit breaker
+  - author: Madhav-Kanda · age: 22d · reviewers: Madhav-Kanda, chatgpt-codex-connector, claude · last activity: 2026-12-01
+- [#69276 [Spec Decode] Sparse top-K draft cache for probabilistic drafting (`draft_top_k`)](https://github.com/vllm-project/vllm/pull/69276) — [Spec Decode] Sparse top-K draft cache for probabilistic drafting (`draft_top_k`)
+  - author: Madhav-Kanda · age: 9d · reviewers: Madhav-Kanda, chatgpt-codex-connector, claude · last activity: 2026-12-01
+- [#71158 [Rust Frontend] Launch EngineCore directly for single-node DP1](https://github.com/vllm-project/vllm/pull/71158) — [Rust Frontend] Launch EngineCore directly for single-node DP1
+  - author: matteso1 · age: 0d · reviewers: claude · last activity: 2026-12-01
+- [#69803 [Perf][Model Loader] Stage checkpoint tensors through the GPU for tensor-parallel loads (on by default)](https://github.com/vllm-project/vllm/pull/69803) — [Perf][Model Loader] Stage checkpoint tensors through the GPU for tensor-parallel loads (on by default)
+  - author: anish-shanbhag · age: 7d · reviewers: — · last activity: 2026-12-01
+- [#67327 [Feat] [AMD] ultraquant: Add MTP verify decode](https://github.com/vllm-project/vllm/pull/67327) — [Feat] [AMD] ultraquant: Add MTP verify decode
+  - author: amd-preetesh · age: 19d · reviewers: BowenBao, aditi-amd, amd-preetesh, claude, dllehr-amd · last activity: 2026-12-01
+- [#79 SM100 Mega MoE: add relu2, per-expert post-expert RMSNorm and BF16 shared experts](https://github.com/vllm-project/DeepGEMM/pull/79) — SM100 Mega MoE: add relu2, per-expert post-expert RMSNorm and BF16 shared experts
+  - author: sawsa307 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#78 MegaMoE: keep upstream files exact, move fork code into separate files](https://github.com/vllm-project/DeepGEMM/pull/78) — MegaMoE: keep upstream files exact, move fork code into separate files
+  - author: zyongye · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#74 [Draft] CI: compile every JIT kernel for every arch, without a GPU](https://github.com/vllm-project/DeepGEMM/pull/74) — [Draft] CI: compile every JIT kernel for every arch, without a GPU
+  - author: simon-veitner-redhat · age: 3d · reviewers: — · last activity: 2026-11-28
+- [#69 SM90 Mega MoE: NVFP4 routed experts with BF16 tokens (kRoutedNVFP4)](https://github.com/vllm-project/DeepGEMM/pull/69) — SM90 Mega MoE: NVFP4 routed experts with BF16 tokens (kRoutedNVFP4)
+  - author: simon-veitner-redhat · age: 7d · reviewers: — · last activity: 2026-11-27
+- [#67 Final 5cdb145 inferact](https://github.com/vllm-project/DeepGEMM/pull/67) — Final 5cdb145 inferact
+  - author: zihaok · age: 11d · reviewers: — · last activity: 2026-11-20
+- [#53 feat: add SM90 support for BF16 Mega Gate](https://github.com/vllm-project/DeepGEMM/pull/53) — feat: add SM90 support for BF16 Mega Gate
+  - author: chaunceyjiang · age: 29d · reviewers: simon-veitner-redhat · last activity: 2026-11-18
+- [#61 [SM120] Add experimental FP8 x MXFP4 MegaMoE](https://github.com/vllm-project/DeepGEMM/pull/61) — [SM120] Add experimental FP8 x MXFP4 MegaMoE
+  - author: WhiteNight123 · age: 19d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-13
+- [#55 [Sync] SM90 MegaMoE (cooperative) from deepseek-ai/DeepGEMM#360](https://github.com/vllm-project/DeepGEMM/pull/55) — [Sync] SM90 MegaMoE (cooperative) from deepseek-ai/DeepGEMM#360
+  - author: new-TonyWang · age: 26d · reviewers: — · last activity: 2026-11-06
+- [#28 [SM120] Support 128-state pages in FP8 paged-MQA logits](https://github.com/vllm-project/DeepGEMM/pull/28) — [SM120] Support 128-state pages in FP8 paged-MQA logits
+  - author: yyihuang · age: 56d · reviewers: — · last activity: 2026-10-19
+- [#25 [SM100] Add paired MXFP4 BF16 paged MQA producer for LiteTopK decode](https://github.com/vllm-project/DeepGEMM/pull/25) — [SM100] Add paired MXFP4 BF16 paged MQA producer for LiteTopK decode
+  - author: Heisenberg-Yin · age: 59d · reviewers: — · last activity: 2026-10-10
+- [#2 Add native SM120 and SM121 TopK with PyTorch stable ABI](https://github.com/vllm-project/DeepSelect/pull/2) — Add native SM120 and SM121 TopK with PyTorch stable ABI
+  - author: lucifer1004 · age: 78d · reviewers: — · last activity: 2026-09-15
+- [#2 upstream sync](https://github.com/vllm-project/FlashMLA/pull/2) — upstream sync
+  - author: LucasWilkinson · age: 487d · reviewers: — · last activity: 2026-12-02
+- [#44 [Perf] Split Hopper BF16 ETAP KV work across CTAs for small query batches](https://github.com/vllm-project/FlashMLA/pull/44) — [Perf] Split Hopper BF16 ETAP KV work across CTAs for small query batches
+  - author: zhangxin81 · age: 15d · reviewers: — · last activity: 2026-11-16
+- [#36 [Feature] Add native SM120 (sm_120a) support](https://github.com/vllm-project/FlashMLA/pull/36) — [Feature] Add native SM120 (sm_120a) support
+  - author: DarkOfTheMoon · age: 37d · reviewers: — · last activity: 2026-10-30
+- [#31 small-head sparse decode on SM90](https://github.com/vllm-project/FlashMLA/pull/31) — small-head sparse decode on SM90
+  - author: chaunceyjiang · age: 42d · reviewers: — · last activity: 2026-10-20
+- [#1 upstream sync](https://github.com/vllm-project/FlashMLA/pull/1) — upstream sync
+  - author: LucasWilkinson · age: 487d · reviewers: — · last activity: 2025-10-16
+- [#49 [Feature][Attention] Q8KV4 decode and prefill: optional MXFP8 output](https://github.com/vllm-project/MSA/pull/49) — [Feature][Attention] Q8KV4 decode and prefill: optional MXFP8 output
+  - author: zyongye · age: 26d · reviewers: — · last activity: 2026-11-06
+- [#46 [Feature] Add MiniMax M3 indexer context-parallel kernels](https://github.com/vllm-project/MSA/pull/46) — [Feature] Add MiniMax M3 indexer context-parallel kernels
+  - author: wolfcomos · age: 37d · reviewers: — · last activity: 2026-10-29
+- [#689 [NPU] Integrate DeepSeek-V4-Flash with Ascend 950 registered-buffer CAM](https://github.com/vllm-project/afd-plugin/pull/689) — [NPU] Integrate DeepSeek-V4-Flash with Ascend 950 registered-buffer CAM
+  - author: GuangyuZhu04 · age: 0d · reviewers: jiangkuaixue123 · last activity: 2026-12-02
+- [#633 Refactor(models): share AFD runner hooks through mixins](https://github.com/vllm-project/afd-plugin/pull/633) — Refactor(models): share AFD runner hooks through mixins
+  - author: ronenkat · age: 8d · reviewers: Mohammad-nassar10, jiangkuaixue123 · last activity: 2026-12-02
+- [#668 feat(npu): add DeepSeek-V4.1-Flash AFD with HCCL P2P and Window](https://github.com/vllm-project/afd-plugin/pull/668) — feat(npu): add DeepSeek-V4.1-Flash AFD with HCCL P2P and Window
+  - author: wenhow · age: 2d · reviewers: — · last activity: 2026-12-02
+- [#680 [GPU][DeepEP M2N] Run the routed-experts FFN on vLLM's modular experts kernels](https://github.com/vllm-project/afd-plugin/pull/680) — [GPU][DeepEP M2N] Run the routed-experts FFN on vLLM's modular experts kernels
+  - author: ronenkat · age: 1d · reviewers: jiangkuaixue123 · last activity: 2026-12-02
+- [#647 [GPU][5/5] Serve async GPU FFN through standalone ffn_faas](https://github.com/vllm-project/afd-plugin/pull/647) — [GPU][5/5] Serve async GPU FFN through standalone ffn_faas
+  - author: specture724 · age: 7d · reviewers: — · last activity: 2026-12-01
+- [#580 [GPU][4/5] Enable async GPU serving for DeepSeek](https://github.com/vllm-project/afd-plugin/pull/580) — [GPU][4/5] Enable async GPU serving for DeepSeek
+  - author: specture724 · age: 18d · reviewers: almogtavor, jiangkuaixue123, ronenkat · last activity: 2026-12-01
+- [#636 [GPU][3/5] Run independent FFN work with MRV2 graphs and DBO](https://github.com/vllm-project/afd-plugin/pull/636) — [GPU][3/5] Run independent FFN work with MRV2 graphs and DBO
+  - author: specture724 · age: 8d · reviewers: jiangkuaixue123 · last activity: 2026-12-01
+- [#635 [GPU][2/5] Implement async dispatch, combine and shutdown](https://github.com/vllm-project/afd-plugin/pull/635) — [GPU][2/5] Implement async dispatch, combine and shutdown
+  - author: specture724 · age: 8d · reviewers: jiangkuaixue123 · last activity: 2026-12-01
+- [#664 [Feature]: DeepEP M2N: let the FFN combine start before the next expert pass under DBO](https://github.com/vllm-project/afd-plugin/pull/664) — [Feature]: DeepEP M2N: let the FFN combine start before the next expert pass under DBO
+  - author: ronenkat · age: 2d · reviewers: jiangkuaixue123 · last activity: 2026-11-30
+- [#637 [NPU] 接入基于 A2E/E2A 的 MegaFFN 多层常驻计算后端](https://github.com/vllm-project/afd-plugin/pull/637) — [NPU] 接入基于 A2E/E2A 的 MegaFFN 多层常驻计算后端
+  - author: HangqiDuan · age: 8d · reviewers: jiangkuaixue123 · last activity: 2026-11-26
+- [#631 Eplb shared lifecycle gpu backend](https://github.com/vllm-project/afd-plugin/pull/631) — Eplb shared lifecycle gpu backend
+  - author: itaijj · age: 8d · reviewers: jiangkuaixue123 · last activity: 2026-11-25
+- [#534 [NPU] Add DeepSeek-V4.1 flash AFD role split](https://github.com/vllm-project/afd-plugin/pull/534) — [NPU] Add DeepSeek-V4.1 flash AFD role split
+  - author: wangyao-i · age: 28d · reviewers: jiangkuaixue123 · last activity: 2026-11-13
+- [#530 feat(npu): add MiniMax-M3 AFD role split](https://github.com/vllm-project/afd-plugin/pull/530) — feat(npu): add MiniMax-M3 AFD role split
+  - author: wangyao-i · age: 28d · reviewers: jiangkuaixue123 · last activity: 2026-11-13
+- [#492 feat(gpu): run Qwen3 MoE on FastAFDAFDConnector](https://github.com/vllm-project/afd-plugin/pull/492) — feat(gpu): run Qwen3 MoE on FastAFDAFDConnector
+  - author: ischencheng · age: 39d · reviewers: — · last activity: 2026-11-13
+- [#468 [Feat]: Add runtime FULL and LIGHTWEIGHT profiling for Async CAM](https://github.com/vllm-project/afd-plugin/pull/468) — [Feat]: Add runtime FULL and LIGHTWEIGHT profiling for Async CAM
+  - author: lirx-pd · age: 44d · reviewers: jiangkuaixue123, lirx-pd · last activity: 2026-11-13
+- [#489 feat(gpu): add FastAFD M2N connector for SM100](https://github.com/vllm-project/afd-plugin/pull/489) — feat(gpu): add FastAFD M2N connector for SM100
+  - author: ischencheng · age: 40d · reviewers: ischencheng, jiangkuaixue123 · last activity: 2026-10-27
+- [#595 feat: prototype the alpha Swarm REST mailbox](https://github.com/vllm-project/agentic-api/pull/595) — feat: prototype the alpha Swarm REST mailbox
+  - author: franciscojavierarceo · age: 2d · reviewers: — · last activity: 2026-11-30
+- [#565 feat: add conversation memory service prototype](https://github.com/vllm-project/agentic-api/pull/565) — feat: add conversation memory service prototype
+  - author: franciscojavierarceo · age: 13d · reviewers: — · last activity: 2026-11-18
+- [#278 feat: add indexed pgvector file search storage](https://github.com/vllm-project/agentic-api/pull/278) — feat: add indexed pgvector file search storage
+  - author: franciscojavierarceo · age: 82d · reviewers: maralbahari · last activity: 2026-11-18
+- [#280 feat: add contextual retrieval, reranking and vector store configuration](https://github.com/vllm-project/agentic-api/pull/280) — feat: add contextual retrieval, reranking and vector store configuration
+  - author: franciscojavierarceo · age: 82d · reviewers: — · last activity: 2026-11-15
+- [#509 ci: guard API routes and storage history against drift](https://github.com/vllm-project/agentic-api/pull/509) — ci: guard API routes and storage history against drift
+  - author: franciscojavierarceo · age: 27d · reviewers: — · last activity: 2026-11-08
+- [#490 feat: draft recursive history query for stored responses](https://github.com/vllm-project/agentic-api/pull/490) — feat: draft recursive history query for stored responses
+  - author: soda4fries · age: 34d · reviewers: jiahuei · last activity: 2026-10-30
+- [#447 chore: add native streaming placement qualification](https://github.com/vllm-project/agentic-api/pull/447) — chore: add native streaming placement qualification
+  - author: LOGO127 · age: 48d · reviewers: — · last activity: 2026-10-21
+- [#350 feat: establish provider-aware reasoning replay foundation](https://github.com/vllm-project/agentic-api/pull/350) — feat: establish provider-aware reasoning replay foundation
+  - author: Zheng-Lu · age: 72d · reviewers: Zheng-Lu, copilot-pull-request-reviewer · last activity: 2026-09-25
+- [#284 feat: complete file-search streaming and API compatibility](https://github.com/vllm-project/agentic-api/pull/284) — feat: complete file-search streaming and API compatibility
+  - author: franciscojavierarceo · age: 82d · reviewers: — · last activity: 2026-09-11
+- [#283 feat: add durable vector store batches and owned workers](https://github.com/vllm-project/agentic-api/pull/283) — feat: add durable vector store batches and owned workers
+  - author: franciscojavierarceo · age: 82d · reviewers: — · last activity: 2026-09-11
+- [#282 feat: add vector store updates, content, and expiration](https://github.com/vllm-project/agentic-api/pull/282) — feat: add vector store updates, content, and expiration
+  - author: franciscojavierarceo · age: 82d · reviewers: — · last activity: 2026-09-11
+- [#281 feat: stream Files API uploads and support expiration](https://github.com/vllm-project/agentic-api/pull/281) — feat: stream Files API uploads and support expiration
+  - author: franciscojavierarceo · age: 82d · reviewers: — · last activity: 2026-09-11
+- [#195 docs: specify server-managed prompt cache state for Messages](https://github.com/vllm-project/agentic-api/pull/195) — docs: specify server-managed prompt cache state for Messages
+  - author: franciscojavierarceo · age: 102d · reviewers: — · last activity: 2026-08-21
+- [#65 docs: define and validate KV-affine Responses routing](https://github.com/vllm-project/agentic-api/pull/65) — docs: define and validate KV-affine Responses routing
+  - author: franciscojavierarceo · age: 166d · reviewers: — · last activity: 2026-07-17
+- [#3715 [Bug] Let batch finalization run again after a restart](https://github.com/vllm-project/aibrix/pull/3715) — [Bug] Let batch finalization run again after a restart
+  - author: yaokaiy · age: 0d · reviewers: gemini-code-assist, yaokaiy · last activity: 2026-12-02
+- [#3716 [Misc] Cover untested routing paths in gateway/algorithms](https://github.com/vllm-project/aibrix/pull/3716) — [Misc] Cover untested routing paths in gateway/algorithms
+  - author: varungup90 · age: 0d · reviewers: gemini-code-assist, googs1025 · last activity: 2026-12-02
+- [#3714 [Feat] Add model-serving-signals autoscaling sources for KPA and APA](https://github.com/vllm-project/aibrix/pull/3714) — [Feat] Add model-serving-signals autoscaling sources for KPA and APA
+  - author: googs1025 · age: 0d · reviewers: gemini-code-assist · last activity: 2026-12-02
+- [#3717 [Misc] Fold gateway/algorithms test files into one per source file](https://github.com/vllm-project/aibrix/pull/3717) — [Misc] Fold gateway/algorithms test files into one per source file
+  - author: varungup90 · age: 0d · reviewers: gemini-code-assist · last activity: 2026-12-02
+- [#3701 [Feat] cache_load decode policy for prefix-aware decode picks](https://github.com/vllm-project/aibrix/pull/3701) — [Feat] cache_load decode policy for prefix-aware decode picks
+  - author: DsThakurRawat · age: 1d · reviewers: gemini-code-assist, varungup90 · last activity: 2026-12-02
+- [#3389 [Bug] Reserve inflight slot on local counter at admission (Part of #3346)](https://github.com/vllm-project/aibrix/pull/3389) — [Bug] Reserve inflight slot on local counter at admission (Part of #3346)
+  - author: DsThakurRawat · age: 30d · reviewers: DsThakurRawat, gemini-code-assist, varungup90 · last activity: 2026-12-02
+- [#3593 [Bug] Collect PodAutoscaler metrics concurrently under sub-deadlines (#3585)](https://github.com/vllm-project/aibrix/pull/3593) — [Bug] Collect PodAutoscaler metrics concurrently under sub-deadlines (#3585)
+  - author: ManiBAJPAI22 · age: 7d · reviewers: ManiBAJPAI22, gemini-code-assist, googs1025, varungup90 · last activity: 2026-12-02
+- [#3520 [Feat] Support output persistence for vLLM-Omni synchronous videos](https://github.com/vllm-project/aibrix/pull/3520) — [Feat] Support output persistence for vLLM-Omni synchronous videos
+  - author: Suyi32 · age: 12d · reviewers: DwyaneShi, Suyi32, gemini-code-assist, varungup90 · last activity: 2026-12-02
+- [#3705 [Feat] Count active async video jobs in least-request and requestsInflight (T1 of #3652)](https://github.com/vllm-project/aibrix/pull/3705) — [Feat] Count active async video jobs in least-request and requestsInflight (T1 of #3652)
+  - author: Kcodess2807 · age: 0d · reviewers: Kcodess2807, gemini-code-assist · last activity: 2026-12-01
+- [#3252 [Bug] Eject failing prefill pods and roll back unearned prefix credits (#3222)](https://github.com/vllm-project/aibrix/pull/3252) — [Bug] Eject failing prefill pods and roll back unearned prefix credits (#3222)
+  - author: DsThakurRawat · age: 41d · reviewers: gemini-code-assist, varungup90 · last activity: 2026-12-01
+- [#3481 [Feat] Support Redis Sentinel in the gateway plugin](https://github.com/vllm-project/aibrix/pull/3481) — [Feat] Support Redis Sentinel in the gateway plugin
+  - author: NelZyhh · age: 16d · reviewers: NelZyhh, gemini-code-assist, saylee21, varungup90 · last activity: 2026-11-30
+- [#2812 [Feat] Observe elastic EP scaling state in PodAutoscaler status](https://github.com/vllm-project/aibrix/pull/2812) — [Feat] Observe elastic EP scaling state in PodAutoscaler status
+  - author: bolubo · age: 68d · reviewers: bolubo, copilot-pull-request-reviewer, gemini-code-assist, googs1025 · last activity: 2026-11-29
+- [#3626 [Bug] Re-link ModelAdapter edges when a pod is added or updated](https://github.com/vllm-project/aibrix/pull/3626) — [Bug] Re-link ModelAdapter edges when a pod is added or updated
+  - author: chaitu860 · age: 5d · reviewers: Jeffwan, chaitu860, gemini-code-assist, varungup90 · last activity: 2026-11-29
+- [#3518 [Bug][ModelClaim] Retry source engine cleanup after relocation](https://github.com/vllm-project/aibrix/pull/3518) — [Bug][ModelClaim] Retry source engine cleanup after relocation
+  - author: googs1025 · age: 12d · reviewers: Jeffwan, chatgpt-codex-connector, gemini-code-assist, googs1025, varungup90 · last activity: 2026-11-29
+- [#3255 [Bug] Retain queued routing contexts until worker cleanup](https://github.com/vllm-project/aibrix/pull/3255) — [Bug] Retain queued routing contexts until worker cleanup
+  - author: LingYi-Liang · age: 40d · reviewers: gemini-code-assist, varungup90 · last activity: 2026-11-27
+- [#2536 [Misc] Add Prometheus metrics for StormService rollout, replica state, and in-place fallback](https://github.com/vllm-project/aibrix/pull/2536) — [Misc] Add Prometheus metrics for StormService rollout, replica state, and in-place fallback
+  - author: raghavchitkara36 · age: 114d · reviewers: copilot-pull-request-reviewer, gemini-code-assist, googs1025 · last activity: 2026-11-26
+- [#3484 [Bug] Keep two ModelClaims from sharing an engine under one model name](https://github.com/vllm-project/aibrix/pull/3484) — [Bug] Keep two ModelClaims from sharing an engine under one model name
+  - author: Zeyu-ZEYU · age: 16d · reviewers: Zeyu-ZEYU, gemini-code-assist, googs1025, varungup90 · last activity: 2026-11-24
+- [#3403 [Feat] Publish downloader metadata for ModelWarmup cache reuse](https://github.com/vllm-project/aibrix/pull/3403) — [Feat] Publish downloader metadata for ModelWarmup cache reuse
+  - author: googs1025 · age: 27d · reviewers: gemini-code-assist · last activity: 2026-11-21
+- [#3364 [Bug] Count RoleSets, not pods, when a StormService's replicas are RoleSets](https://github.com/vllm-project/aibrix/pull/3364) — [Bug] Count RoleSets, not pods, when a StormService's replicas are RoleSets
+  - author: wguo7 · age: 32d · reviewers: Jeffwan, gemini-code-assist, wguo7 · last activity: 2026-11-18
+- [#3473 [Bug] Resolve the SGLang prefill queue gauge across its v0.5.12 rename](https://github.com/vllm-project/aibrix/pull/3473) — [Bug] Resolve the SGLang prefill queue gauge across its v0.5.12 rename
+  - author: wynneyin · age: 16d · reviewers: gemini-code-assist, googs1025, varungup90, wynneyin · last activity: 2026-11-17
+- [#3373 [Feat] Predict which pods a Deployment scale-in deletes, for traffic-aware draining](https://github.com/vllm-project/aibrix/pull/3373) — [Feat] Predict which pods a Deployment scale-in deletes, for traffic-aware draining
+  - author: sohom-cs · age: 31d · reviewers: chatgpt-codex-connector, gemini-code-assist, sohom-cs · last activity: 2026-11-15
+- [#2804 [Feat] Record the metric projection in the PodAutoscaler status](https://github.com/vllm-project/aibrix/pull/2804) — [Feat] Record the metric projection in the PodAutoscaler status
+  - author: bolubo · age: 68d · reviewers: bolubo, gemini-code-assist, googs1025 · last activity: 2026-11-09
+- [#3216 [Docs] Add MUSA S5000 inference samples](https://github.com/vllm-project/aibrix/pull/3216) — [Docs] Add MUSA S5000 inference samples
+  - author: googs1025 · age: 42d · reviewers: gemini-code-assist · last activity: 2026-11-03
+- [#2692 [API][CLI] Add etcd-backed service discovery for standalone gateways](https://github.com/vllm-project/aibrix/pull/2692) — [API][CLI] Add etcd-backed service discovery for standalone gateways
+  - author: zupengwang · age: 83d · reviewers: cursor, gemini-code-assist, zupengwang · last activity: 2026-10-07
+- [#2571 feat(gateway): new routing algorithms designed or from papers](https://github.com/vllm-project/aibrix/pull/2571) — feat(gateway): new routing algorithms designed or from papers
+  - author: CarolWinddd · age: 107d · reviewers: gemini-code-assist · last activity: 2026-10-06
+- [#2444 feat: add autoscaler circuit breaker](https://github.com/vllm-project/aibrix/pull/2444) — feat: add autoscaler circuit breaker
+  - author: googs1025 · age: 141d · reviewers: copilot-pull-request-reviewer, gemini-code-assist, googs1025 · last activity: 2026-08-31
+- [#2601 feat(console): persist resource catalog](https://github.com/vllm-project/aibrix/pull/2601) — feat(console): persist resource catalog
+  - author: DwyaneShi · age: 102d · reviewers: DwyaneShi, Jeffwan, gemini-code-assist · last activity: 2026-08-22
+- [#2550 [Misc]Batch: Introduce batch retry_finalize api](https://github.com/vllm-project/aibrix/pull/2550) — [Misc]Batch: Introduce batch retry_finalize api
+  - author: zhangjyr · age: 112d · reviewers: gemini-code-assist · last activity: 2026-08-13
+- [#1836 [API]: feat(roles): add support for role dependencies to enforce startup order](https://github.com/vllm-project/aibrix/pull/1836) — [API]: feat(roles): add support for role dependencies to enforce startup order
+  - author: googs1025 · age: 357d · reviewers: copilot-pull-request-reviewer, gemini-code-assist, googs1025 · last activity: 2026-08-12
+- [#2086 [Refactor] remove torch dependency from cache kernel](https://github.com/vllm-project/aibrix/pull/2086) — [Refactor] remove torch dependency from cache kernel
+  - author: DwyaneShi · age: 238d · reviewers: DwyaneShi, gemini-code-assist · last activity: 2026-04-14
+- [#1822 [Docs]: update metric names for clarity and consistency](https://github.com/vllm-project/aibrix/pull/1822) — [Docs]: update metric names for clarity and consistency
+  - author: haitwang-cloud · age: 362d · reviewers: gemini-code-assist, googs1025, haitwang-cloud · last activity: 2026-02-02
+- [#1765 WIP: [Feat] Support StormService pause rollout in upgrade ](https://github.com/vllm-project/aibrix/pull/1765) — WIP: [Feat] Support StormService pause rollout in upgrade
+  - author: Jeffwan · age: 378d · reviewers: gemini-code-assist · last activity: 2025-11-19
+- [#1536 [Feat] Support StormService pause rollout in upgrade](https://github.com/vllm-project/aibrix/pull/1536) — [Feat] Support StormService pause rollout in upgrade
+  - author: Jeffwan · age: 454d · reviewers: Jeffwan, gemini-code-assist, googs1025 · last activity: 2025-09-24
+- [#10 feat: Support Florence-2 Transformers-native architecture (transformers ≥ 4.56.1 / 5.x)](https://github.com/vllm-project/bart-plugin/pull/10) — feat: Support Florence-2 Transformers-native architecture (transformers ≥ 4.56.1 / 5.x)
+  - author: carlesonielfa · age: 270d · reviewers: Isotr0py, carlesonielfa · last activity: 2026-09-05
+- [#8 [Model] Add T5Gemma2 model plugin integration](https://github.com/vllm-project/bart-plugin/pull/8) — [Model] Add T5Gemma2 model plugin integration
+  - author: akh64bit · age: 272d · reviewers: NickLucche · last activity: 2026-07-23
+- [#19 Add M2M100/NLLB support (nllb-200-distilled-600M, 1.3B, 3.3B)](https://github.com/vllm-project/bart-plugin/pull/19) — Add M2M100/NLLB support (nllb-200-distilled-600M, 1.3B, 3.3B)
+  - author: dschulmeist · age: 230d · reviewers: NickLucche · last activity: 2026-07-11
+- [#4 [Misc] Add pre-commit](https://github.com/vllm-project/bart-plugin/pull/4) — [Misc] Add pre-commit
+  - author: NickLucche · age: 289d · reviewers: — · last activity: 2026-02-15
+- [#944 [pipeline-generator] Steps name their hardware under devices:](https://github.com/vllm-project/ci-infra/pull/944) — [pipeline-generator] Steps name their hardware under devices:
+  - author: AndreasKaratzas · age: 8d · reviewers: AndreasKaratzas, Thangnguyenvn98 · last activity: 2026-11-30
+- [#703 [ci-selector] shadow trial records (buildkite/ci_selector/shadow/)](https://github.com/vllm-project/ci-infra/pull/703) — [ci-selector] shadow trial records (buildkite/ci_selector/shadow/)
+  - author: vllm-agent · age: 62d · reviewers: — · last activity: 2026-11-25
+- [#951 [CI] Unify shard coverage JSONL records with 3-tier pytest fine-grained retry](https://github.com/vllm-project/ci-infra/pull/951) — [CI] Unify shard coverage JSONL records with 3-tier pytest fine-grained retry
+  - author: Thangnguyenvn98 · age: 7d · reviewers: — · last activity: 2026-11-24
+- [#827 [CI][Buildkite] Route steps off unhealthy AMD GPU queues to declared fallback devices](https://github.com/vllm-project/ci-infra/pull/827) — [CI][Buildkite] Route steps off unhealthy AMD GPU queues to declared fallback devices
+  - author: AndreasKaratzas · age: 46d · reviewers: — · last activity: 2026-10-20
+- [#562 Add confirmed vLLM CI selection leaks](https://github.com/vllm-project/ci-infra/pull/562) — Add confirmed vLLM CI selection leaks
+  - author: khluu · age: 80d · reviewers: — · last activity: 2026-10-20
+- [#707 [ci-selector] fix the misses found by the 64-PR shadow review](https://github.com/vllm-project/ci-infra/pull/707) — [ci-selector] fix the misses found by the 64-PR shadow review
+  - author: khluu · age: 61d · reviewers: — · last activity: 2026-10-01
+- [#702 [ci-selector] shadow trial records: ledger, per-PR comments, miss verdicts](https://github.com/vllm-project/ci-infra/pull/702) — [ci-selector] shadow trial records: ledger, per-PR comments, miss verdicts
+  - author: khluu · age: 62d · reviewers: — · last activity: 2026-09-30
+- [#658 Add Inferact TPU7x Buildkite pools for v7x-16 and v7x-8 queues](https://github.com/vllm-project/ci-infra/pull/658) — Add Inferact TPU7x Buildkite pools for v7x-16 and v7x-8 queues
+  - author: khluu · age: 67d · reviewers: theminghuang · last activity: 2026-09-25
+- [#569 Add vLLM release notes skill](https://github.com/vllm-project/ci-infra/pull/569) — Add vLLM release notes skill
+  - author: khluu · age: 80d · reviewers: — · last activity: 2026-09-13
+- [#469 Automatically trace vLLM nightly pytest jobs](https://github.com/vllm-project/ci-infra/pull/469) — Automatically trace vLLM nightly pytest jobs
+  - author: khluu · age: 111d · reviewers: — · last activity: 2026-08-19
+- [#413 Add generic native pipeline renderer](https://github.com/vllm-project/ci-infra/pull/413) — Add generic native pipeline renderer
+  - author: khluu · age: 144d · reviewers: — · last activity: 2026-07-10
+- [#195 [RFC] Pipeline-generator ](https://github.com/vllm-project/ci-infra/pull/195) — [RFC] Pipeline-generator
+  - author: rzabarazesh · age: 410d · reviewers: khluu, yeqcharlotte · last activity: 2025-11-10
+- [#36 Pipeline generator](https://github.com/vllm-project/ci-infra/pull/36) — Pipeline generator
+  - author: khluu · age: 798d · reviewers: aslonnie · last activity: 2024-10-09
+- [#996 [LUT-B] Add E8M0 tile scales and exact DP fitting](https://github.com/vllm-project/compressed-tensors/pull/996) — [LUT-B] Add E8M0 tile scales and exact DP fitting
+  - author: HDCharles · age: 33d · reviewers: — · last activity: 2026-12-01
+- [#1021 [Quantization] Add NVFP4+ UE5M3 scale support](https://github.com/vllm-project/compressed-tensors/pull/1021) — [Quantization] Add NVFP4+ UE5M3 scale support
+  - author: yiliu30 · age: 15d · reviewers: — · last activity: 2026-11-19
+- [#1023 Add ModelOptConverter: convert any ModelOpt checkpoint to compressed-tensors](https://github.com/vllm-project/compressed-tensors/pull/1023) — Add ModelOptConverter: convert any ModelOpt checkpoint to compressed-tensors
+  - author: kylesayrs · age: 13d · reviewers: — · last activity: 2026-11-18
+- [#963 [Compressors] Merge all compressed forward PRs](https://github.com/vllm-project/compressed-tensors/pull/963) — [Compressors] Merge all compressed forward PRs
+  - author: kylesayrs · age: 45d · reviewers: yiliu30 · last activity: 2026-11-17
+- [#962 [Compressors] Add NVFP4 compressed forward](https://github.com/vllm-project/compressed-tensors/pull/962) — [Compressors] Add NVFP4 compressed forward
+  - author: kylesayrs · age: 45d · reviewers: — · last activity: 2026-11-09
+- [#961 [Compressors] Add pack-quantized compressed forward](https://github.com/vllm-project/compressed-tensors/pull/961) — [Compressors] Add pack-quantized compressed forward
+  - author: kylesayrs · age: 45d · reviewers: — · last activity: 2026-11-09
+- [#956 [Compressors] Add FP8 compressed forward](https://github.com/vllm-project/compressed-tensors/pull/956) — [Compressors] Add FP8 compressed forward
+  - author: kylesayrs · age: 45d · reviewers: — · last activity: 2026-11-09
+- [#959 [Compressors] Add INT8 compressed forward](https://github.com/vllm-project/compressed-tensors/pull/959) — [Compressors] Add INT8 compressed forward
+  - author: kylesayrs · age: 45d · reviewers: — · last activity: 2026-11-09
+- [#902 [Converter] Convert fp8 to CT](https://github.com/vllm-project/compressed-tensors/pull/902) — [Converter] Convert fp8 to CT
+  - author: kylesayrs · age: 69d · reviewers: — · last activity: 2026-11-05
+- [#943 Asynchronous offloading writeback](https://github.com/vllm-project/compressed-tensors/pull/943) — Asynchronous offloading writeback
+  - author: Roderick-Wu · age: 47d · reviewers: soyr-redhat · last activity: 2026-11-05
+- [#844 Read attention quantization shapes from each layer's config on per-layer (heterogeneous) configs](https://github.com/vllm-project/compressed-tensors/pull/844) — Read attention quantization shapes from each layer's config on per-layer (heterogeneous) configs
+  - author: yashb98 · age: 104d · reviewers: HDCharles, Roderick-Wu, yashb98 · last activity: 2026-11-04
+- [#998 Async subgraph transfers experiment](https://github.com/vllm-project/compressed-tensors/pull/998) — Async subgraph transfers experiment
+  - author: Roderick-Wu · age: 32d · reviewers: — · last activity: 2026-10-30
+- [#875 Triton Packed Quantized kernels](https://github.com/vllm-project/compressed-tensors/pull/875) — Triton Packed Quantized kernels
+  - author: ElizaWszola · age: 81d · reviewers: — · last activity: 2026-10-23
+- [#801 [Prototype] Add LUT-B QDQ and compressor](https://github.com/vllm-project/compressed-tensors/pull/801) — [Prototype] Add LUT-B QDQ and compressor
+  - author: mgoin · age: 125d · reviewers: brian-dellabetta · last activity: 2026-10-16
+- [#615 [Offload] Add stats tracker for debugging/ performance tuning model device movement](https://github.com/vllm-project/compressed-tensors/pull/615) — [Offload] Add stats tracker for debugging/ performance tuning model device movement
+  - author: kylesayrs · age: 272d · reviewers: HDCharles, brian-dellabetta, coderabbitai, kylesayrs · last activity: 2026-10-14
+- [#727 Add GemmaConverter for gemma-QAT checkpoints](https://github.com/vllm-project/compressed-tensors/pull/727) — Add GemmaConverter for gemma-QAT checkpoints
+  - author: mgoin · age: 179d · reviewers: brian-dellabetta, coderabbitai · last activity: 2026-10-14
+- [#812 Fused triton quantize-dequantize in forward helpers](https://github.com/vllm-project/compressed-tensors/pull/812) — Fused triton quantize-dequantize in forward helpers
+  - author: ElizaWszola · age: 120d · reviewers: ElizaWszola, kylesayrs, yiliu30 · last activity: 2026-10-09
+- [#45 feat(phase9.2): lm-eval GSM8K evaluation — 63.08% exact_match](https://github.com/vllm-project/dllm-plugin/pull/45) — feat(phase9.2): lm-eval GSM8K evaluation — 63.08% exact_match
+  - author: AlonKellner-RedHat · age: 190d · reviewers: — · last activity: 2026-05-25
+- [#219 [Cute,Fwd,Sm90] Faster head_dim 512 attention forward on Hopper (BF16 / FP16)](https://github.com/vllm-project/flash-attention/pull/219) — [Cute,Fwd,Sm90] Faster head_dim 512 attention forward on Hopper (BF16 / FP16)
+  - author: xuanzic · age: 19d · reviewers: zyongye · last activity: 2026-12-01
+- [#223 [Cute,Fwd,Sm90] Faster FP8-KV head_dim 512 attention forward on Hopper](https://github.com/vllm-project/flash-attention/pull/223) — [Cute,Fwd,Sm90] Faster FP8-KV head_dim 512 attention forward on Hopper
+  - author: xuanzic · age: 14d · reviewers: zyongye · last activity: 2026-12-01
+- [#212 [Cute,Fwd,Sm90] BF16/FP16 decode launch tuning for Hopper](https://github.com/vllm-project/flash-attention/pull/212) — [Cute,Fwd,Sm90] BF16/FP16 decode launch tuning for Hopper
+  - author: jobartlett · age: 33d · reviewers: — · last activity: 2026-10-29
+- [#177 Add SM90 FA4 Dense and MLA](https://github.com/vllm-project/flash-attention/pull/177) — Add SM90 FA4 Dense and MLA
+  - author: simon-veitner-redhat · age: 116d · reviewers: LucasWilkinson, simon-veitner-redhat · last activity: 2026-10-09
+- [#181 Add standalone SM103 FP8 d192/v128 varlen forward kernel](https://github.com/vllm-project/flash-attention/pull/181) — Add standalone SM103 FP8 d192/v128 varlen forward kernel
+  - author: mingg26 · age: 104d · reviewers: — · last activity: 2026-08-24
+- [#171 Sync upstream](https://github.com/vllm-project/flash-attention/pull/171) — Sync upstream
+  - author: MatthewBonanni · age: 132d · reviewers: — · last activity: 2026-08-12
+- [#170 [WIP/RFC][SM120] Add bounded BF16 D256 paged-decode specialization](https://github.com/vllm-project/flash-attention/pull/170) — [WIP/RFC][SM120] Add bounded BF16 D256 paged-decode specialization
+  - author: goodnight654 · age: 132d · reviewers: — · last activity: 2026-07-22
+- [#163 Refactor FA3 onto the PyTorch stable API](https://github.com/vllm-project/flash-attention/pull/163) — Refactor FA3 onto the PyTorch stable API
+  - author: LucasWilkinson · age: 140d · reviewers: janeyx99 · last activity: 2026-07-14
+- [#159 Fa4 fp8 foldscale opt](https://github.com/vllm-project/flash-attention/pull/159) — Fa4 fp8 foldscale opt
+  - author: qixiang-99 · age: 145d · reviewers: — · last activity: 2026-07-09
+- [#151 feat(fa4): fuse per-group fp8 output](https://github.com/vllm-project/flash-attention/pull/151) — feat(fa4): fuse per-group fp8 output
+  - author: carlyou · age: 167d · reviewers: chatgpt-codex-connector · last activity: 2026-07-07
+- [#147 feat(cute): add SM90 FP8 KV support with in-kernel dequantization](https://github.com/vllm-project/flash-attention/pull/147) — feat(cute): add SM90 FP8 KV support with in-kernel dequantization
+  - author: qixiang-99 · age: 172d · reviewers: — · last activity: 2026-06-12
+- [#113 [Frontend] Add FP8 output quantization support to FlashAttention backend](https://github.com/vllm-project/flash-attention/pull/113) — [Frontend] Add FP8 output quantization support to FlashAttention backend
+  - author: sachinkumarsingh092 · age: 333d · reviewers: ProExpertProg, sachinkumarsingh092 · last activity: 2026-03-15
+- [#114 Sync to upstream main 20260121](https://github.com/vllm-project/flash-attention/pull/114) — Sync to upstream main 20260121
+  - author: LucasWilkinson · age: 313d · reviewers: — · last activity: 2026-01-23
+- [#108 FA2 support head sizes 40, 72, and 80](https://github.com/vllm-project/flash-attention/pull/108) — FA2 support head sizes 40, 72, and 80
+  - author: MatthewBonanni · age: 382d · reviewers: — · last activity: 2025-11-14
+- [#88 Vllm_flash_attn_with_attention_weights](https://github.com/vllm-project/flash-attention/pull/88) — Vllm_flash_attn_with_attention_weights
+  - author: SiriusPaul · age: 446d · reviewers: — · last activity: 2025-09-17
+- [#67 WIP stream k scheduling](https://github.com/vllm-project/flash-attention/pull/67) — WIP stream k scheduling
+  - author: LucasWilkinson · age: 581d · reviewers: — · last activity: 2025-05-03
+- [#1359 Adding Omni TTS support](https://github.com/vllm-project/guidellm/pull/1359) — Adding Omni TTS support
+  - author: sharonh24 · age: 43d · reviewers: coderabbitai, dbutenhof, jaredoconnell, sharonh24, sjmonson · last activity: 2026-12-01
+- [#1586 docs: translate guides into Korean](https://github.com/vllm-project/guidellm/pull/1586) — docs: translate guides into Korean
+  - author: Jiye-Park01 · age: 18d · reviewers: coderabbitai, dbutenhof · last activity: 2026-11-30
+- [#1628 Derive requeue delay from timestamps for trace datasets](https://github.com/vllm-project/guidellm/pull/1628) — Derive requeue delay from timestamps for trace datasets
+  - author: jaredoconnell · age: 6d · reviewers: coderabbitai · last activity: 2026-11-25
+- [#1247 Add target_moe constraint to stop at a target margin of error](https://github.com/vllm-project/guidellm/pull/1247) — Add target_moe constraint to stop at a target margin of error
+  - author: theminjunchoi · age: 56d · reviewers: — · last activity: 2026-11-16
+- [#1295 Add a sweep_next profile that finds the peak rate with a ramp](https://github.com/vllm-project/guidellm/pull/1295) — Add a sweep_next profile that finds the peak rate with a ramp
+  - author: theminjunchoi · age: 51d · reviewers: JennLM · last activity: 2026-11-15
+- [#1309 Support multi-model round-robin for multi-LoRA benchmarking](https://github.com/vllm-project/guidellm/pull/1309) — Support multi-model round-robin for multi-LoRA benchmarking
+  - author: bbenshab · age: 48d · reviewers: dbutenhof, sjmonson · last activity: 2026-11-11
+- [#1532 Fix request-count warmup/cooldown sample selection](https://github.com/vllm-project/guidellm/pull/1532) — Fix request-count warmup/cooldown sample selection
+  - author: LIUYOU2015 · age: 31d · reviewers: — · last activity: 2026-11-07
+- [#1021 Per-submodule Rust bindings](https://github.com/vllm-project/guidellm/pull/1021) — Per-submodule Rust bindings
+  - author: sjmonson · age: 112d · reviewers: — · last activity: 2026-11-03
+- [#1210 Support reading the selected model from the dataset](https://github.com/vllm-project/guidellm/pull/1210) — Support reading the selected model from the dataset
+  - author: sjmonson · age: 61d · reviewers: dbutenhof · last activity: 2026-10-15
+- [#1222 Optimize synthetic generation on Mooncake and WEKA](https://github.com/vllm-project/guidellm/pull/1222) — Optimize synthetic generation on Mooncake and WEKA
+  - author: jaredoconnell · age: 60d · reviewers: sjmonson · last activity: 2026-10-02
+- [#1192 wip: workload catalog](https://github.com/vllm-project/guidellm/pull/1192) — wip: workload catalog
+  - author: sjmonson · age: 64d · reviewers: — · last activity: 2026-09-28
+- [#729 feat: add multi-image latency benchmarking](https://github.com/vllm-project/guidellm/pull/729) — feat: add multi-image latency benchmarking
+  - author: sjarvie · age: 203d · reviewers: — · last activity: 2026-06-14
+- [#244 feat(tune): introduce experimental autotuner and SM75/SM8x/SM12x dense MMA strategies](https://github.com/vllm-project/humming/pull/244) — feat(tune): introduce experimental autotuner and SM75/SM8x/SM12x dense MMA strategies
+  - author: jinzhen-lin · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#233 fix(schema): add GPTQ v1 qzeros +1 offset and checkpoint_format support](https://github.com/vllm-project/humming/pull/233) — fix(schema): add GPTQ v1 qzeros +1 offset and checkpoint_format support
+  - author: huangzhilin-hzl · age: 5d · reviewers: chatgpt-codex-connector · last activity: 2026-11-27
+- [#219 feat(epilogue): fuse output activation and requantization](https://github.com/vllm-project/humming/pull/219) — feat(epilogue): fuse output activation and requantization
+  - author: jinzhen-lin · age: 9d · reviewers: — · last activity: 2026-11-23
+- [#174 feat(sm70): run Humming on Volta (Tesla V100) for fp16 activations with 1-8-bit weights](https://github.com/vllm-project/humming/pull/174) — feat(sm70): run Humming on Volta (Tesla V100) for fp16 activations with 1-8-bit weights
+  - author: christopherrobertbrooks-tech · age: 37d · reviewers: — · last activity: 2026-10-25
+- [#52 Fix indexed Stream-K FP32 reduction](https://github.com/vllm-project/humming/pull/52) — Fix indexed Stream-K FP32 reduction
+  - author: hebo1221 · age: 131d · reviewers: chatgpt-codex-connector, hebo1221 · last activity: 2026-08-11
+- [#3473 [Bugfix] Check FUSED_MODULE_MAPPINGS against what vLLM packs, and fix the gaps it finds](https://github.com/vllm-project/llm-compressor/pull/3473) — [Bugfix] Check FUSED_MODULE_MAPPINGS against what vLLM packs, and fix the gaps it finds
+  - author: waynehacking8 · age: 25d · reviewers: gemini-code-assist, waynehacking8 · last activity: 2026-12-02
+- [#3549 [Calibration] Add batch_size="auto" and data_collator="flatten", with batch-size-independent observers](https://github.com/vllm-project/llm-compressor/pull/3549) — [Calibration] Add batch_size="auto" and data_collator="flatten", with batch-size-independent observers
+  - author: jontb · age: 12d · reviewers: bartowski1182, gemini-code-assist, kylesayrs · last activity: 2026-12-02
+- [#3531 Prototype subgraph model restructuring](https://github.com/vllm-project/llm-compressor/pull/3531) — Prototype subgraph model restructuring
+  - author: HDCharles · age: 14d · reviewers: HDCharles, Roderick-Wu, gemini-code-assist, kylesayrs · last activity: 2026-12-02
+- [#3371 Support calibration-dependent quantization of MTP layers](https://github.com/vllm-project/llm-compressor/pull/3371) — Support calibration-dependent quantization of MTP layers
+  - author: Mramaran · age: 39d · reviewers: Mramaran, gemini-code-assist, soyr-redhat · last activity: 2026-12-01
+- [#3416 [LUT-B] Add Qwen examples and delayed-codebook GPTQ](https://github.com/vllm-project/llm-compressor/pull/3416) — [LUT-B] Add Qwen examples and delayed-codebook GPTQ
+  - author: HDCharles · age: 33d · reviewers: gemini-code-assist · last activity: 2026-12-01
+- [#3492 [Feature] Add Ceil_x observer for MXFP4 quantization](https://github.com/vllm-project/llm-compressor/pull/3492) — [Feature] Add Ceil_x observer for MXFP4 quantization
+  - author: yzmkbk · age: 22d · reviewers: gemini-code-assist, kylesayrs, yzmkbk · last activity: 2026-12-01
+- [#3554 Update microscaled observer defaults](https://github.com/vllm-project/llm-compressor/pull/3554) — Update microscaled observer defaults
+  - author: HDCharles · age: 11d · reviewers: gemini-code-assist, lxcxjxhx · last activity: 2026-11-30
+- [#3530 Fix GPTQ and AWQ for KV-shared Gemma-4 (E2B/E4B) layers](https://github.com/vllm-project/llm-compressor/pull/3530) — Fix GPTQ and AWQ for KV-shared Gemma-4 (E2B/E4B) layers
+  - author: yibol9768-alt · age: 14d · reviewers: gemini-code-assist, yibol9768-alt · last activity: 2026-11-30
+- [#2821 [not for land] testing humming CT + vllm](https://github.com/vllm-project/llm-compressor/pull/2821) — [not for land] testing humming CT + vllm
+  - author: HDCharles · age: 174d · reviewers: coderabbitai, gemini-code-assist · last activity: 2026-11-29
+- [#3574 [HOPE] Add token masking support for interaction statistics](https://github.com/vllm-project/llm-compressor/pull/3574) — [HOPE] Add token masking support for interaction statistics
+  - author: lightlefter · age: 5d · reviewers: gemini-code-assist · last activity: 2026-11-28
+- [#3417 [Examples] Reasoning-aware (on-policy) calibration for GPTQ](https://github.com/vllm-project/llm-compressor/pull/3417) — [Examples] Reasoning-aware (on-policy) calibration for GPTQ
+  - author: AbigaleD · age: 33d · reviewers: gemini-code-assist · last activity: 2026-11-24
+- [#3463 [Research] iMat Ablations for nvfp4](https://github.com/vllm-project/llm-compressor/pull/3463) — [Research] iMat Ablations for nvfp4
+  - author: HDCharles · age: 26d · reviewers: gemini-code-assist · last activity: 2026-11-24
+- [#3485 [Research] MXFP4 imatrix, GPTQ, and MSE ablation reproductions](https://github.com/vllm-project/llm-compressor/pull/3485) — [Research] MXFP4 imatrix, GPTQ, and MSE ablation reproductions
+  - author: HDCharles · age: 25d · reviewers: gemini-code-assist · last activity: 2026-11-24
+- [#3542 [Converter] Read ExpertPruner routing config via MoEConfig](https://github.com/vllm-project/llm-compressor/pull/3542) — [Converter] Read ExpertPruner routing config via MoEConfig
+  - author: kylesayrs · age: 13d · reviewers: gemini-code-assist, lxcxjxhx · last activity: 2026-11-21
+- [#3519 [SmoothQuant] Add token masking support for activation ranges](https://github.com/vllm-project/llm-compressor/pull/3519) — [SmoothQuant] Add token masking support for activation ranges
+  - author: sohom-cs · age: 17d · reviewers: chatgpt-codex-connector, gemini-code-assist, sohom-cs · last activity: 2026-11-20
+- [#3432 [Quantization] Add token masking support for activation and KV-cache observers](https://github.com/vllm-project/llm-compressor/pull/3432) — [Quantization] Add token masking support for activation and KV-cache observers
+  - author: sohom-cs · age: 29d · reviewers: chatgpt-codex-connector, gemini-code-assist, sohom-cs, waynehacking8 · last activity: 2026-11-20
+- [#3548 [GPTQ] Add reasoning-aware calibration experiment](https://github.com/vllm-project/llm-compressor/pull/3548) — [GPTQ] Add reasoning-aware calibration experiment
+  - author: HDCharles · age: 12d · reviewers: gemini-code-assist · last activity: 2026-11-20
+- [#3541 feat: support nemotron_h latent MoE models in RAZOR expert pruning](https://github.com/vllm-project/llm-compressor/pull/3541) — feat: support nemotron_h latent MoE models in RAZOR expert pruning
+  - author: kylesayrs · age: 13d · reviewers: gemini-code-assist · last activity: 2026-11-19
+- [#3525 Prototype whole-model meta operations](https://github.com/vllm-project/llm-compressor/pull/3525) — Prototype whole-model meta operations
+  - author: Roderick-Wu · age: 15d · reviewers: gemini-code-assist · last activity: 2026-11-18
+- [#3511 Prototype](https://github.com/vllm-project/llm-compressor/pull/3511) — Prototype
+  - author: Roderick-Wu · age: 19d · reviewers: HDCharles, gemini-code-assist · last activity: 2026-11-18
+- [#3342 Refactor initialiation + Calibration start](https://github.com/vllm-project/llm-compressor/pull/3342) — Refactor initialiation + Calibration start
+  - author: Roderick-Wu · age: 42d · reviewers: HDCharles, Roderick-Wu, coderabbitai, gemini-code-assist, kylesayrs · last activity: 2026-11-12
+- [#3234 Lazy Linearization and Repacking](https://github.com/vllm-project/llm-compressor/pull/3234) — Lazy Linearization and Repacking
+  - author: Roderick-Wu · age: 67d · reviewers: gemini-code-assist, kylesayrs · last activity: 2026-11-10
+- [#3464 Fix quantized MoE model loading: quantizer guard + sub-model mapping registration](https://github.com/vllm-project/llm-compressor/pull/3464) — Fix quantized MoE model loading: quantizer guard + sub-model mapping registration
+  - author: kylesayrs · age: 26d · reviewers: gemini-code-assist · last activity: 2026-11-06
+- [#3276 [Feature] Norm-only distillation for already-compressed checkpoints (-12% WikiText PPL on Qwen3-0.6B W4A16)](https://github.com/vllm-project/llm-compressor/pull/3276) — [Feature] Norm-only distillation for already-compressed checkpoints (-12% WikiText PPL on Qwen3-0.6B W4A16)
+  - author: ToukoUrsin · age: 50d · reviewers: HDCharles, ToukoUrsin, gemini-code-assist · last activity: 2026-11-05
+- [#3272 [WIP][Feature] Add IterSmooth preprocessing modifier and Qwen3.6 W8A8 example](https://github.com/vllm-project/llm-compressor/pull/3272) — [WIP][Feature] Add IterSmooth preprocessing modifier and Qwen3.6 W8A8 example
+  - author: dawnwharf · age: 51d · reviewers: gemini-code-assist · last activity: 2026-11-04
+- [#3278 [WIP][Feature] Add QuaRot and FlexSmooth support for GLM-5.2](https://github.com/vllm-project/llm-compressor/pull/3278) — [WIP][Feature] Add QuaRot and FlexSmooth support for GLM-5.2
+  - author: tangtang1152 · age: 49d · reviewers: gemini-code-assist, kylesayrs · last activity: 2026-11-02
+- [#3296 docs: add verified AutoAWQ checkpoint conversion walkthrough](https://github.com/vllm-project/llm-compressor/pull/3296) — docs: add verified AutoAWQ checkpoint conversion walkthrough
+  - author: xiao-yang25 · age: 47d · reviewers: gemini-code-assist, soyr-redhat · last activity: 2026-10-29
+- [#2668 feat: concurrent KLD evaluation without enforce_eager (closes #2667, refs #2646)](https://github.com/vllm-project/llm-compressor/pull/2668) — feat: concurrent KLD evaluation without enforce_eager (closes #2667, refs #2646)
+  - author: jayakumarpujar · age: 216d · reviewers: HDCharles, coderabbitai, gemini-code-assist · last activity: 2026-10-23
+- [#3285 [WiP] Interpreterlock-free staging](https://github.com/vllm-project/llm-compressor/pull/3285) — [WiP] Interpreterlock-free staging
+  - author: Roderick-Wu · age: 48d · reviewers: coderabbitai, gemini-code-assist · last activity: 2026-10-20
+- [#3116 remove cadence on unit tests](https://github.com/vllm-project/llm-compressor/pull/3116) — remove cadence on unit tests
+  - author: dsikka · age: 92d · reviewers: gemini-code-assist · last activity: 2026-10-15
+- [#1256 [WIP] [Design] LLMCompressor Class](https://github.com/vllm-project/llm-compressor/pull/1256) — [WIP] [Design] LLMCompressor Class
+  - author: kylesayrs · age: 626d · reviewers: brian-dellabetta, kylesayrs · last activity: 2026-10-14
+- [#2323 [AWQ] Add option to consider smooth layer quantization in scale search](https://github.com/vllm-project/llm-compressor/pull/2323) — [AWQ] Add option to consider smooth layer quantization in scale search
+  - author: Ramshankar07 · age: 304d · reviewers: HDCharles, Ramshankar07, gemini-code-assist · last activity: 2026-10-14
+- [#2431 AWQ smooth layer quantization (v2) [not for land]](https://github.com/vllm-project/llm-compressor/pull/2431) — AWQ smooth layer quantization (v2) [not for land]
+  - author: HDCharles · age: 273d · reviewers: ANGDL, gemini-code-assist · last activity: 2026-10-14
+- [#2510 [Examples] Reorganize examples by model/scheme/algo hierarchy](https://github.com/vllm-project/llm-compressor/pull/2510) — [Examples] Reorganize examples by model/scheme/algo hierarchy
+  - author: dsikka · age: 252d · reviewers: brian-dellabetta, gemini-code-assist · last activity: 2026-10-14
+- [#2878 [Agents] Add quantization skills: kv-cache, attention, w4a8, autoround, embedding, model-free-ptq](https://github.com/vllm-project/llm-compressor/pull/2878) — [Agents] Add quantization skills: kv-cache, attention, w4a8, autoround, embedding, model-free-ptq
+  - author: 2imi9 · age: 155d · reviewers: gemini-code-assist · last activity: 2026-10-14
+- [#3111 Implement streaming quantization pipeline](https://github.com/vllm-project/llm-compressor/pull/3111) — Implement streaming quantization pipeline
+  - author: Isotr0py · age: 95d · reviewers: gemini-code-assist · last activity: 2026-10-14
+- [#2663 Feat/issue 2646](https://github.com/vllm-project/llm-compressor/pull/2663) — Feat/issue 2646
+  - author: rpathade · age: 218d · reviewers: HDCharles, coderabbitai, gemini-code-assist, rpathade · last activity: 2026-09-24
+- [#3 Dev/ncompass trace sharing](https://github.com/vllm-project/perf-dashboard/pull/3) — Dev/ncompass trace sharing
+  - author: vineye25 · age: 280d · reviewers: khluu · last activity: 2026-03-09
+- [#108 Run the Kimi Vendor Verifier (KVV) on Kimi-K3.1-Pro, MI355X](https://github.com/vllm-project/perf-eval/pull/108) — Run the Kimi Vendor Verifier (KVV) on Kimi-K3.1-Pro, MI355X
+  - author: josh-schell-amd · age: 8d · reviewers: — · last activity: 2026-12-01
+- [#66 [RFC] Capture reproducible experiment provenance](https://github.com/vllm-project/perf-eval/pull/66) — [RFC] Capture reproducible experiment provenance
+  - author: jamesETsmith · age: 105d · reviewers: — · last activity: 2026-10-09
+- [#74 Add GB300 Slurm PD serving infrastructure and Kimi K3 PD workloads](https://github.com/vllm-project/perf-eval/pull/74) — Add GB300 Slurm PD serving infrastructure and Kimi K3 PD workloads
+  - author: khluu · age: 91d · reviewers: — · last activity: 2026-09-02
+- [#51 Add GLM-5.2 standalone B300 SGLang benchmark](https://github.com/vllm-project/perf-eval/pull/51) — Add GLM-5.2 standalone B300 SGLang benchmark
+  - author: simon-mo · age: 126d · reviewers: — · last activity: 2026-08-11
+- [#29 attention backend sweep](https://github.com/vllm-project/perf-eval/pull/29) — attention backend sweep
+  - author: stacyroberts · age: 161d · reviewers: — · last activity: 2026-07-29
+- [#30 Add GB300 Slurm Pyxis smoke path](https://github.com/vllm-project/perf-eval/pull/30) — Add GB300 Slurm Pyxis smoke path
+  - author: khluu · age: 158d · reviewers: — · last activity: 2026-06-27
+- [#1079 [Operator] Add separate resource requests and limits](https://github.com/vllm-project/production-stack/pull/1079) — [Operator] Add separate resource requests and limits
+  - author: banlor · age: 89d · reviewers: banlor, gemini-code-assist · last activity: 2026-11-29
+- [#1199 [Feat][Bugfix][Doc] Operator: LMCache multiprocess mode, with in-process mode kept](https://github.com/vllm-project/production-stack/pull/1199) — [Feat][Bugfix][Doc] Operator: LMCache multiprocess mode, with in-process mode kept
+  - author: h1manshu23 · age: 23d · reviewers: gemini-code-assist, waynehacking8 · last activity: 2026-11-29
+- [#1242 [Feat][Router] Orchestrated P/D: circuit breaker for failing endpoints](https://github.com/vllm-project/production-stack/pull/1242) — [Feat][Router] Orchestrated P/D: circuit breaker for failing endpoints
+  - author: ibrahimnd2000 · age: 6d · reviewers: gemini-code-assist · last activity: 2026-11-25
+- [#1225 [Feat][Router][Doc] KV-event-driven cache-aware routing (kvevents) for LMCache multiprocess mode](https://github.com/vllm-project/production-stack/pull/1225) — [Feat][Router][Doc] KV-event-driven cache-aware routing (kvevents) for LMCache multiprocess mode
+  - author: h1manshu23 · age: 12d · reviewers: gemini-code-assist, h1manshu23 · last activity: 2026-11-20
+- [#939 [Feat][Router]: Add automatic retry with exponential backoff and jitter](https://github.com/vllm-project/production-stack/pull/939) — [Feat][Router]: Add automatic retry with exponential backoff and jitter
+  - author: ikaadil · age: 214d · reviewers: gemini-code-assist, waelrabah11 · last activity: 2026-11-10
+- [#1186 [Feat][Helm] Add a router-level Grafana dashboard](https://github.com/vllm-project/production-stack/pull/1186) — [Feat][Helm] Add a router-level Grafana dashboard
+  - author: highlyavailable · age: 32d · reviewers: gemini-code-assist, highlyavailable · last activity: 2026-11-07
+- [#1180 [Feat] [Operator] Add securityContext support to VLLMRouter and CacheServer CRDs](https://github.com/vllm-project/production-stack/pull/1180) — [Feat] [Operator] Add securityContext support to VLLMRouter and CacheServer CRDs
+  - author: mallyagirish · age: 36d · reviewers: gemini-code-assist, mallyagirish · last activity: 2026-11-03
+- [#1081 [Helm][Feature] Add vllm-stack-operator chart: operator, CRDs and CRs in one helm install](https://github.com/vllm-project/production-stack/pull/1081) — [Helm][Feature] Add vllm-stack-operator chart: operator, CRDs and CRs in one helm install
+  - author: jackiesre721 · age: 83d · reviewers: gemini-code-assist, jackiesre721 · last activity: 2026-09-11
+- [#1045 [Router][Bugfix] KV-aware routing: tokenize chat-completions bodies through the chat template](https://github.com/vllm-project/production-stack/pull/1045) — [Router][Bugfix] KV-aware routing: tokenize chat-completions bodies through the chat template
+  - author: tyler2cr · age: 102d · reviewers: gemini-code-assist, tyler2cr · last activity: 2026-08-29
+- [#626 [Feat] Router-side queuing support](https://github.com/vllm-project/production-stack/pull/626) — [Feat] Router-side queuing support
+  - author: allytotheson · age: 486d · reviewers: gemini-code-assist, ruizhang0101 · last activity: 2026-08-19
+- [#1007 [Feat] Add multi-node multiprocessing deployment via LeaderWorkerSet](https://github.com/vllm-project/production-stack/pull/1007) — [Feat] Add multi-node multiprocessing deployment via LeaderWorkerSet
+  - author: ardecode · age: 132d · reviewers: gemini-code-assist · last activity: 2026-07-29
+- [#977 [Build][Router] Bump lmcache to 0.4.7 and vllm to 0.22.0](https://github.com/vllm-project/production-stack/pull/977) — [Build][Router] Bump lmcache to 0.4.7 and vllm to 0.22.0
+  - author: zhengfeihe · age: 166d · reviewers: gemini-code-assist · last activity: 2026-06-25
+- [#913 [Feat] Add NIXL-based disaggregated prefill routing support](https://github.com/vllm-project/production-stack/pull/913) — [Feat] Add NIXL-based disaggregated prefill routing support
+  - author: Vivo50E · age: 234d · reviewers: gemini-code-assist · last activity: 2026-06-20
+- [#841 [Feat] Support PD Disaggregation via CRD Operator](https://github.com/vllm-project/production-stack/pull/841) — [Feat] Support PD Disaggregation via CRD Operator
+  - author: Vivo50E · age: 286d · reviewers: Vivo50E, gemini-code-assist, ruizhang0101 · last activity: 2026-04-13
+- [#890 [Feat][Router] Add conditional disaggregated routing with threshold-based request classification](https://github.com/vllm-project/production-stack/pull/890) — [Feat][Router] Add conditional disaggregated routing with threshold-based request classification
+  - author: XuanCS · age: 259d · reviewers: gemini-code-assist · last activity: 2026-03-23
+- [#776 feat(router): use aiohttp session for health checks](https://github.com/vllm-project/production-stack/pull/776) — feat(router): use aiohttp session for health checks
+  - author: nejch · age: 338d · reviewers: gemini-code-assist, nejch · last activity: 2026-03-06
+- [#669 [Feat][PD] lastest PD support from LMCache with NIXL](https://github.com/vllm-project/production-stack/pull/669) — [Feat][PD] lastest PD support from LMCache with NIXL
+  - author: kobe0938 · age: 461d · reviewers: gemini-code-assist, kobe0938, panpan0000 · last activity: 2025-09-23
+- [#672 [Router][Feat][Bugfix] Add Swagger UI (OpenAPI) support with Pydantic request models + fix rewrite Content-Length + test](https://github.com/vllm-project/production-stack/pull/672) — [Router][Feat][Bugfix] Add Swagger UI (OpenAPI) support with Pydantic request models + fix rewrite Content-Length + test
+  - author: JaredforReal · age: 455d · reviewers: JaredforReal, YuhanLiu11, davidgao7 · last activity: 2025-09-12
+- [#417 [Router][Feat] Enhance K8s service discovery to support all models per engine pod](https://github.com/vllm-project/production-stack/pull/417) — [Router][Feat] Enhance K8s service discovery to support all models per engine pod
+  - author: TheCodeWrangler · age: 572d · reviewers: — · last activity: 2025-05-12
+- [#240 [FEAT] Integrate the router with Envoy through extproc](https://github.com/vllm-project/production-stack/pull/240) — [FEAT] Integrate the router with Envoy through extproc
+  - author: rootfs · age: 636d · reviewers: BrianPark314 · last activity: 2025-05-05
+- [#340 [Feat] Support basic disaggregated prefill (vLLM v0)](https://github.com/vllm-project/production-stack/pull/340) — [Feat] Support basic disaggregated prefill (vLLM v0)
+  - author: YuhanLiu11 · age: 610d · reviewers: — · last activity: 2025-04-08
+- [#349 [Feat] Adding QoE-based Scheduler for Disaggregated Prefill](https://github.com/vllm-project/production-stack/pull/349) — [Feat] Adding QoE-based Scheduler for Disaggregated Prefill
+  - author: YuhanLiu11 · age: 604d · reviewers: — · last activity: 2025-04-07
+- [#239 [Feat] Prefix-aware routing and load balancing](https://github.com/vllm-project/production-stack/pull/239) — [Feat] Prefix-aware routing and load balancing
+  - author: KuntaiDu · age: 636d · reviewers: gaocegege · last activity: 2025-03-06
+- [#1305 Support independent Prefill and Decode instances in Ascend PD presets](https://github.com/vllm-project/recipes/pull/1305) — Support independent Prefill and Decode instances in Ascend PD presets
+  - author: SOMEONEUNSEEN · age: 0d · reviewers: gemini-code-assist · last activity: 2026-12-02
+- [#676 Add CI workflow for YAML validation](https://github.com/vllm-project/recipes/pull/676) — Add CI workflow for YAML validation
+  - author: arijitroy003 · age: 131d · reviewers: — · last activity: 2026-11-30
+- [#1291 Add Ascend KV cache pool deployment guides to the recipe builder](https://github.com/vllm-project/recipes/pull/1291) — Add Ascend KV cache pool deployment guides to the recipe builder
+  - author: SOMEONEUNSEEN · age: 7d · reviewers: gemini-code-assist · last activity: 2026-11-25
+- [#1275 [Preview only] Native vLLM and Ascend PCP with #1272](https://github.com/vllm-project/recipes/pull/1275) — [Preview only] Native vLLM and Ascend PCP with #1272
+  - author: SOMEONEUNSEEN · age: 12d · reviewers: gemini-code-assist · last activity: 2026-11-20
+- [#1200 docs(recipe): verify Qwen3.8-27B W8A8 on Ascend 910C Atlas A3](https://github.com/vllm-project/recipes/pull/1200) — docs(recipe): verify Qwen3.8-27B W8A8 on Ascend 910C Atlas A3
+  - author: chanchp · age: 33d · reviewers: gemini-code-assist · last activity: 2026-11-19
+- [#1250 [Preview only] Kimi-K3 Ascend PD with #1226](https://github.com/vllm-project/recipes/pull/1250) — [Preview only] Kimi-K3 Ascend PD with #1226
+  - author: SOMEONEUNSEEN · age: 20d · reviewers: gemini-code-assist · last activity: 2026-11-13
+- [#1163 feat: support named Ascend deployment workflows](https://github.com/vllm-project/recipes/pull/1163) — feat: support named Ascend deployment workflows
+  - author: Wyz-134 · age: 41d · reviewers: gemini-code-assist · last activity: 2026-10-28
+- [#1151 Add Ascend support for GLM-5.2](https://github.com/vllm-project/recipes/pull/1151) — Add Ascend support for GLM-5.2
+  - author: SOMEONEUNSEEN · age: 43d · reviewers: gemini-code-assist · last activity: 2026-10-20
+- [#1144 Credit each recipe's contributors on its page and in the JSON API](https://github.com/vllm-project/recipes/pull/1144) — Credit each recipe's contributors on its page and in the JSON API
+  - author: esmeetu · age: 44d · reviewers: chatgpt-codex-connector, gemini-code-assist · last activity: 2026-10-19
+- [#1138 [Infra] Remove the copies of the vLLM recipes from models/](https://github.com/vllm-project/recipes/pull/1138) — [Infra] Remove the copies of the vLLM recipes from models/
+  - author: esmeetu · age: 45d · reviewers: gemini-code-assist · last activity: 2026-10-17
+- [#771 [UI] Consolidate MiniMax-H3 deployment guidance](https://github.com/vllm-project/recipes/pull/771) — [UI] Consolidate MiniMax-H3 deployment guidance
+  - author: lishunyang12 · age: 114d · reviewers: gemini-code-assist · last activity: 2026-08-23
+- [#630 Add MI355X MXFP4 + LMCache KV-offload to Kimi-K2.7-Code recipe](https://github.com/vllm-project/recipes/pull/630) — Add MI355X MXFP4 + LMCache KV-offload to Kimi-K2.7-Code recipe
+  - author: hyukjlee · age: 142d · reviewers: gemini-code-assist · last activity: 2026-07-13
+- [#523 Add DeepSeek-V4-Flash demo notebook](https://github.com/vllm-project/recipes/pull/523) — Add DeepSeek-V4-Flash demo notebook
+  - author: faradawn · age: 173d · reviewers: anushapant, gemini-code-assist · last activity: 2026-06-11
+- [#127 [ROCm] add Llama-70b & Llama-405b recipes](https://github.com/vllm-project/recipes/pull/127) — [ROCm] add Llama-70b & Llama-405b recipes
+  - author: zhuyuhua-v · age: 370d · reviewers: gemini-code-assist · last activity: 2025-11-27
+- [#579 feat(pd): add KV-aware prefill bypass routing](https://github.com/vllm-project/router/pull/579) — feat(pd): add KV-aware prefill bypass routing
+  - author: KaisennHu · age: 19d · reviewers: KaisennHu, chatgpt-codex-connector, david6666666, herotai214 · last activity: 2026-12-02
+- [#178 fix(power_of_two): combine cached load with local counter to avoid thundering herd](https://github.com/vllm-project/router/pull/178) — fix(power_of_two): combine cached load with local counter to avoid thundering herd
+  - author: jiahaoliang · age: 188d · reviewers: KaisennHu, chatgpt-codex-connector, david6666666, herotai214, jiahaoliang, wuhang2014 · last activity: 2026-12-02
+- [#669 fix(kv-aware): support multi-image cache identity](https://github.com/vllm-project/router/pull/669) — fix(kv-aware): support multi-image cache identity
+  - author: coltonottley · age: 0d · reviewers: david6666666, herotai214 · last activity: 2026-12-02
+- [#663 test(kvaware): add kvaware reliability test case](https://github.com/vllm-project/router/pull/663) — test(kvaware): add kvaware reliability test case
+  - author: zhumingjue138 · age: 1d · reviewers: chatgpt-codex-connector, david6666666, wuhang2014, yenuo26, zhumingjue138 · last activity: 2026-12-02
+- [#655 feat: add bounded KV decision receipts and routing spans](https://github.com/vllm-project/router/pull/655) — feat: add bounded KV decision receipts and routing spans
+  - author: zzf2024 · age: 3d · reviewers: david6666666, herotai214 · last activity: 2026-12-02
+- [#650 Refactor session admission and add KV-aware prefill selection for P/D](https://github.com/vllm-project/router/pull/650) — Refactor session admission and add KV-aware prefill selection for P/D
+  - author: LiangTengwen · age: 4d · reviewers: david6666666 · last activity: 2026-12-02
+- [#632 feat(grpc): serve logprobs and echo for /v1/completions (router#562 Stage 2)](https://github.com/vllm-project/router/pull/632) — feat(grpc): serve logprobs and echo for /v1/completions (router#562 Stage 2)
+  - author: notpad · age: 6d · reviewers: chatgpt-codex-connector, david6666666, herotai214, notpad · last activity: 2026-12-02
+- [#384 feat(epd): integrate static Encode workers with independent routing policy](https://github.com/vllm-project/router/pull/384) — feat(epd): integrate static Encode workers with independent routing policy
+  - author: zjbpaul1317 · age: 45d · reviewers: david6666666, herotai214, zjbpaul1317 · last activity: 2026-12-02
+- [#649 feat(kv-aware): expose KV event, source age, and placement lookup metrics](https://github.com/vllm-project/router/pull/649) — feat(kv-aware): expose KV event, source age, and placement lookup metrics
+  - author: SyaOtiLan · age: 4d · reviewers: SyaOtiLan, david6666666 · last activity: 2026-12-02
+- [#670 feat(kv-aware): subscribe to Mooncake Store events](https://github.com/vllm-project/router/pull/670) — feat(kv-aware): subscribe to Mooncake Store events
+  - author: KaisennHu · age: 0d · reviewers: chatgpt-codex-connector · last activity: 2026-12-02
+- [#199 feat(router): support typed custom generate routes](https://github.com/vllm-project/router/pull/199) — feat(router): support typed custom generate routes
+  - author: bvolpato · age: 118d · reviewers: bvolpato, chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, wuhang2014 · last activity: 2026-12-02
+- [#662 ci(rocm): declare job resources for exclusive and shared admission](https://github.com/vllm-project/router/pull/662) — ci(rocm): declare job resources for exclusive and shared admission
+  - author: YukioZzz · age: 1d · reviewers: chatgpt-codex-connector, david6666666 · last activity: 2026-12-02
+- [#645 feat: add opt-in idle worker generation canaries](https://github.com/vllm-project/router/pull/645) — feat: add opt-in idle worker generation canaries
+  - author: WEIXILIN0307 · age: 5d · reviewers: WEIXILIN0307, david6666666 · last activity: 2026-12-02
+- [#644 feat: add HTTP request and P/D metrics](https://github.com/vllm-project/router/pull/644) — feat: add HTTP request and P/D metrics
+  - author: WEIXILIN0307 · age: 5d · reviewers: WEIXILIN0307, chatgpt-codex-connector, david6666666 · last activity: 2026-12-02
+- [#654 fix(pd): register Mooncake bootstrap info for dynamically discovered prefill workers](https://github.com/vllm-project/router/pull/654) — fix(pd): register Mooncake bootstrap info for dynamically discovered prefill workers
+  - author: lidoraz · age: 4d · reviewers: chatgpt-codex-connector, david6666666, lidoraz, wuhang2014 · last activity: 2026-12-02
+- [#660 ci(rocm): reuse KV acceptance framework for a lightweight smoke](https://github.com/vllm-project/router/pull/660) — ci(rocm): reuse KV acceptance framework for a lightweight smoke
+  - author: YukioZzz · age: 2d · reviewers: david6666666 · last activity: 2026-12-02
+- [#612 fix(pd): re-select Program prefill once if warm-probe target leaves](https://github.com/vllm-project/router/pull/612) — fix(pd): re-select Program prefill once if warm-probe target leaves
+  - author: Liuchenbing-2026 · age: 9d · reviewers: Liuchenbing-2026, chatgpt-codex-connector, david6666666 · last activity: 2026-12-02
+- [#506 [DO NOT MERGE][Feature] Add experimental Rust gRPC EPD on released vLLM 0.30](https://github.com/vllm-project/router/pull/506) — [DO NOT MERGE][Feature] Add experimental Rust gRPC EPD on released vLLM 0.30
+  - author: herotai214 · age: 27d · reviewers: chatgpt-codex-connector, david6666666, herotai214 · last activity: 2026-12-02
+- [#330 Add smetric: balanced session-centric routing for agentic multi-turn workloads](https://github.com/vllm-project/router/pull/330) — Add smetric: balanced session-centric routing for agentic multi-turn workloads
+  - author: clateral912 · age: 63d · reviewers: KaisennHu, clateral912, copilot-pull-request-reviewer, david6666666, herotai214, wuhang2014 · last activity: 2026-12-02
+- [#640 feat(config): support loading router config from YAML/JSON files via --config](https://github.com/vllm-project/router/pull/640) — feat(config): support loading router config from YAML/JSON files via --config
+  - author: Liuchenbing-2026 · age: 5d · reviewers: Liuchenbing-2026, chatgpt-codex-connector, david6666666 · last activity: 2026-12-02
+- [#471 fix(pd): initialize role-specific cache_aware policies on worker registration](https://github.com/vllm-project/router/pull/471) — fix(pd): initialize role-specific cache_aware policies on worker registration
+  - author: chuan932 · age: 34d · reviewers: KaisennHu, chatgpt-codex-connector, chuan932, david6666666, wuhang2014 · last activity: 2026-12-02
+- [#553 feat(router): Rust gRPC EPD for E+PD and E→P→D](https://github.com/vllm-project/router/pull/553) — feat(router): Rust gRPC EPD for E+PD and E→P→D
+  - author: herotai214 · age: 22d · reviewers: chatgpt-codex-connector, david6666666, herotai214, wuhang2014 · last activity: 2026-12-02
+- [#652 fix(pd): register and evict Mooncake bootstrap metadata for dynamically discovered prefill workers](https://github.com/vllm-project/router/pull/652) — fix(pd): register and evict Mooncake bootstrap metadata for dynamically discovered prefill workers
+  - author: Liuchenbing-2026 · age: 4d · reviewers: Liuchenbing-2026, chatgpt-codex-connector, david6666666 · last activity: 2026-12-02
+- [#659 feat(router): soft session pin at fair share](https://github.com/vllm-project/router/pull/659) — feat(router): soft session pin at fair share
+  - author: herotai214 · age: 2d · reviewers: chatgpt-codex-connector, david6666666, herotai214 · last activity: 2026-12-02
+- [#658 feat(router): session pin for prefill and decode](https://github.com/vllm-project/router/pull/658) — feat(router): session pin for prefill and decode
+  - author: herotai214 · age: 2d · reviewers: chatgpt-codex-connector, david6666666, herotai214 · last activity: 2026-12-02
+- [#450 feat: first class anthropic /v1/messages route (http)](https://github.com/vllm-project/router/pull/450) — feat: first class anthropic /v1/messages route (http)
+  - author: dundysm · age: 39d · reviewers: KaisennHu, chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, dundysm, wuhang2014 · last activity: 2026-12-02
+- [#643 feat(router): hard session pin in front of stateless policies](https://github.com/vllm-project/router/pull/643) — feat(router): hard session pin in front of stateless policies
+  - author: herotai214 · age: 5d · reviewers: chatgpt-codex-connector, david6666666, herotai214, wuhang2014 · last activity: 2026-12-02
+- [#608 [Feature] Add opt-in DP admission for Program scheduling](https://github.com/vllm-project/router/pull/608) — [Feature] Add opt-in DP admission for Program scheduling
+  - author: lshAlgorithm · age: 11d · reviewers: chatgpt-codex-connector, david6666666, lshAlgorithm, wuhang2014 · last activity: 2026-12-02
+- [#509 Fetch reusable KV prefix from eligible GPU peers](https://github.com/vllm-project/router/pull/509) — Fetch reusable KV prefix from eligible GPU peers
+  - author: briefgaming · age: 27d · reviewers: KaisennHu, briefgaming, chatgpt-codex-connector, david6666666, wuhang2014 · last activity: 2026-12-02
+- [#533 feat: observe KV prediction accuracy](https://github.com/vllm-project/router/pull/533) — feat: observe KV prediction accuracy
+  - author: Kkhhh-star · age: 26d · reviewers: KaisennHu, Kkhhh-star, chatgpt-codex-connector, david6666666, hsliuustc0106 · last activity: 2026-12-01
+- [#639 test(kv-aware): add vLLM 0.30.0 hybrid prefix-reuse coverage](https://github.com/vllm-project/router/pull/639) — test(kv-aware): add vLLM 0.30.0 hybrid prefix-reuse coverage
+  - author: zhumingjue138 · age: 5d · reviewers: chatgpt-codex-connector, david6666666, yenuo26, zhumingjue138 · last activity: 2026-12-01
+- [#545 fix(grpc): stop pulling GenerateStream when the SSE client stalls](https://github.com/vllm-project/router/pull/545) — fix(grpc): stop pulling GenerateStream when the SSE client stalls
+  - author: herotai214 · age: 23d · reviewers: david6666666, herotai214, wuhang2014 · last activity: 2026-12-01
+- [#601 feat(grpc): authenticate configured worker transports](https://github.com/vllm-project/router/pull/601) — feat(grpc): authenticate configured worker transports
+  - author: suntp · age: 12d · reviewers: herotai214, suntp · last activity: 2026-11-30
+- [#470 [http]: bound the SSE forward queue so a stalled client stops the worker](https://github.com/vllm-project/router/pull/470) — [http]: bound the SSE forward queue so a stalled client stops the worker
+  - author: devinhuang2001 · age: 34d · reviewers: chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, devinhuang2001, wuhang2014 · last activity: 2026-11-30
+- [#600 fix(discovery): reconcile Pod workers after a completed relist](https://github.com/vllm-project/router/pull/600) — fix(discovery): reconcile Pod workers after a completed relist
+  - author: theoneLee · age: 12d · reviewers: copilot-pull-request-reviewer, theoneLee, wuhang2014 · last activity: 2026-11-30
+- [#591 [Feature] Resolve Kubernetes Service endpoints from EndpointSlices](https://github.com/vllm-project/router/pull/591) — [Feature] Resolve Kubernetes Service endpoints from EndpointSlices
+  - author: LYZJU2019 · age: 15d · reviewers: LYZJU2019, chatgpt-codex-connector, david6666666, wuhang2014 · last activity: 2026-11-30
+- [#572 feat(kv-aware): reuse prepared tokens for optional regular prefix history](https://github.com/vllm-project/router/pull/572) — feat(kv-aware): reuse prepared tokens for optional regular prefix history
+  - author: xuxiongchen · age: 20d · reviewers: KaisennHu, xuxiongchen · last activity: 2026-11-29
+- [#573 [Feature] Add opt-in Prefill completion history for equal-cost P selection](https://github.com/vllm-project/router/pull/573) — [Feature] Add opt-in Prefill completion history for equal-cost P selection
+  - author: xuxiongchen · age: 20d · reviewers: KaisennHu, wuhang2014, xuxiongchen · last activity: 2026-11-29
+- [#483 fix(pd): release stranded prefill KV cache on client cancellation before decode dispatch (#453)](https://github.com/vllm-project/router/pull/483) — fix(pd): release stranded prefill KV cache on client cancellation before decode dispatch (#453)
+  - author: chaitanya202 · age: 32d · reviewers: chaitanya202, chatgpt-codex-connector, david6666666, wuhang2014 · last activity: 2026-11-29
+- [#597 fix: authenticate HTTP worker cache flushes and load queries](https://github.com/vllm-project/router/pull/597) — fix: authenticate HTTP worker cache flushes and load queries
+  - author: suntp · age: 13d · reviewers: david6666666, suntp · last activity: 2026-11-29
+- [#280 fix: hold the concurrency slot for the whole streaming response](https://github.com/vllm-project/router/pull/280) — fix: hold the concurrency slot for the whole streaming response
+  - author: areslp · age: 77d · reviewers: chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, hsliuustc0106, wuhang2014 · last activity: 2026-11-29
+- [#413 [WIP][Test] add Program-level Progress-TTL scheduling perf test case](https://github.com/vllm-project/router/pull/413) — [WIP][Test] add Program-level Progress-TTL scheduling perf test case
+  - author: zhumingjue138 · age: 41d · reviewers: chatgpt-codex-connector, david6666666 · last activity: 2026-11-29
+- [#585 feat(pd): filter saturated decode workers and prefill ranks](https://github.com/vllm-project/router/pull/585) — feat(pd): filter saturated decode workers and prefill ranks
+  - author: KaisennHu · age: 16d · reviewers: KaisennHu, chatgpt-codex-connector, david6666666, wuhang2014 · last activity: 2026-11-29
+- [#235 fix(router): read sticky session IDs from typed requests](https://github.com/vllm-project/router/pull/235) — fix(router): read sticky session IDs from typed requests
+  - author: bvolpato · age: 90d · reviewers: bvolpato, chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, hsliuustc0106, wuhang2014 · last activity: 2026-11-28
+- [#628 refactor(cache-aware): separate placement evaluation from commit (PR1)](https://github.com/vllm-project/router/pull/628) — refactor(cache-aware): separate placement evaluation from commit (PR1)
+  - author: chasted · age: 7d · reviewers: chasted, xuxiongchen · last activity: 2026-11-25
+- [#567 feat(pd): add bounded decode commitment wait and held-KV observability (P2)](https://github.com/vllm-project/router/pull/567) — feat(pd): add bounded decode commitment wait and held-KV observability (P2)
+  - author: lalitium · age: 20d · reviewers: — · last activity: 2026-11-21
+- [#606 feat(kv-index): recover worker-local credit from publisher snapshots](https://github.com/vllm-project/router/pull/606) — feat(kv-index): recover worker-local credit from publisher snapshots
+  - author: xuxiongchen · age: 11d · reviewers: — · last activity: 2026-11-21
+- [#538 fix(cache_aware): preserve agent prefix affinity when HTTP render is unavailable](https://github.com/vllm-project/router/pull/538) — fix(cache_aware): preserve agent prefix affinity when HTTP render is unavailable
+  - author: mohamad-alakkad · age: 24d · reviewers: chatgpt-codex-connector, herotai214, mohamad-alakkad, wuhang2014 · last activity: 2026-11-19
+- [#524 feat(program-scheduling): score next-turn KV prefetch in shadow](https://github.com/vllm-project/router/pull/524) — feat(program-scheduling): score next-turn KV prefetch in shadow
+  - author: StevenWang-CY · age: 27d · reviewers: KaisennHu, StevenWang-CY, chatgpt-codex-connector, david6666666 · last activity: 2026-11-19
+- [#390 fix: preserve upstream error statuses in vLLM P/D routing](https://github.com/vllm-project/router/pull/390) — fix: preserve upstream error statuses in vLLM P/D routing
+  - author: lio1226 · age: 44d · reviewers: KaisennHu, chatgpt-codex-connector, copilot-pull-request-reviewer, lio1226, wuhang2014 · last activity: 2026-11-19
+- [#498 Follow-ups to improve the new `sticky_least_loaded` router policy](https://github.com/vllm-project/router/pull/498) — Follow-ups to improve the new `sticky_least_loaded` router policy
+  - author: SumanthRH · age: 28d · reviewers: KaisennHu, SumanthRH, david6666666, github-advanced-security · last activity: 2026-11-19
+- [#444 feat(kv-aware): use prefill progress for colocated routing](https://github.com/vllm-project/router/pull/444) — feat(kv-aware): use prefill progress for colocated routing
+  - author: KaisennHu · age: 40d · reviewers: KaisennHu, chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, herotai214, hsliuustc0106 · last activity: 2026-11-17
+- [#539 [Feature] Opt-in per-worker in-flight admission capacity (#435)](https://github.com/vllm-project/router/pull/539) — [Feature] Opt-in per-worker in-flight admission capacity (#435)
+  - author: mohamad-alakkad · age: 24d · reviewers: david6666666 · last activity: 2026-11-16
+- [#380 Add session_least_load: a new session goes to the least-loaded DP rank, then stays there](https://github.com/vllm-project/router/pull/380) — Add session_least_load: a new session goes to the least-loaded DP rank, then stays there
+  - author: benenzhu · age: 48d · reviewers: benenzhu, chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, wuhang2014 · last activity: 2026-11-14
+- [#387 feat: register explicit DP ranks through the IGW worker API](https://github.com/vllm-project/router/pull/387) — feat: register explicit DP ranks through the IGW worker API
+  - author: 7ntys · age: 44d · reviewers: 7ntys, copilot-pull-request-reviewer, david6666666, wuhang2014 · last activity: 2026-11-14
+- [#528 [WIP][Conductor] Introduct Mooncake Conductor as an external KV-cache index provider for vllm-router](https://github.com/vllm-project/router/pull/528) — [WIP][Conductor] Introduct Mooncake Conductor as an external KV-cache index provider for vllm-router
+  - author: Bourn3z · age: 26d · reviewers: Bourn3z, KaisennHu, chatgpt-codex-connector, david6666666, wuhang2014 · last activity: 2026-11-14
+- [#570 fix(kv-index): reclaim unused full-attention metadata](https://github.com/vllm-project/router/pull/570) — fix(kv-index): reclaim unused full-attention metadata
+  - author: CrypticCortex · age: 20d · reviewers: — · last activity: 2026-11-13
+- [#525 [Bench] Evaluate KV retention on OffloadingConnector, hint on and off](https://github.com/vllm-project/router/pull/525) — [Bench] Evaluate KV retention on OffloadingConnector, hint on and off
+  - author: StevenWang-CY · age: 26d · reviewers: StevenWang-CY, chatgpt-codex-connector, david6666666, wuhang2014 · last activity: 2026-11-13
+- [#337 feat: configure prefill and decode data parallel sizes independently](https://github.com/vllm-project/router/pull/337) — feat: configure prefill and decode data parallel sizes independently
+  - author: yuzelingsha · age: 61d · reviewers: copilot-pull-request-reviewer, herotai214, hsliuustc0106 · last activity: 2026-11-10
+- [#527 feat(logging): add optional user prompt logging](https://github.com/vllm-project/router/pull/527) — feat(logging): add optional user prompt logging
+  - author: sunl19ht · age: 26d · reviewers: sunl19ht, wuhang2014 · last activity: 2026-11-09
+- [#367 [Feature] Add an observational one-token inference probe (--inference-probe)](https://github.com/vllm-project/router/pull/367) — [Feature] Add an observational one-token inference probe (--inference-probe)
+  - author: dunjin · age: 51d · reviewers: chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, dunjin, github-advanced-security, wuhang2014 · last activity: 2026-10-28
+- [#218 [CI][ROCm] Add NIXL PD e2e test](https://github.com/vllm-project/router/pull/218) — [CI][ROCm] Add NIXL PD e2e test
+  - author: simondanielsson · age: 107d · reviewers: chatgpt-codex-connector, copilot-pull-request-reviewer, david6666666, simondanielsson · last activity: 2026-10-27
+- [#217 [Feature]: cache-aware chat routing with session-id/full-history fallback](https://github.com/vllm-project/router/pull/217) — [Feature]: cache-aware chat routing with session-id/full-history fallback
+  - author: wuhang2014 · age: 107d · reviewers: chatgpt-codex-connector, copilot-pull-request-reviewer · last activity: 2026-10-07
+- [#120 Migrate /v1/chat/completions from typed struct to JSON pass-through](https://github.com/vllm-project/router/pull/120) — Migrate /v1/chat/completions from typed struct to JSON pass-through
+  - author: Friday13th · age: 259d · reviewers: Prowindy · last activity: 2026-09-15
+- [#238 feat: cache aware per request affinity](https://github.com/vllm-project/router/pull/238) — feat: cache aware per request affinity
+  - author: sdevare-nv · age: 89d · reviewers: chatgpt-codex-connector · last activity: 2026-09-14
+- [#216 [Bugfix]: Fix health checker to preserve worker load during checks](https://github.com/vllm-project/router/pull/216) — [Bugfix]: Fix health checker to preserve worker load during checks
+  - author: wuhang2014 · age: 108d · reviewers: bvolpato, chatgpt-codex-connector, copilot-pull-request-reviewer · last activity: 2026-09-14
+- [#209 fix: bootstrap dynamically discovered Mooncake prefill workers](https://github.com/vllm-project/router/pull/209) — fix: bootstrap dynamically discovered Mooncake prefill workers
+  - author: wukehu · age: 111d · reviewers: chatgpt-codex-connector, wukehu · last activity: 2026-09-14
+- [#198 fix(pd-router): policy selection over persistent workers with live load; cache-aware tie-breaks](https://github.com/vllm-project/router/pull/198) — fix(pd-router): policy selection over persistent workers with live load; cache-aware tie-breaks
+  - author: xiaguan · age: 118d · reviewers: chatgpt-codex-connector · last activity: 2026-09-14
+- [#127 Improve Prometheus HTTP status metrics and cache/discovery observability](https://github.com/vllm-project/router/pull/127) — Improve Prometheus HTTP status metrics and cache/discovery observability
+  - author: potatosalad · age: 251d · reviewers: — · last activity: 2026-09-14
+- [#81 feat: Aggregate models from all workers in /v1/models endpoint](https://github.com/vllm-project/router/pull/81) — feat: Aggregate models from all workers in /v1/models endpoint
+  - author: surak · age: 298d · reviewers: Prowindy · last activity: 2026-09-14
+- [#33 Proposal: Empowering vLLM Router with Semantic Intelligence](https://github.com/vllm-project/router/pull/33) — Proposal: Empowering vLLM Router with Semantic Intelligence
+  - author: Xunzhuo · age: 352d · reviewers: — · last activity: 2026-09-14
+- [#32 [Proposal] refactor core for extensible router architecture](https://github.com/vllm-project/router/pull/32) — [Proposal] refactor core for extensible router architecture
+  - author: Xunzhuo · age: 352d · reviewers: — · last activity: 2026-09-14
+- [#31 [Docs/Misc]: Add comprehensive documentation and contributing guide](https://github.com/vllm-project/router/pull/31) — [Docs/Misc]: Add comprehensive documentation and contributing guide
+  - author: Xunzhuo · age: 352d · reviewers: — · last activity: 2026-09-14
+- [#67 refactor: Remove legacy PrefillDecode routing mode](https://github.com/vllm-project/router/pull/67) — refactor: Remove legacy PrefillDecode routing mode
+  - author: jdw2159 · age: 313d · reviewers: — · last activity: 2026-01-22
+
+## Roadmap issues
+
+- [#71273 [Tracking] Context Parallelism (PCP / DCP) Feature Parity & Performance Roadmap](https://github.com/vllm-project/vllm/issues/71273) — 0/0 checklist items done
+- [#44280 [Roadmap] Rust Frontend Feature Parity](https://github.com/vllm-project/vllm/issues/44280) — 20/30 checklist items done
+  - [x] Rust code lives in the main vLLM repository under `rust/`
+  - [x] `vllm-rs` integrates with `vllm serve` as a Python-supervised frontend subprocess
+  - [x] Core `/v1/chat/completions` support (streaming & non-streaming)
+  - [x] Core `/v1/completions` support (streaming & non-streaming)
+  - [x] Tool calling and reasoning output support for several key model families
+  - [x] Commonly used OpenAI-compatible sampling options
+  - [x] Image, audio, and video multimodal chat inputs for registered processor/model specs
+  - [x] Multi-engine internal load balancing with scheduler-stat-aware routing
+  - [x] Admin and operational routes: health, load, version, metrics, reset-cache, sleep/wake
+  - [x] Mock-engine and HTTP integration-test infrastructure for Rust frontend development
+  - [x] External DP load-balancing mode: support the Python-style shape where each API server connects to one DP rank 🧭
+  - [x] Hybrid DP load-balancing mode: support per-node internal LB plus cross-node external LB 🧭
+  - [ ] Elastic EP support: implement `/scale_elastic_ep`, `/is_scaling_elastic_ep`, request draining, and scaling-state rejection behavior 🧭
+  - [ ] Fault tolerance for DP+EP external-LB deployments: `--enable-fault-tolerance`, `/fault_tolerance/apply`, and `/fault_tolerance/status` 🧭
+  - [x] KV-event publisher discovery: `/kv_event_sources`
+  - [x] Token-in/token-out `/inference/v1/generate` (streaming & non-streaming), gated by `--enable-scale-out`
+  - [x] `kv_transfer_params` / `ec_transfer_params` passthrough
+  - [x] Raw multimodal `content_parts`, with `mm_placeholders` in responses
+  - [x] Prompt metadata and per-request speculative-decoding metrics
+  - [x] `output_mode: "text"`, batch and streaming (protocol: RFC #56851 §10)
+- [#61024 [Roadmap] vLLM Roadmap Q4 2026](https://github.com/vllm-project/vllm/issues/61024) — 3/12 checklist items done
+  - [x] Fully remove Model Runner V1 and close the remaining [Model Runner V2 gaps](https://github.com/vllm-project/vllm/issues/47172).
+  - [x] Implement [extensible KV cache support](https://github.com/vllm-project/vllm/pull/56492), pluggable `KVCacheConfigBuilder` implementations for models, and better cache-grouping heuristics for sliding-window attention speculators.
+  - [x] Refactor CUDA graphs: separate prefill/decode graph sizes; clarify capture, dispatch, and padding semantics, including adaptive verification and sequence parallelism; and simplify encoder and DeepSeek V4.1 prefill-skipping graphs. Validate prefill graph sizing against padding overhead and performance regressions.
+  - [ ] Simplify and harden the engine's model loop, data-parallel flow, and scheduler, and improve streaming-input reliability.
+  - [ ] Reduce coupling between model implementations and the engine through a clearer model interface.
+  - [ ] Advance the Rust frontend toward default use, including resolving Responses API readiness and parity requirements.
+  - [ ] Add native per-step observability through [forward-pass metrics](https://github.com/vllm-project/vllm/pull/52061), in collaboration with Dynamo.
+  - [ ] Extend agent hints across routers and KV connectors with Dynamo and llm-d: multi-tenancy, cache-tier TTLs, filesystem eviction, and request-level control of prefetching, eviction, and selective offloading.
+  - [ ] Publish production recipes with clear explanations of deployment and performance tradeoffs, including disaggregated prefill/decode and KV offloading.
+  - [ ] Harden numerical fault handling, including NaNs, and expert-parallel recovery through restart and scale-down; integrate recovery with llm-d and Dynamo.
+  - [ ] Achieve state-of-the-art agentic workload performance for priority models across AMD and new hardware, including Rubin and MI455X.
+  - [ ] Integrate native [forward-pass metrics](https://github.com/vllm-project/vllm/pull/52061) into the serving observability work with Dynamo.
+- [#48633 `NixlPushMode` Roadmap - Reliability Issue Inventory](https://github.com/vllm-project/vllm/issues/48633) — 0/0 checklist items done
+- [#48193 [Roadmap] Weight-loading-bound startup](https://github.com/vllm-project/vllm/issues/48193) — 0/0 checklist items done
+- [#69789 [Tracking Issue] HY4 / HY4-Flash support and performance roadmap](https://github.com/vllm-project/vllm/issues/69789) — 10/25 checklist items done
+  - [x] HY4 multimodal support and HY4-Flash integration, including checkpoint-native DFly speculative decoding: #68296.
+  - [x] Public HY4 checkpoint registration and deployment recipes: #68875, #68844, #68295.
+  - [ ] Fix image-only encoder CUDA graph capture when video is disabled: #69573.
+  - [ ] Align HY4-Flash Engram hashing for padded vocabulary IDs with the reference implementation, and reject unsupported microbatching/DBO configurations: #69404.
+  - [ ] Enable FP8 MLA KV cache for HY4-Flash sliding-window layers; consolidate overlapping proposals: #68365, #69579.
+  - [x] HY4 sink-aware ShardQ prefill and iHC sequence parallelism: #67490, #67659. Existing performance measurements primarily cover HY4-preview.
+  - [x] Initial HY4-Flash SM100 performance improvements: #68770.
+  - [x] Native small-head FlashMLA kernels on SM90: #68321.
+  - [x] HY4-Flash passthrough all-to-all support with DP: #68661.
+  - [ ] Extend fused iHC boundaries across eligible execution paths and fuse HY4-Flash Q/KV-A projections: #69780.
+  - [ ] Enable native 16-head DeepGEMM MQA logits for HY4-Flash: #68364.
+  - [ ] Add block-FP8 MegaMoE support for HY4-Flash on SM90: #68389.
+  - [ ] Enable data-parallel multimodal encoding for HY4 and HY4-Flash: #69676.
+  - [ ] Revalidate HY4-preview optimizations on the public HY4 checkpoints.
+  - [x] HY4 DFly support for compressed-tensors NVFP4 targets: #69274. This does not change HY4-Flash's own checkpoint restrictions.
+  - [x] HY4-Flash HiSparse support without DFly: #69026.
+  - [x] Metadata-only image/video forwarding for EPD: #69426.
+  - [ ] Support HY4-Flash HiSparse together with DFly: #69057.
+  - [ ] Allow DFly with local CPU/disk KV offload connectors: #69424. Current end-to-end evidence in that PR is for HY4.
+  - [ ] Establish and validate the P/D + DFly compatibility matrix. Related connector groundwork: #68347; its current HY4-Flash integration is listed as a follow-up.
+- [#513 [RFC]: M2N connector and communication roadmap](https://github.com/vllm-project/afd-plugin/issues/513) — 3/7 checklist items done
+  - [x] **Shared experts and dense layers.** Run shared experts and dense MLP layers on the Attention side, overlapped with dispatch and combine. Relax the "every layer MoE, no shared expert" check accordingly.
+  - [x] **DeepSeek-V2-Lite.** MLA attention, dense first layer, shared experts. Smallest model of the DeepSeek family and the planned hardware-CI model in vllm-project/afd-plugin#155.
+  - [x] **CI E2E.** Support DeepSeek-V2-Lite and Qwen3-30b in the CI. (#512)
+  - [ ] **Qwen3.5 / Qwen3.6 MoE.** Hybrid linear (Gated DeltaNet) attention and a gated shared expert.
+  - [ ] **GLM-5.3.**
+  - [ ] **DeepSeek-V4.1 Flash.** Builds on the P2P DeepSeek-V4 adaptation.
+  - [ ] **Kimi-K3.** Splits at the latent MoE boundary (vllm-project/afd-plugin#386, merged to the `kimi-k3` branch, not `main`), which today requires the gate on the FFN and ModelRunner V1; M2N requires the gate on Attention and ModelRunnerV2.
+- [#543 [RFC]: Afd-plugin 2026 Q4 Roadmap](https://github.com/vllm-project/afd-plugin/issues/543) — 0/0 checklist items done
+- [#155 [RFC]: afd-plugin project roadmap](https://github.com/vllm-project/afd-plugin/issues/155) — 0/0 checklist items done
+- [#3055 v0.9.0 Roadmap](https://github.com/vllm-project/aibrix/issues/3055) — 0/0 checklist items done
+- [#2346 v0.8.0 Roadmap](https://github.com/vllm-project/aibrix/issues/2346) — 0/0 checklist items done
+- [#2905 [RFC] AutoRound Q3 2026 Roadmap](https://github.com/vllm-project/llm-compressor/issues/2905) — 8/9 checklist items done
+  - [x] Qwen3-8B https://github.com/vllm-project/llm-compressor/pull/3092
+  - [x] Llama 3.3 70B https://github.com/vllm-project/llm-compressor/pull/3160
+  - [x] Qwen3-32B-A3B https://github.com/vllm-project/llm-compressor/pull/3092
+  - [x] Qwen3-235B https://github.com/vllm-project/llm-compressor/pull/3092
+  - [x] Enable the LLMC CI pipeline on Intel B60 GPUs  https://github.com/vllm-project/llm-compressor/pull/2945
+  - [ ] ~~Align with the broader GPU CI / Buildkite migration when applicable~~
+  - [x] Extend the test scope on demand https://github.com/vllm-project/llm-compressor/pull/3049 https://github.com/vllm-project/llm-compressor/pull/3002
+  - [x] Integrate AutoRound extreme low-bit support with algorithm-agnostic packing in LLMC  https://github.com/vllm-project/llm-compressor/pull/2895
+  - [x] Add an experimental pure 2-bit or mixed 2/4-bit example https://github.com/vllm-project/llm-compressor/pull/2940
+- [#855 [Roadmap] vLLM Production Stack 2026 Roadmap](https://github.com/vllm-project/production-stack/issues/855) — 0/24 checklist items done
+  - [ ] (P0) XpYd disaggregated prefill support
+  - [ ] (P1) Routing to external providers like OpenAI or Anthropic (#883 #902 )
+  - [ ] (P1) Router-side request queuing support (#876 #905 )
+  - [ ] (P2) Implement predictive routing based on future workloads
+  - [ ] (P2) Implement priority routing #996
+  - [ ] (P2) Improve router performance
+  - [ ] Compile current router with Nuitka
+  - [ ] Prototype Rust/Go/Nginx-based router frontend
+  - [ ] (P0) Advanced autoscaling based on modern inference metrics
+  - [ ] (P0) Implement KV-cache–aware and prefix-aware routing logic in Gateway Inference extension and CRD (#881 )
+  - [ ] (P0) Implement disaggregated prefill support in CRD (#841 )
+  - [ ] (P0) Integrate KEDA-based scaling in CRD (#903 )
+  - [ ] (P1) Make existing deployment methods (Helm/CRD/Gateway Inference) more Kubernetes-native
+  - [ ] (P2) Support automatic configuration of engine parameters
+  - [ ] (P0) Support deployment with vLLM Omni
+  - [ ] (P1) Intelligent routing for agent workloads and multimodal models
+  - [ ] (P2) End-to-end deployment for multimodal models
+  - [ ] (P2) First-class support for RL workloads
+  - [ ] (P0) Request migration when the vLLM instance fails
+  - [ ] (P1) Ship router extension config with pre-defined safety policies, rate limits, and logging enabled
+- [#505 [RFC] Rust gRPC EPD roadmap](https://github.com/vllm-project/router/issues/505) — 0/0 checklist items done
+- [#440 [RFC] first class anthropic /v1/messages routing (roadmap #244 issue 6)](https://github.com/vllm-project/router/issues/440) — 0/0 checklist items done
+- [#244 [Help Wanted] vLLM Router 2026 Roadmap](https://github.com/vllm-project/router/issues/244) — 0/0 checklist items done

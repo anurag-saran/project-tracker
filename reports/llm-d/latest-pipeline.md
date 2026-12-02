@@ -1,0 +1,585 @@
+# llm-d pipeline — 2026-12-02
+
+_Generated 2026-12-02T10:16:56Z_
+
+## TL;DR for this month
+
+- 7 new RFC/proposal issue(s)
+- 239 significant open PR(s)
+- 7 roadmap issue(s) tracked
+- 13 ongoing RFC(s)
+
+## RFCs & proposals
+
+### New this period
+- [#3047 [Proposal] CPU Cache Sharing](https://github.com/llm-d/llm-d/issues/3047) — [Proposal] CPU Cache Sharing _(OPEN, heat=3)_
+- [#132 [RFC] Enable DS and Slice](https://github.com/llm-d-incubation/llm-d-lens/issues/132) — [RFC] Enable DS and Slice _(OPEN, heat=0)_
+- [#125 [RFC] REST APIs for Lens engine](https://github.com/llm-d-incubation/llm-d-lens/issues/125) — [RFC] REST APIs for Lens engine _(OPEN, heat=1)_
+- [#104 [RFC]: Multi-Source Configuration-Driven Agentic Deploy - Stage 2](https://github.com/llm-d-incubation/llm-d-lens/issues/104) — [RFC]: Multi-Source Configuration-Driven Agentic Deploy - Stage 2 _(OPEN, heat=0)_
+- [#3991 [Proposal] Tokenize once at ingress across vLLM and SGLang (Coordinator + EPP, EPP alone)](https://github.com/llm-d/llm-d-router/issues/3991) — [Proposal] Tokenize once at ingress across vLLM and SGLang (Coordinator + EPP, EPP alone) _(OPEN, heat=0)_
+- [#4784 [RFC] Speculative-decoding acceptance as an endpoint signal for scheduling](https://github.com/llm-d/llm-d-router/issues/4784) — [RFC] Speculative-decoding acceptance as an endpoint signal for scheduling _(OPEN, heat=0)_
+- [#4078 [RFC] Sampled request/response capture for training-data collection for fine-tuning & RL](https://github.com/llm-d/llm-d-router/issues/4078) — [RFC] Sampled request/response capture for training-data collection for fine-tuning & RL _(OPEN, heat=3)_
+
+### Ongoing
+- [#2971 [Proposal] Native Compaction Support](https://github.com/llm-d/llm-d/issues/2971) — [Proposal] Native Compaction Support _(OPEN, heat=7)_
+- [#2699 [RFC]: Dynamic runtime PD router infrastructure and strategy for llm-d](https://github.com/llm-d/llm-d/issues/2699) — [RFC]: Dynamic runtime PD router infrastructure and strategy for llm-d _(OPEN, heat=5)_
+- [#2569 [Proposal] Upstream llm-d Unified Model Server Telemetry to OpenTelemetry GenAI Semantic Conventions (gen_ai.server.*)](https://github.com/llm-d/llm-d/issues/2569) — [Proposal] Upstream llm-d Unified Model Server Telemetry to OpenTelemetry GenAI Semantic Conventions (gen_ai.server.*) _(OPEN, heat=4)_
+- [#91 [RFC]: Multi-Source Configuration-Driven Agentic Deploy - Stage 1](https://github.com/llm-d-incubation/llm-d-lens/issues/91) — [RFC]: Multi-Source Configuration-Driven Agentic Deploy - Stage 1 _(OPEN, heat=0)_
+- [#96 [RFC]: OS platform abstraction](https://github.com/llm-d-incubation/llm-d-lens/issues/96) — [RFC]: OS platform abstraction _(OPEN, heat=0)_
+- [#90 [RFC] Document RAG Architecture for llm-d-lens](https://github.com/llm-d-incubation/llm-d-lens/issues/90) — [RFC] Document RAG Architecture for llm-d-lens _(OPEN, heat=0)_
+- [#3617 [RFC] native tokens-in/tokens-out](https://github.com/llm-d/llm-d-router/issues/3617) — [RFC] native tokens-in/tokens-out _(OPEN, heat=10)_
+- [#2326 [RFC] llm-d-router Profiler](https://github.com/llm-d/llm-d-router/issues/2326) — [RFC] llm-d-router Profiler _(OPEN, heat=10)_
+- [#2409 [RFC]: Proactive P2P KV-Cache Migration API](https://github.com/llm-d/llm-d-router/issues/2409) — [RFC]: Proactive P2P KV-Cache Migration API _(OPEN, heat=3)_
+- [#3603 [RFC] Flow Control: Per-Endpoint Band Sharing](https://github.com/llm-d/llm-d-router/issues/3603) — [RFC] Flow Control: Per-Endpoint Band Sharing _(OPEN, heat=2)_
+- [#3691 [RFC]: Pre/post-processing (IO) disaggregation for /pooling requests](https://github.com/llm-d/llm-d-router/issues/3691) — [RFC]: Pre/post-processing (IO) disaggregation for /pooling requests _(OPEN, heat=1)_
+- [#3519 [RFC] Stream non-streaming requests upstream so EPP sees the first token](https://github.com/llm-d/llm-d-router/issues/3519) — [RFC] Stream non-streaming requests upstream so EPP sees the first token _(OPEN, heat=3)_
+- [#1946 [rfc] Active-Active EPP deployments](https://github.com/llm-d/llm-d-router/issues/1946) — [rfc] Active-Active EPP deployments _(OPEN, heat=7)_
+
+
+## Significant open PRs
+
+- [#3129 Pd disaggregation support ascend 910b](https://github.com/llm-d/llm-d/pull/3129) — Pd disaggregation support ascend 910b
+  - author: SeeSea-Life · age: 6d · reviewers: SeeSea-Life, archlitchi · last activity: 2026-12-02
+- [#2600 Add multi cluster routing guide.](https://github.com/llm-d/llm-d/pull/2600) — Add multi cluster routing guide.
+  - author: Mohammad-nassar10 · age: 65d · reviewers: kfirtoledo · last activity: 2026-12-02
+- [#2822 feat(multimodal): add AMD aggregation guide](https://github.com/llm-d/llm-d/pull/2822) — feat(multimodal): add AMD aggregation guide
+  - author: nitsingh2 · age: 48d · reviewers: ahg-g, nitsingh2, vcave · last activity: 2026-12-02
+- [#3188 feat(guides): add AMD MI355X 1P3D + CPU KV offloading to the Kimi-K3.1-Pro guide](https://github.com/llm-d/llm-d/pull/3188) — feat(guides): add AMD MI355X 1P3D + CPU KV offloading to the Kimi-K3.1-Pro guide
+  - author: nitsingh2 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#2950  feat(multimodal): add AMD disaggregated serving over MoRI-IO](https://github.com/llm-d/llm-d/pull/2950) — feat(multimodal): add AMD disaggregated serving over MoRI-IO
+  - author: nitsingh2 · age: 35d · reviewers: — · last activity: 2026-12-02
+- [#3162 guides(agent-substrate): Always-On Sandboxed Agents composable actors/{hermes,opencode} and OpenCode harness](https://github.com/llm-d/llm-d/pull/3162) — guides(agent-substrate): Always-On Sandboxed Agents composable actors/{hermes,opencode} and OpenCode harness
+  - author: liu-cong · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#2725 Add opt-in vLLM tracing overlays for single-stage guides](https://github.com/llm-d/llm-d/pull/2725) — Add opt-in vLLM tracing overlays for single-stage guides
+  - author: JaredTan95 · age: 53d · reviewers: copilot-pull-request-reviewer, gyliu513, liu-cong · last activity: 2026-12-02
+- [#3161 guides(agent-substrate): Always-On Sandboxed Agents zero-wake gateway, dashboard, and guide](https://github.com/llm-d/llm-d/pull/3161) — guides(agent-substrate): Always-On Sandboxed Agents zero-wake gateway, dashboard, and guide
+  - author: liu-cong · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#3160 guides(agent-substrate): Always-On Sandboxed Agents dev actor, tracing hook, and manifests](https://github.com/llm-d/llm-d/pull/3160) — guides(agent-substrate): Always-On Sandboxed Agents dev actor, tracing hook, and manifests
+  - author: liu-cong · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#3110 Replace OWNERS files with CODEOWNERS](https://github.com/llm-d/llm-d/pull/3110) — Replace OWNERS files with CODEOWNERS
+  - author: vMaroon · age: 9d · reviewers: — · last activity: 2026-12-02
+- [#3027 Hardware support: Rebellions NPU (agentic-api)](https://github.com/llm-d/llm-d/pull/3027) — Hardware support: Rebellions NPU (agentic-api)
+  - author: rebel-minhopark · age: 27d · reviewers: Gregory-Pereira, copilot-pull-request-reviewer, rebel-minhopark · last activity: 2026-12-02
+- [#3180 Remove all references to WVA](https://github.com/llm-d/llm-d/pull/3180) — Remove all references to WVA
+  - author: lionelvillard · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#3055 ci: add opt-in tiered prefix cache validation](https://github.com/llm-d/llm-d/pull/3055) — ci: add opt-in tiered prefix cache validation
+  - author: xiaojun-zhang · age: 21d · reviewers: ahg-g, xiaojun-zhang · last activity: 2026-12-01
+- [#3111 feat(coord-disaggregation): add PD-only Coordinator overlays and router values](https://github.com/llm-d/llm-d/pull/3111) — feat(coord-disaggregation): add PD-only Coordinator overlays and router values
+  - author: mamy-CS · age: 8d · reviewers: mamy-CS, revit13 · last activity: 2026-12-01
+- [#2630 Add SGLang HiCache with MooncakeStore over RoCE/RDMA](https://github.com/llm-d/llm-d/pull/2630) — Add SGLang HiCache with MooncakeStore over RoCE/RDMA
+  - author: bermanamit · age: 62d · reviewers: bermanamit, liu-cong · last activity: 2026-12-01
+- [#3146 SGLang Precise Prefix-Cache Routing with CPU Offloading](https://github.com/llm-d/llm-d/pull/3146) — SGLang Precise Prefix-Cache Routing with CPU Offloading
+  - author: bermanamit · age: 2d · reviewers: — · last activity: 2026-12-01
+- [#3159 fixes status code 619 - use ghcli to install github deps](https://github.com/llm-d/llm-d/pull/3159) — fixes status code 619 - use ghcli to install github deps
+  - author: Gregory-Pereira · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#3101 fix(guides): label monolithic model servers prefill-decode](https://github.com/llm-d/llm-d/pull/3101) — fix(guides): label monolithic model servers prefill-decode
+  - author: sanjna10 · age: 10d · reviewers: chrikrah · last activity: 2026-11-30
+- [#3063 WIP: add coordinator mode for p/d disaggregation](https://github.com/llm-d/llm-d/pull/3063) — WIP: add coordinator mode for p/d disaggregation
+  - author: capri-xiyue · age: 19d · reviewers: — · last activity: 2026-11-30
+- [#2990 fix(guides): turn on and scrape the routing sidecar's /metrics in the P/D guides](https://github.com/llm-d/llm-d/pull/2990) — fix(guides): turn on and scrape the routing sidecar's /metrics in the P/D guides
+  - author: sudoalok · age: 32d · reviewers: — · last activity: 2026-11-30
+- [#3029 Hardware support: Rebellions NPU (precise-prefix-cache-routing)](https://github.com/llm-d/llm-d/pull/3029) — Hardware support: Rebellions NPU (precise-prefix-cache-routing)
+  - author: rebel-minhopark · age: 27d · reviewers: copilot-pull-request-reviewer, rebel-minhopark · last activity: 2026-11-30
+- [#3143 guides(precise-prefix-cache-routing): render on a tokenizer pool](https://github.com/llm-d/llm-d/pull/3143) — guides(precise-prefix-cache-routing): render on a tokenizer pool
+  - author: vMaroon · age: 4d · reviewers: ahg-g · last activity: 2026-11-30
+- [#3067 docs(router): add Workload and State Model architecture page](https://github.com/llm-d/llm-d/pull/3067) — docs(router): add Workload and State Model architecture page
+  - author: LukeAVanDrie · age: 15d · reviewers: zetxqx · last activity: 2026-11-29
+- [#3094 ci: request reviews from guides/**/OWNERS](https://github.com/llm-d/llm-d/pull/3094) — ci: request reviews from guides/**/OWNERS
+  - author: LukeAVanDrie · age: 11d · reviewers: — · last activity: 2026-11-28
+- [#2972 fix(guides): skip monitoring cleanup when MONITORING is not true](https://github.com/llm-d/llm-d/pull/2972) — fix(guides): skip monitoring cleanup when MONITORING is not true
+  - author: chrikrah · age: 33d · reviewers: liu-cong · last activity: 2026-11-26
+- [#3126 docs(flow-control): add Use Case 3 for prefix-cache cascade protection](https://github.com/llm-d/llm-d/pull/3126) — docs(flow-control): add Use Case 3 for prefix-cache cascade protection
+  - author: cheng-hsiang-chiu · age: 6d · reviewers: — · last activity: 2026-11-25
+- [#2889 guides: add experimental dynamic P/D disaggregation guide](https://github.com/llm-d/llm-d/pull/2889) — guides: add experimental dynamic P/D disaggregation guide
+  - author: sihancx · age: 43d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-25
+- [#3091 feat(models): add GLM-5.3-Flash MXFP4 guide for AMD](https://github.com/llm-d/llm-d/pull/3091) — feat(models): add GLM-5.3-Flash MXFP4 guide for AMD
+  - author: nitsingh2 · age: 11d · reviewers: — · last activity: 2026-11-24
+- [#2992 feat(observability): add IPP dashboard and metric reference](https://github.com/llm-d/llm-d/pull/2992) — feat(observability): add IPP dashboard and metric reference
+  - author: ducduong97hn · age: 31d · reviewers: — · last activity: 2026-11-22
+- [#3013 feat(observability): add routing sidecar Grafana dashboard](https://github.com/llm-d/llm-d/pull/3013) — feat(observability): add routing sidecar Grafana dashboard
+  - author: sudoalok · age: 29d · reviewers: — · last activity: 2026-11-22
+- [#2994 fix(guides): select and gate monitoring by backend](https://github.com/llm-d/llm-d/pull/2994) — fix(guides): select and gate monitoring by backend
+  - author: ducduong97hn · age: 31d · reviewers: — · last activity: 2026-11-21
+- [#2639 Add a read-only preflight check for the wide-ep guide](https://github.com/llm-d/llm-d/pull/2639) — Add a read-only preflight check for the wide-ep guide
+  - author: alexeymoskalev-devops · age: 61d · reviewers: — · last activity: 2026-11-20
+- [#2995 feat(observability): add coordinator Grafana dashboard](https://github.com/llm-d/llm-d/pull/2995) — feat(observability): add coordinator Grafana dashboard
+  - author: shreyaabaranwal · age: 31d · reviewers: gyliu513, shreyaabaranwal · last activity: 2026-11-19
+- [#3084 feat(tiered-prefix-cache): migrate NVIDIA CPU overlay to LMCache MP](https://github.com/llm-d/llm-d/pull/3084) — feat(tiered-prefix-cache): migrate NVIDIA CPU overlay to LMCache MP
+  - author: DongDongJu · age: 13d · reviewers: — · last activity: 2026-11-19
+- [#3028 Hardware support: Rebellions NPU (tiered-prefix-cache)](https://github.com/llm-d/llm-d/pull/3028) — Hardware support: Rebellions NPU (tiered-prefix-cache)
+  - author: rebel-minhopark · age: 27d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-18
+- [#3001 feat(observability): show trace exemplars on the EPP dashboards](https://github.com/llm-d/llm-d/pull/3001) — feat(observability): show trace exemplars on the EPP dashboards
+  - author: YidaWeng · age: 29d · reviewers: — · last activity: 2026-11-15
+- [#3002 guides(pd-disaggregation): add the experimental P/D Multi Tier KV cache path](https://github.com/llm-d/llm-d/pull/3002) — guides(pd-disaggregation): add the experimental P/D Multi Tier KV cache path
+  - author: YidaWeng · age: 29d · reviewers: — · last activity: 2026-11-15
+- [#3036 docs: add no-Kubernetes Docker guide for Ascend NPUs](https://github.com/llm-d/llm-d/pull/3036) — docs: add no-Kubernetes Docker guide for Ascend NPUs
+  - author: yisususu · age: 25d · reviewers: — · last activity: 2026-11-06
+- [#3034 feat(models): add GLM-5.3 Quark MXFP4 on AMD MI355X (P/D with MoRI-IO)](https://github.com/llm-d/llm-d/pull/3034) — feat(models): add GLM-5.3 Quark MXFP4 on AMD MI355X (P/D with MoRI-IO)
+  - author: shikamd123 · age: 25d · reviewers: — · last activity: 2026-11-06
+- [#2967 feat(router): add decode calibration recipe (peakDecodeThroughput) to size xPyD ratios](https://github.com/llm-d/llm-d/pull/2967) — feat(router): add decode calibration recipe (peakDecodeThroughput) to size xPyD ratios
+  - author: StevenSiahaann · age: 34d · reviewers: StevenSiahaann, htang7415 · last activity: 2026-11-05
+- [#2965 feat(models): add GLM-5.3-Flash with a GKE overlay on GPU DRA and DRANET](https://github.com/llm-d/llm-d/pull/2965) — feat(models): add GLM-5.3-Flash with a GKE overlay on GPU DRA and DRANET
+  - author: huaxig · age: 34d · reviewers: jtechapps · last activity: 2026-11-05
+- [#2989 docs(observability): add the GKE Managed Prometheus wiring to the remaining guides](https://github.com/llm-d/llm-d/pull/2989) — docs(observability): add the GKE Managed Prometheus wiring to the remaining guides
+  - author: sudoalok · age: 32d · reviewers: — · last activity: 2026-11-03
+- [#2964 [ROCm] Enable SGLang precise and predicted guides for AMD](https://github.com/llm-d/llm-d/pull/2964) — [ROCm] Enable SGLang precise and predicted guides for AMD
+  - author: vcave · age: 34d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-02
+- [#2981 feat(observability): add logs recipe to query logs by trace_id](https://github.com/llm-d/llm-d/pull/2981) — feat(observability): add logs recipe to query logs by trace_id
+  - author: sudoalok · age: 32d · reviewers: — · last activity: 2026-11-02
+- [#2917 feat(guides): add the P/D Disaggregation with P2P KV Cache Sharing behind the Coordinator guide](https://github.com/llm-d/llm-d/pull/2917) — feat(guides): add the P/D Disaggregation with P2P KV Cache Sharing behind the Coordinator guide
+  - author: revit13 · age: 37d · reviewers: roytman · last activity: 2026-11-01
+- [#2986 feat(optimized-baseline): add a CPU inference simulator path](https://github.com/llm-d/llm-d/pull/2986) — feat(optimized-baseline): add a CPU inference simulator path
+  - author: ducduong97hn · age: 32d · reviewers: — · last activity: 2026-10-31
+- [#2987 test(sglang): verify precise prefix affinity across inference APIs](https://github.com/llm-d/llm-d/pull/2987) — test(sglang): verify precise prefix affinity across inference APIs
+  - author: ducduong97hn · age: 32d · reviewers: — · last activity: 2026-10-31
+- [#2957 Add the multimedia downloader helper (Squid HTTP and SSL Bump caching proxy)](https://github.com/llm-d/llm-d/pull/2957) — Add the multimedia downloader helper (Squid HTTP and SSL Bump caching proxy)
+  - author: revit13 · age: 34d · reviewers: — · last activity: 2026-10-28
+- [#2952 feat(wide-ep): add Grove PodCliqueSet as an alternative to DisaggregatedSet](https://github.com/llm-d/llm-d/pull/2952) — feat(wide-ep): add Grove PodCliqueSet as an alternative to DisaggregatedSet
+  - author: robertgshaw2-redhat · age: 35d · reviewers: yankay · last activity: 2026-10-28
+- [#1 Import the llm-d-infra-providers PoC onto the bootstrap scaffold](https://github.com/llm-d-incubation/llm-d-infra-providers/pull/1) — Import the llm-d-infra-providers PoC onto the bootstrap scaffold
+  - author: yangligt2 · age: 35d · reviewers: — · last activity: 2026-12-02
+- [#165 feat(deploy): add cross-OS Docker installer with default and dev modes](https://github.com/llm-d-incubation/llm-d-lens/pull/165) — feat(deploy): add cross-OS Docker installer with default and dev modes
+  - author: joshuayao · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#172 feat(evaluation): add AIPerf trace controls and bottleneck diagnosis](https://github.com/llm-d-incubation/llm-d-lens/pull/172) — feat(evaluation): add AIPerf trace controls and bottleneck diagnosis
+  - author: WenjiaoYue · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#151 feat(lens): support model PVC subpaths in CLI plans](https://github.com/llm-d-incubation/llm-d-lens/pull/151) — feat(lens): support model PVC subpaths in CLI plans
+  - author: VincyZhang · age: 6d · reviewers: — · last activity: 2026-12-01
+- [#120 docs: RFC for a layered Lens engine architecture](https://github.com/llm-d-incubation/llm-d-lens/pull/120) — docs: RFC for a layered Lens engine architecture
+  - author: ftian1 · age: 21d · reviewers: copilot-pull-request-reviewer, mengmeiye · last activity: 2026-11-20
+- [#130 Integrate BLIS estimation into product workflows](https://github.com/llm-d-incubation/llm-d-lens/pull/130) — Integrate BLIS estimation into product workflows
+  - author: VincyZhang · age: 14d · reviewers: github-advanced-security · last activity: 2026-11-18
+- [#119 llmd: deliver stacks through Argo CD (--backend argocd) and add `llmd admin argocd check`](https://github.com/llm-d-incubation/llm-d-lens/pull/119) — llmd: deliver stacks through Argo CD (--backend argocd) and add `llmd admin argocd check`
+  - author: mengmeiye · age: 21d · reviewers: — · last activity: 2026-11-10
+- [#95 Integrate document-only RAG and harden publication lifecycle](https://github.com/llm-d-incubation/llm-d-lens/pull/95) — Integrate document-only RAG and harden publication lifecycle
+  - author: VincyZhang · age: 32d · reviewers: — · last activity: 2026-10-30
+- [#368 fix: honor the configured HuggingFace token](https://github.com/llm-d-incubation/llm-d-planner/pull/368) — fix: honor the configured HuggingFace token
+  - author: git-jxj · age: 57d · reviewers: anfredette, git-jxj · last activity: 2026-11-20
+- [#128  Add fault-injection e2e harnesses](https://github.com/llm-d-incubation/llm-d-resiliency-operator/pull/128) — Add fault-injection e2e harnesses
+  - author: rachelt44 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#124 Add EPP routing integration through active ports](https://github.com/llm-d-incubation/llm-d-resiliency-operator/pull/124) — Add EPP routing integration through active ports
+  - author: rachelt44 · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#60 Use resumable engine actions with bounded recovery](https://github.com/llm-d-incubation/llm-d-resiliency-operator/pull/60) — Use resumable engine actions with bounded recovery
+  - author: Etelis · age: 41d · reviewers: — · last activity: 2026-11-26
+- [#50 slime SWE-agent](https://github.com/llm-d-incubation/llm-d-rl/pull/50) — slime SWE-agent
+  - author: NaomiEisen · age: 57d · reviewers: — · last activity: 2026-10-05
+- [#176 Remove node group labels](https://github.com/llm-d-incubation/llm-d-rl-time-slicing/pull/176) — Remove node group labels
+  - author: lynnl0927 · age: 98d · reviewers: aishukamal, coderabbitai, jessicaochen · last activity: 2026-09-23
+- [#159 snapshot-agent: resolve each job's backend via explicit config, workload channel, pod annotation, then default](https://github.com/llm-d-incubation/llm-d-rl-time-slicing/pull/159) — snapshot-agent: resolve each job's backend via explicit config, workload channel, pod annotation, then default
+  - author: aishukamal · age: 105d · reviewers: — · last activity: 2026-09-17
+- [#622 perf(planner): a recording is replayed once per version of its bytes](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/622) — perf(planner): a recording is replayed once per version of its bytes
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#619 batch(v0.14.0): batch 2 - #612 #614 #611 #609 #610 #618 #615 #594 #606 #616 + replay and docs](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/619) — batch(v0.14.0): batch 2 - #612 #614 #611 #609 #610 #618 #615 #594 #606 #616 + replay and docs
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#621 feat(slo): the controller picks its v2 models by the class table](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/621) — feat(slo): the controller picks its v2 models by the class table
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#598 feat(capacity-planner): the capacity panel's Live tab reads the controller](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/598) — feat(capacity-planner): the capacity panel's Live tab reads the controller
+  - author: ev-shindin · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#606 feat(controller): role-wise scale-down and decode at the planner's fill, behind switches](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/606) — feat(controller): role-wise scale-down and decode at the planner's fill, behind switches
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#616 feat(capacity-planner): price TPOT on aggregated fleets, provisional on client CV](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/616) — feat(capacity-planner): price TPOT on aggregated fleets, provisional on client CV
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#615 feat(whatif): calibrate the TPOT ITL band per class, and a one-block bootstrap fix](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/615) — feat(whatif): calibrate the TPOT ITL band per class, and a one-block bootstrap fix
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#610 fix(planner): a limit the model refused still carries a figure](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/610) — fix(planner): a limit the model refused still carries a figure
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#609 fix(itl): the floor below the band per token on a speculating engine](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/609) — fix(itl): the floor below the band per token on a speculating engine
+  - author: ev-shindin · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#600 feat(whatif): experimental structural TTFT arms for aggregated fleets, off](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/600) — feat(whatif): experimental structural TTFT arms for aggregated fleets, off
+  - author: ev-shindin · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#404 docs(proposals): install with kubectl and kustomize, without docker](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/404) — docs(proposals): install with kubectl and kustomize, without docker
+  - author: ev-shindin · age: 8d · reviewers: — · last activity: 2026-12-01
+- [#594 feat(whatif): TTFT tail arms A-G; arm G on by default in v2 backtests (provisional: client CV)](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/594) — feat(whatif): TTFT tail arms A-G; arm G on by default in v2 backtests (provisional: client CV)
+  - author: ev-shindin · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#474 docs(comparison): the GPU-sharing run's first valid pair, and where its llm-d arm differs](https://github.com/llm-d-incubation/llm-d-scaling-manager/pull/474) — docs(comparison): the GPU-sharing run's first valid pair, and where its llm-d arm differs
+  - author: ev-shindin · age: 6d · reviewers: — · last activity: 2026-11-26
+- [#46 fix: graceful inference shutdown](https://github.com/llm-d-incubation/llm-d-semantic-classifier/pull/46) — fix: graceful inference shutdown
+  - author: pazqo · age: 43d · reviewers: — · last activity: 2026-10-20
+- [#27 feat: add contrastive finetuning tool for custom classifiers](https://github.com/llm-d-incubation/llm-d-semantic-classifier/pull/27) — feat: add contrastive finetuning tool for custom classifiers
+  - author: pazqo · age: 85d · reviewers: — · last activity: 2026-10-10
+- [#31 feat(cache): add opt-in LRU eviction policy](https://github.com/llm-d-incubation/llm-d-semantic-classifier/pull/31) — feat(cache): add opt-in LRU eviction policy
+  - author: bentito · age: 74d · reviewers: — · last activity: 2026-09-28
+- [#30 feat: add local semantic routing proxy for Codex](https://github.com/llm-d-incubation/llm-d-semantic-classifier/pull/30) — feat: add local semantic routing proxy for Codex
+  - author: bentito · age: 75d · reviewers: — · last activity: 2026-09-17
+- [#48 Add run-fma-benchmark skill for Fast Model Actuation (FMA) actuation-timing benchmarks](https://github.com/llm-d-incubation/llm-d-skills/pull/48) — Add run-fma-benchmark skill for Fast Model Actuation (FMA) actuation-timing benchmarks
+  - author: rubambiza · age: 41d · reviewers: Etelis, rubambiza · last activity: 2026-11-24
+- [#49 Refresh run-llm-d-benchmark for llm-d v1.0 and llm-d-benchmark v1.0.0](https://github.com/llm-d-incubation/llm-d-skills/pull/49) — Refresh run-llm-d-benchmark for llm-d v1.0 and llm-d-benchmark v1.0.0
+  - author: yangligt2 · age: 39d · reviewers: rachelt44, yangligt2 · last activity: 2026-11-10
+- [#36 gpu health check llm-d skill](https://github.com/llm-d-incubation/llm-d-skills/pull/36) — gpu health check llm-d skill
+  - author: DolevAdas · age: 140d · reviewers: — · last activity: 2026-08-26
+- [#5 cache config llm-d](https://github.com/llm-d-incubation/llm-d-skills/pull/5) — cache config llm-d
+  - author: DolevAdas · age: 240d · reviewers: — · last activity: 2026-04-27
+- [#244 docs: clarify skills for functional validation workflows](https://github.com/llm-d-incubation/llm-d-validate/pull/244) — docs: clarify skills for functional validation workflows
+  - author: Vezio · age: 3d · reviewers: — · last activity: 2026-12-01
+- [#229 feat: Run independent live cases concurrently and keep sensitive cases serial](https://github.com/llm-d-incubation/llm-d-validate/pull/229) — feat: Run independent live cases concurrently and keep sensitive cases serial
+  - author: albertoperdomo2 · age: 5d · reviewers: Vezio · last activity: 2026-11-28
+- [#91 tests: verl FleetView](https://github.com/llm-d-incubation/py-inference-scheduler/pull/91) — tests: verl FleetView
+  - author: aniketmohanty82 · age: 36d · reviewers: — · last activity: 2026-11-04
+- [#90 verl hook: share fleet snapshots between a worker's waiting decisions](https://github.com/llm-d-incubation/py-inference-scheduler/pull/90) — verl hook: share fleet snapshots between a worker's waiting decisions
+  - author: aniketmohanty82 · age: 36d · reviewers: — · last activity: 2026-11-04
+- [#89 tests: verl admission by the worker's ranking](https://github.com/llm-d-incubation/py-inference-scheduler/pull/89) — tests: verl admission by the worker's ranking
+  - author: aniketmohanty82 · age: 36d · reviewers: — · last activity: 2026-11-04
+- [#83 tests: verl admission queue](https://github.com/llm-d-incubation/py-inference-scheduler/pull/83) — tests: verl admission queue
+  - author: aniketmohanty82 · age: 42d · reviewers: — · last activity: 2026-11-04
+- [#88 verl hook: rank engines in the workers and leave the fleet only admission](https://github.com/llm-d-incubation/py-inference-scheduler/pull/88) — verl hook: rank engines in the workers and leave the fleet only admission
+  - author: aniketmohanty82 · age: 36d · reviewers: — · last activity: 2026-11-04
+- [#82 verl hook: admit requests through the fleet actor when the profile has flow control](https://github.com/llm-d-incubation/py-inference-scheduler/pull/82) — verl hook: admit requests through the fleet actor when the profile has flow control
+  - author: aniketmohanty82 · age: 42d · reviewers: — · last activity: 2026-11-03
+- [#47 Mooncake KV Offload tier: request relocation](https://github.com/llm-d-incubation/py-inference-scheduler/pull/47) — Mooncake KV Offload tier: request relocation
+  - author: aniketmohanty82 · age: 130d · reviewers: aniketmohanty82, kfswain · last activity: 2026-10-20
+- [#48 Mooncake KV offload tier: unit tests](https://github.com/llm-d-incubation/py-inference-scheduler/pull/48) — Mooncake KV offload tier: unit tests
+  - author: aniketmohanty82 · age: 130d · reviewers: — · last activity: 2026-07-24
+- [#590 feat: add response body-transform extension point (#259)](https://github.com/llm-d/llm-d-async/pull/590) — feat: add response body-transform extension point (#259)
+  - author: thisnamewasnottaken · age: 6d · reviewers: copilot-pull-request-reviewer, shimib, thisnamewasnottaken · last activity: 2026-12-02
+- [#525 feat(worker,redis): streaming SSE dispatch, lease-fenced checkpoints, and resume](https://github.com/llm-d/llm-d-async/pull/525) — feat(worker,redis): streaming SSE dispatch, lease-fenced checkpoints, and resume
+  - author: jtechapps · age: 33d · reviewers: jtechapps · last activity: 2026-12-01
+- [#526 feat(metrics): emit a deadline-driven required-replicas gauge for KEDA](https://github.com/llm-d/llm-d-async/pull/526) — feat(metrics): emit a deadline-driven required-replicas gauge for KEDA
+  - author: sohom-cs · age: 29d · reviewers: chatgpt-codex-connector, jtechapps, sohom-cs · last activity: 2026-11-30
+- [#520 feat(api): add request continuation package for interrupted generations](https://github.com/llm-d/llm-d-async/pull/520) — feat(api): add request continuation package for interrupted generations
+  - author: jtechapps · age: 34d · reviewers: jtechapps · last activity: 2026-11-30
+- [#447 feat(producer-gcp): add GCP Pub/Sub producer library](https://github.com/llm-d/llm-d-async/pull/447) — feat(producer-gcp): add GCP Pub/Sub producer library
+  - author: apurv-1 · age: 78d · reviewers: apurv-1, copilot-pull-request-reviewer, shimib · last activity: 2026-11-27
+- [#538 feat(metrics): emit a per-pool deadline-driven required-replicas gauge](https://github.com/llm-d/llm-d-async/pull/538) — feat(metrics): emit a per-pool deadline-driven required-replicas gauge
+  - author: sohom-cs · age: 21d · reviewers: chatgpt-codex-connector, sohom-cs · last activity: 2026-11-17
+- [#1642 Enhance pod reporting in benchmark summary](https://github.com/llm-d/llm-d-autoscaling/pull/1642) — Enhance pod reporting in benchmark summary
+  - author: notpad · age: 5d · reviewers: — · last activity: 2026-12-02
+- [#1646 benchmark: coordinator-kv step 5 evaluation on GPU](https://github.com/llm-d/llm-d-autoscaling/pull/1646) — benchmark: coordinator-kv step 5 evaluation on GPU
+  - author: mamy-CS · age: 1d · reviewers: — · last activity: 2026-12-02
+- [#1608 feat(benchmark): add async-batch baseline, M1 cron, and M2 backlog scenarios](https://github.com/llm-d/llm-d-autoscaling/pull/1608) — feat(benchmark): add async-batch baseline, M1 cron, and M2 backlog scenarios
+  - author: jtechapps · age: 25d · reviewers: — · last activity: 2026-11-28
+- [#1641 feat(benchmark): add opt-in decode slot guard for coordinator disaggregation](https://github.com/llm-d/llm-d-autoscaling/pull/1641) — feat(benchmark): add opt-in decode slot guard for coordinator disaggregation
+  - author: htang7415 · age: 5d · reviewers: — · last activity: 2026-11-26
+- [#796 feat: add signed GCS support for multimodal audio requests](https://github.com/llm-d/llm-d-batch-gateway/pull/796) — feat: add signed GCS support for multimodal audio requests
+  - author: zdtsw · age: 13d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#726 fix(gc): own event purge scheduling and test clientset event wiring](https://github.com/llm-d/llm-d-batch-gateway/pull/726) — fix(gc): own event purge scheduling and test clientset event wiring
+  - author: acardace · age: 55d · reviewers: acardace, aneeshkp, zdtsw · last activity: 2026-11-27
+- [#2218 feat(metrics): account GPU-hours from DRA claims and container requests](https://github.com/llm-d/llm-d-benchmark/pull/2218) — feat(metrics): account GPU-hours from DRA claims and container requests
+  - author: rdoddaia · age: 3d · reviewers: — · last activity: 2026-12-01
+- [#2184 [WIP] Add streaming time-series and request-log kinds](https://github.com/llm-d/llm-d-benchmark/pull/2184) — [WIP] Add streaming time-series and request-log kinds
+  - author: Bslabe123 · age: 15d · reviewers: — · last activity: 2026-11-29
+- [#2208 feat(benchmark-report): baseline sanity and completeness rules in validate()](https://github.com/llm-d/llm-d-benchmark/pull/2208) — feat(benchmark-report): baseline sanity and completeness rules in validate()
+  - author: VISHNU0906 · age: 8d · reviewers: VISHNU0906, copilot-pull-request-reviewer · last activity: 2026-11-24
+- [#2198 Non admin standup fixes](https://github.com/llm-d/llm-d-benchmark/pull/2198) — Non admin standup fixes
+  - author: ruocco · age: 12d · reviewers: — · last activity: 2026-11-19
+- [#999 feat(kvcache): add CLI flags for KV-event flush interval, delay, and drop rate](https://github.com/llm-d/llm-d-inference-sim/pull/999) — feat(kvcache): add CLI flags for KV-event flush interval, delay, and drop rate
+  - author: dbtmpl · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#994 Separate fake metrics tests by engine](https://github.com/llm-d/llm-d-inference-sim/pull/994) — Separate fake metrics tests by engine
+  - author: ManateeBen · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#875 feat(chat): simulate reasoning output for vLLM and SGLang](https://github.com/llm-d/llm-d-inference-sim/pull/875) — feat(chat): simulate reasoning output for vLLM and SGLang
+  - author: devinhuang2001 · age: 22d · reviewers: irar2 · last activity: 2026-12-01
+- [#988 feat: expand strict request validation to all 7 endpoints for vLLM and SGLang](https://github.com/llm-d/llm-d-inference-sim/pull/988) — feat: expand strict request validation to all 7 endpoints for vLLM and SGLang
+  - author: rovertrack · age: 2d · reviewers: mayabar · last activity: 2026-11-30
+- [#305 Feature: add reusable ci nightly workflow with llm-d-lens](https://github.com/llm-d/llm-d-infra/pull/305) — Feature: add reusable ci nightly workflow with llm-d-lens
+  - author: VincyZhang · age: 0d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#171 add pr_number/pr_repo inputs to OCP helmfile reusable workflow](https://github.com/llm-d/llm-d-infra/pull/171) — add pr_number/pr_repo inputs to OCP helmfile reusable workflow
+  - author: sudoalok · age: 194d · reviewers: — · last activity: 2026-05-21
+- [#771 feat(KVPoold): Phase 0](https://github.com/llm-d/llm-d-kv-cache/pull/771) — feat(KVPoold): Phase 0
+  - author: omerpaz95 · age: 1d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#727 feat(connectors): implement P/D NIXL backend for TieringOffloadingSpec (#519)](https://github.com/llm-d/llm-d-kv-cache/pull/727) — feat(connectors): implement P/D NIXL backend for TieringOffloadingSpec (#519)
+  - author: mahendrarathore1742 · age: 74d · reviewers: — · last activity: 2026-12-02
+- [#738 feat(pvc-evictor): clean stale vLLM filesystem-tier temporary files](https://github.com/llm-d/llm-d-kv-cache/pull/738) — feat(pvc-evictor): clean stale vLLM filesystem-tier temporary files
+  - author: sachinsharma3191 · age: 44d · reviewers: — · last activity: 2026-11-26
+- [#764 Feat(KVPoolD): Add the CPU Sharing mechanism](https://github.com/llm-d/llm-d-kv-cache/pull/764) — Feat(KVPoolD): Add the CPU Sharing mechanism
+  - author: omerpaz95 · age: 7d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-25
+- [#741 fix: recheck cache access age before eviction and pause full-queue crawlers](https://github.com/llm-d/llm-d-kv-cache/pull/741) — fix: recheck cache access age before eviction and pause full-queue crawlers
+  - author: guygir · age: 40d · reviewers: guygir, kfirtoledo · last activity: 2026-11-25
+- [#758 feat(ExternalPrimaryTier): Add the ExternalOffloadingSpec Component](https://github.com/llm-d/llm-d-kv-cache/pull/758) — feat(ExternalPrimaryTier): Add the ExternalOffloadingSpec Component
+  - author: omerpaz95 · age: 12d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-22
+- [#757 feat(ExternalPrimaryTier): Add the ExternalPrimaryTierClient Component](https://github.com/llm-d/llm-d-kv-cache/pull/757) — feat(ExternalPrimaryTier): Add the ExternalPrimaryTierClient Component
+  - author: omerpaz95 · age: 12d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-22
+- [#747 feat(ExternalPrimaryTier): Add the ExternalPrimaryTier Component](https://github.com/llm-d/llm-d-kv-cache/pull/747) — feat(ExternalPrimaryTier): Add the ExternalPrimaryTier Component
+  - author: omerpaz95 · age: 19d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-22
+- [#756 kvtier: add the kvtierd daemon and a vLLM secondary tier](https://github.com/llm-d/llm-d-kv-cache/pull/756) — kvtier: add the kvtierd daemon and a vLLM secondary tier
+  - author: kaushikmitr · age: 13d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-19
+- [#120 refactor: Derive latency model features from the shared schema](https://github.com/llm-d/llm-d-latency-predictor/pull/120) — refactor: Derive latency model features from the shared schema
+  - author: WEIXILIN0307 · age: 17d · reviewers: — · last activity: 2026-11-14
+- [#119 feat: Consume the shared Router latency protocol](https://github.com/llm-d/llm-d-latency-predictor/pull/119) — feat: Consume the shared Router latency protocol
+  - author: WEIXILIN0307 · age: 17d · reviewers: — · last activity: 2026-11-14
+- [#60 feat: standardized offline A/B benchmark template for feature validation](https://github.com/llm-d/llm-d-latency-predictor/pull/60) — feat: standardized offline A/B benchmark template for feature validation
+  - author: madhugoutham · age: 132d · reviewers: kaushikmitr, madhugoutham · last activity: 2026-08-03
+- [#47 feat: Add Intel XPU support](https://github.com/llm-d/llm-d-pd-utils/pull/47) — feat: Add Intel XPU support
+  - author: joshuayao · age: 49d · reviewers: copilot-pull-request-reviewer · last activity: 2026-10-14
+- [#203 fix(regressions): replace flat GCS scan with hierarchical discovery and caching](https://github.com/llm-d/llm-d-prism/pull/203) — fix(regressions): replace flat GCS scan with hierarchical discovery and caching
+  - author: LukeAVanDrie · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#4462 fix(flowcontrol): count peer replicas' dispatched requests in concurrency saturation](https://github.com/llm-d/llm-d-router/pull/4462) — fix(flowcontrol): count peer replicas' dispatched requests in concurrency saturation
+  - author: vMaroon · age: 9d · reviewers: ahg-g, elevran, vMaroon · last activity: 2026-12-02
+- [#4416 feat(flowcontrol): hold lower bands while a peer replica queues higher ones](https://github.com/llm-d/llm-d-router/pull/4416) — feat(flowcontrol): hold lower bands while a peer replica queues higher ones
+  - author: vMaroon · age: 11d · reviewers: ahg-g, elevran, sarahliu-cisco, vMaroon · last activity: 2026-12-02
+- [#4599 coordinator: deprecate use_openai_format in favor of worker_format enum](https://github.com/llm-d/llm-d-router/pull/4599) — coordinator: deprecate use_openai_format in favor of worker_format enum
+  - author: ahg-g · age: 6d · reviewers: vMaroon · last activity: 2026-12-02
+- [#4464 feat(utilization-detector): reserve KV cache for projected decode growth](https://github.com/llm-d/llm-d-router/pull/4464) — feat(utilization-detector): reserve KV cache for projected decode growth
+  - author: ZeXi0308 · age: 9d · reviewers: — · last activity: 2026-12-02
+- [#3992 docs: add tokenize-once-at-ingress proposal](https://github.com/llm-d/llm-d-router/pull/3992) — docs: add tokenize-once-at-ingress proposal
+  - author: ahg-g · age: 27d · reviewers: ahg-g, elevran, hickeyma, kaushikmitr, roytman, sagearc · last activity: 2026-12-02
+- [#4833 perf(flowcontrol): drain queued requests in bounded bursts when reservations bound saturation](https://github.com/llm-d/llm-d-router/pull/4833) — perf(flowcontrol): drain queued requests in bounded bursts when reservations bound saturation
+  - author: kny1402 · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#4533 sglang: propagate data-parallel ranks on P/D sidecar and coordinator paths](https://github.com/llm-d/llm-d-router/pull/4533) — sglang: propagate data-parallel ranks on P/D sidecar and coordinator paths
+  - author: ahg-g · age: 7d · reviewers: ahg-g, vMaroon · last activity: 2026-12-02
+- [#4313 epp: Reserve at pick - close the concurrent-scheduling thundering-herd race](https://github.com/llm-d/llm-d-router/pull/4313) — epp: Reserve at pick - close the concurrent-scheduling thundering-herd race
+  - author: DolevAdas · age: 15d · reviewers: DolevAdas, ahg-g, elevran · last activity: 2026-12-02
+- [#4780 feat(preciseprefixcache): release speculative entries on request aborts](https://github.com/llm-d/llm-d-router/pull/4780) — feat(preciseprefixcache): release speculative entries on request aborts
+  - author: dbtmpl · age: 1d · reviewers: ahg-g, dbtmpl · last activity: 2026-12-02
+- [#4298 feat(epp): estimate TTFT from a prefill step profile in prefix-cache-affinity-filter](https://github.com/llm-d/llm-d-router/pull/4298) — feat(epp): estimate TTFT from a prefill step profile in prefix-cache-affinity-filter
+  - author: vMaroon · age: 15d · reviewers: ahg-g, vMaroon · last activity: 2026-12-02
+- [#4466 fix(kvevents): chain sub-canonical stores from mid-block parents](https://github.com/llm-d/llm-d-router/pull/4466) — fix(kvevents): chain sub-canonical stores from mid-block parents
+  - author: vMaroon · age: 9d · reviewers: ahg-g, hyeongyun0916, paolo-perrone, vMaroon · last activity: 2026-12-02
+- [#4604 Heavy hitter tracker](https://github.com/llm-d/llm-d-router/pull/4604) — Heavy hitter tracker
+  - author: DolevAdas · age: 5d · reviewers: DolevAdas, LukeAVanDrie, elevran · last activity: 2026-12-02
+- [#4412 handlers: forward passthrough response chunks as they arrive](https://github.com/llm-d/llm-d-router/pull/4412) — handlers: forward passthrough response chunks as they arrive
+  - author: lkhun9311 · age: 11d · reviewers: — · last activity: 2026-12-02
+- [#2638 feat(disagg): add decode fallback profile](https://github.com/llm-d/llm-d-router/pull/2638) — feat(disagg): add decode fallback profile
+  - author: nicole-lihui · age: 92d · reviewers: ahg-g, nicole-lihui · last activity: 2026-12-02
+- [#4707 Export flow control gauges summed over EPP replicas for the multi-cluster hub](https://github.com/llm-d/llm-d-router/pull/4707) — Export flow control gauges summed over EPP replicas for the multi-cluster hub
+  - author: almogtavor · age: 3d · reviewers: ahg-g · last activity: 2026-12-02
+- [#4206 feat(pd): propagate the prefiller's created_cache_tokens to the client](https://github.com/llm-d/llm-d-router/pull/4206) — feat(pd): propagate the prefiller's created_cache_tokens to the client
+  - author: Weihrauch · age: 19d · reviewers: Weihrauch, ahg-g, hickeyma · last activity: 2026-12-02
+- [#4610 feat(flowcontrol): shorten the queue-wait budget while a queue is standing](https://github.com/llm-d/llm-d-router/pull/4610) — feat(flowcontrol): shorten the queue-wait budget while a queue is standing
+  - author: ZeXi0308 · age: 5d · reviewers: — · last activity: 2026-12-02
+- [#2899 fix(kvcache): honor engine retrieval span in precise prefix matching](https://github.com/llm-d/llm-d-router/pull/2899) — fix(kvcache): honor engine retrieval span in precise prefix matching
+  - author: huangxiaobai-ydmy · age: 76d · reviewers: ahg-g, huangxiaobai-ydmy, liu-cong · last activity: 2026-12-02
+- [#4821 feat(chart): coordinator for disaggregated serving in the standalone chart](https://github.com/llm-d/llm-d-router/pull/4821) — feat(chart): coordinator for disaggregated serving in the standalone chart
+  - author: robertgshaw2-redhat · age: 0d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#4820 Add an opt-in adaptive render concurrency limit to token-producer](https://github.com/llm-d/llm-d-router/pull/4820) — Add an opt-in adaptive render concurrency limit to token-producer
+  - author: huhongyu20040201-personal · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#3885 Add an opt-in render circuit breaker to token-producer](https://github.com/llm-d/llm-d-router/pull/3885) — Add an opt-in render circuit breaker to token-producer
+  - author: huhongyu20040201-personal · age: 29d · reviewers: huhongyu20040201-personal, vMaroon · last activity: 2026-12-02
+- [#3707 epp: add reserve-endpoint plugin to return the picked endpoint.](https://github.com/llm-d/llm-d-router/pull/3707) — epp: add reserve-endpoint plugin to return the picked endpoint.
+  - author: Mohammad-nassar10 · age: 35d · reviewers: — · last activity: 2026-12-02
+- [#3708 feat(coordinator): rebuild the chat envelope on a rewritten decode leg](https://github.com/llm-d/llm-d-router/pull/3708) — feat(coordinator): rebuild the chat envelope on a rewritten decode leg
+  - author: roytman · age: 34d · reviewers: — · last activity: 2026-12-02
+- [#4819 feat(coordinator): add async-broker shadow traffic mirroring and durable evaluation queues](https://github.com/llm-d/llm-d-router/pull/4819) — feat(coordinator): add async-broker shadow traffic mirroring and durable evaluation queues
+  - author: jtechapps · age: 0d · reviewers: — · last activity: 2026-12-02
+- [#4753 Adds an opt-in estimate of projected KV capacity based on active inpu…](https://github.com/llm-d/llm-d-router/pull/4753) — Adds an opt-in estimate of projected KV capacity based on active inpu…
+  - author: sywangyi · age: 2d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-02
+- [#4036 feat(disagg): add kv-compat-pd-decider and kv-compat-filter](https://github.com/llm-d/llm-d-router/pull/4036) — feat(disagg): add kv-compat-pd-decider and kv-compat-filter
+  - author: redhat-telco-guy · age: 26d · reviewers: elevran, redhat-telco-guy · last activity: 2026-12-01
+- [#3290 feat(sidecar): support vLLM NIXL push mode](https://github.com/llm-d/llm-d-router/pull/3290) — feat(sidecar): support vLLM NIXL push mode
+  - author: YannikHinteregger · age: 53d · reviewers: — · last activity: 2026-12-01
+- [#4392 fix(epp): correct SGLang KV-event port mapping using gRPC (#3204)](https://github.com/llm-d/llm-d-router/pull/4392) — fix(epp): correct SGLang KV-event port mapping using gRPC (#3204)
+  - author: bermanamit · age: 11d · reviewers: paolo-perrone · last activity: 2026-12-01
+- [#4519 kvblock: move the walk payload to ordinal-only WalkEntry](https://github.com/llm-d/llm-d-router/pull/4519) — kvblock: move the walk payload to ordinal-only WalkEntry
+  - author: elevran · age: 7d · reviewers: ahg-g · last activity: 2026-12-01
+- [#4811 feat(sidecar): take MoRI-IO DP ranks from per-rank ports](https://github.com/llm-d/llm-d-router/pull/4811) — feat(sidecar): take MoRI-IO DP ranks from per-rank ports
+  - author: shikamd123 · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#4816 Check gRPC prompt token parity against the ingress token count](https://github.com/llm-d/llm-d-router/pull/4816) — Check gRPC prompt token parity against the ingress token count
+  - author: ahg-g · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#4019 feat(epp): replicate prefix windows as Redis streams](https://github.com/llm-d/llm-d-router/pull/4019) — feat(epp): replicate prefix windows as Redis streams
+  - author: smurthy024 · age: 26d · reviewers: copilot-pull-request-reviewer, saylee21, smurthy024 · last activity: 2026-12-01
+- [#4275 feat(epp): bound prefix-cache-affinity-filter load_override spillover](https://github.com/llm-d/llm-d-router/pull/4275) — feat(epp): bound prefix-cache-affinity-filter load_override spillover
+  - author: sohom-cs · age: 16d · reviewers: — · last activity: 2026-12-01
+- [#4804 Restrict gRPC methods and drop client transfer fields on native gRPC routes](https://github.com/llm-d/llm-d-router/pull/4804) — Restrict gRPC methods and drop client transfer fields on native gRPC routes
+  - author: ahg-g · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#4186 feat(epp): admit sheddable requests on the negative band](https://github.com/llm-d/llm-d-router/pull/4186) — feat(epp): admit sheddable requests on the negative band
+  - author: tsisodia10 · age: 20d · reviewers: — · last activity: 2026-12-01
+- [#4810 Add chart values for the EPP gRPC allowlist and the body-field policy](https://github.com/llm-d/llm-d-router/pull/4810) — Add chart values for the EPP gRPC allowlist and the body-field policy
+  - author: ahg-g · age: 0d · reviewers: — · last activity: 2026-12-01
+- [#3912 Resolve external session block paths against KV-event residency](https://github.com/llm-d/llm-d-router/pull/3912) — Resolve external session block paths against KV-event residency
+  - author: vMaroon · age: 28d · reviewers: bongwoobak, paolo-perrone, vMaroon · last activity: 2026-12-01
+- [#4641 fix(utilization-detector): count requests from flow-control dispatch until PreRequest](https://github.com/llm-d/llm-d-router/pull/4641) — fix(utilization-detector): count requests from flow-control dispatch until PreRequest
+  - author: ZeXi0308 · age: 5d · reviewers: — · last activity: 2026-12-01
+- [#4550 fix(coordinator): dedupe render-less OpenAI-format media before encode](https://github.com/llm-d/llm-d-router/pull/4550) — fix(coordinator): dedupe render-less OpenAI-format media before encode
+  - author: diaosj · age: 7d · reviewers: ahg-g · last activity: 2026-12-01
+- [#4488 coordinator: add experimental single-rank HTTP Mooncake KV handoff](https://github.com/llm-d/llm-d-router/pull/4488) — coordinator: add experimental single-rank HTTP Mooncake KV handoff
+  - author: YaoleWu · age: 8d · reviewers: YaoleWu, chatgpt-codex-connector · last activity: 2026-12-01
+- [#4518 kvblock: store engine-key mappings in value-type slots](https://github.com/llm-d/llm-d-router/pull/4518) — kvblock: store engine-key mappings in value-type slots
+  - author: elevran · age: 7d · reviewers: ahg-g · last activity: 2026-12-01
+- [#4285 epp: answer a conditional-decode cache miss with 204](https://github.com/llm-d/llm-d-router/pull/4285) — epp: answer a conditional-decode cache miss with 204
+  - author: revit13 · age: 16d · reviewers: ahg-g · last activity: 2026-12-01
+- [#4786 add content-derived thread identity to agent-identity](https://github.com/llm-d/llm-d-router/pull/4786) — add content-derived thread identity to agent-identity
+  - author: D-Sai-Venkatesh · age: 1d · reviewers: — · last activity: 2026-12-01
+- [#4663 perf(kvblock): hold engine-key mappings in a pointer-free LRU table](https://github.com/llm-d/llm-d-router/pull/4663) — perf(kvblock): hold engine-key mappings in a pointer-free LRU table
+  - author: helloravi · age: 4d · reviewers: — · last activity: 2026-12-01
+- [#3892 feat(flowcontrol): add cross-band fairness band selection policy](https://github.com/llm-d/llm-d-router/pull/3892) — feat(flowcontrol): add cross-band fairness band selection policy
+  - author: loicmarchal · age: 29d · reviewers: LukeAVanDrie · last activity: 2026-12-01
+- [#3511 [coordinator] SGLang P/D support](https://github.com/llm-d/llm-d-router/pull/3511) — [coordinator] SGLang P/D support
+  - author: sagearc · age: 43d · reviewers: roytman, sagearc · last activity: 2026-12-01
+- [#3965 feat(epp): support multi-role revision overflow guards](https://github.com/llm-d/llm-d-router/pull/3965) — feat(epp): support multi-role revision overflow guards
+  - author: htang7415 · age: 27d · reviewers: — · last activity: 2026-11-30
+- [#4552 test(epp): move static config smoke checks into cmd/epp/runner](https://github.com/llm-d/llm-d-router/pull/4552) — test(epp): move static config smoke checks into cmd/epp/runner
+  - author: LukeAVanDrie · age: 7d · reviewers: — · last activity: 2026-11-30
+- [#4301 draft feat(epp): add endpointslice-discovery plugin](https://github.com/llm-d/llm-d-router/pull/4301) — draft feat(epp): add endpointslice-discovery plugin
+  - author: capri-xiyue · age: 15d · reviewers: elevran · last activity: 2026-11-30
+- [#3916 scheduling: serve recent decisions on /debug/scheduling/recent](https://github.com/llm-d/llm-d-router/pull/3916) — scheduling: serve recent decisions on /debug/scheduling/recent
+  - author: satyamg1620 · age: 28d · reviewers: gyliu513, satyamg1620 · last activity: 2026-11-30
+- [#4767 feat(coordinator): add incremental delivery for force-streaming](https://github.com/llm-d/llm-d-router/pull/4767) — feat(coordinator): add incremental delivery for force-streaming
+  - author: DolevAdas · age: 1d · reviewers: — · last activity: 2026-11-30
+- [#4294 feat(epp): validate qos-contract latency promises against EPP metrics](https://github.com/llm-d/llm-d-router/pull/4294) — feat(epp): validate qos-contract latency promises against EPP metrics
+  - author: dmitripikus · age: 15d · reviewers: — · last activity: 2026-11-30
+- [#4601 feat(epp): add qos-contract token-rate commits](https://github.com/llm-d/llm-d-router/pull/4601) — feat(epp): add qos-contract token-rate commits
+  - author: dmitripikus · age: 6d · reviewers: — · last activity: 2026-11-30
+- [#4564 feat(epp): add a qos-contract request-rate commit](https://github.com/llm-d/llm-d-router/pull/4564) — feat(epp): add a qos-contract request-rate commit
+  - author: dmitripikus · age: 6d · reviewers: dmitripikus · last activity: 2026-11-30
+- [#4523 kvblock: add opt-in request-key sampling to the block index](https://github.com/llm-d/llm-d-router/pull/4523) — kvblock: add opt-in request-key sampling to the block index
+  - author: elevran · age: 7d · reviewers: paolo-perrone · last activity: 2026-11-30
+- [#4732 fix(requestcontrol): isolate request body after data producer timeout](https://github.com/llm-d/llm-d-router/pull/4732) — fix(requestcontrol): isolate request body after data producer timeout
+  - author: kwant-dbg · age: 2d · reviewers: kwant-dbg, satyamg1620 · last activity: 2026-11-30
+- [#3504 fix: invalidate residency when engine mappings are evicted](https://github.com/llm-d/llm-d-router/pull/3504) — fix: invalidate residency when engine mappings are evicted
+  - author: lzl86 · age: 44d · reviewers: copilot-pull-request-reviewer, lzl86, ptimizeroracle, vMaroon · last activity: 2026-11-30
+- [#4073 feat(disagg): add nixl-health-pd-decider plugin](https://github.com/llm-d/llm-d-router/pull/4073) — feat(disagg): add nixl-health-pd-decider plugin
+  - author: satyamg1620 · age: 24d · reviewers: — · last activity: 2026-11-30
+- [#4736 Add an E2E prediction profile handler for P/D routing](https://github.com/llm-d/llm-d-router/pull/4736) — Add an E2E prediction profile handler for P/D routing
+  - author: dada2623 · age: 2d · reviewers: — · last activity: 2026-11-30
+- [#4702 test(latencypredictorclient): add offline httptest suite](https://github.com/llm-d/llm-d-router/pull/4702) — test(latencypredictorclient): add offline httptest suite
+  - author: kwant-dbg · age: 3d · reviewers: modassarrana89-new · last activity: 2026-11-30
+- [#4751 fix: return 429 rejected-saturated when a saturation filter drains the candidates](https://github.com/llm-d/llm-d-router/pull/4751) — fix: return 429 rejected-saturated when a saturation filter drains the candidates
+  - author: lkhun9311 · age: 2d · reviewers: — · last activity: 2026-11-30
+- [#4351 Cache class classifier only](https://github.com/llm-d/llm-d-router/pull/4351) — Cache class classifier only
+  - author: smurthy024 · age: 13d · reviewers: LukeAVanDrie, ahg-g, copilot-pull-request-reviewer · last activity: 2026-11-29
+- [#3173 fix: check projected request cost before flow-control release](https://github.com/llm-d/llm-d-router/pull/3173) — fix: check projected request cost before flow-control release
+  - author: LingYi-Liang · age: 56d · reviewers: liu-cong · last activity: 2026-11-29
+- [#4527 fix(inflightload): match SGLang bigram KV events for prefill release](https://github.com/llm-d/llm-d-router/pull/4527) — fix(inflightload): match SGLang bigram KV events for prefill release
+  - author: diaosj · age: 7d · reviewers: — · last activity: 2026-11-29
+- [#4703 2169 merge controller internal](https://github.com/llm-d/llm-d-router/pull/4703) — 2169 merge controller internal
+  - author: michalszynkiewicz · age: 3d · reviewers: — · last activity: 2026-11-28
+- [#4576 feat(epp): normalize response stop reasons](https://github.com/llm-d/llm-d-router/pull/4576) — feat(epp): normalize response stop reasons
+  - author: RishabhSaini · age: 6d · reviewers: LukeAVanDrie · last activity: 2026-11-28
+- [#3479 fix(epp): support Vertex AI dedicated endpoint REST paths in the vertexai parser](https://github.com/llm-d/llm-d-router/pull/3479) — fix(epp): support Vertex AI dedicated endpoint REST paths in the vertexai parser
+  - author: tianjiaoliu-google · age: 46d · reviewers: kaushikmitr, zetxqx · last activity: 2026-11-28
+- [#3690 feat(coordinator): put the decode leg on the tokens-in generate format](https://github.com/llm-d/llm-d-router/pull/3690) — feat(coordinator): put the decode leg on the tokens-in generate format
+  - author: roytman · age: 35d · reviewers: — · last activity: 2026-11-28
+- [#3705 feat(coordinator): put the decode leg on the tokens-in generate format](https://github.com/llm-d/llm-d-router/pull/3705) — feat(coordinator): put the decode leg on the tokens-in generate format
+  - author: roytman · age: 35d · reviewers: — · last activity: 2026-11-28
+- [#3862 feat(epp): add a cold-session prefill filter](https://github.com/llm-d/llm-d-router/pull/3862) — feat(epp): add a cold-session prefill filter
+  - author: YidaWeng · age: 29d · reviewers: — · last activity: 2026-11-28
+- [#4048 [PoC] Group scheduler and thread identity](https://github.com/llm-d/llm-d-router/pull/4048) — [PoC] Group scheduler and thread identity
+  - author: D-Sai-Venkatesh · age: 25d · reviewers: — · last activity: 2026-11-28
+- [#3875 feat(kvevents): index sliding-window groups in a separate window index](https://github.com/llm-d/llm-d-router/pull/3875) — feat(kvevents): index sliding-window groups in a separate window index
+  - author: sohom-cs · age: 29d · reviewers: chatgpt-codex-connector, sohom-cs, vMaroon · last activity: 2026-11-27
+- [#4569 feat(tokenizer): add conversation-prefix render cache to token-producer](https://github.com/llm-d/llm-d-router/pull/4569) — feat(tokenizer): add conversation-prefix render cache to token-producer
+  - author: elvircrn · age: 6d · reviewers: elvircrn, github-advanced-security, vMaroon · last activity: 2026-11-26
+- [#4606 coordinator: stream the vLLM worker call for unary token clients](https://github.com/llm-d/llm-d-router/pull/4606) — coordinator: stream the vLLM worker call for unary token clients
+  - author: chethanuk · age: 5d · reviewers: — · last activity: 2026-11-26
+- [#4191 feat(sessionstate): track context footprint and endpoint bindings](https://github.com/llm-d/llm-d-router/pull/4191) — feat(sessionstate): track context footprint and endpoint bindings
+  - author: zetxqx · age: 20d · reviewers: — · last activity: 2026-11-26
+- [#4326 [Flow Control] add WSPT ordering policy with optional bounded delay](https://github.com/llm-d/llm-d-router/pull/4326) — [Flow Control] add WSPT ordering policy with optional bounded delay
+  - author: sarahliu-cisco · age: 14d · reviewers: LukeAVanDrie · last activity: 2026-11-26
+- [#3730 feat(coordinator): set the SGLang bootstrap port through kv_connector_params](https://github.com/llm-d/llm-d-router/pull/3730) — feat(coordinator): set the SGLang bootstrap port through kv_connector_params
+  - author: chethanuk · age: 34d · reviewers: — · last activity: 2026-11-26
+- [#4092 feat(flowcontrol): add opt-in fair admission for full priority bands](https://github.com/llm-d/llm-d-router/pull/4092) — feat(flowcontrol): add opt-in fair admission for full priority bands
+  - author: madhugoutham · age: 23d · reviewers: ishwar170695 · last activity: 2026-11-26
+- [#4456 feat(epp): return the request ID and trace context to the client](https://github.com/llm-d/llm-d-router/pull/4456) — feat(epp): return the request ID and trace context to the client
+  - author: sudoalok · age: 10d · reviewers: ahg-g · last activity: 2026-11-26
+- [#4303 p2psource: add kvcr transport that writes a kv.fetch hint](https://github.com/llm-d/llm-d-router/pull/4303) — p2psource: add kvcr transport that writes a kv.fetch hint
+  - author: kaushikmitr · age: 15d · reviewers: albertoperdomo2, copilot-pull-request-reviewer, kaushikmitr · last activity: 2026-11-26
+- [#4566 Expose vLLM hybrid checkpoint events to KV consumers](https://github.com/llm-d/llm-d-router/pull/4566) — Expose vLLM hybrid checkpoint events to KV consumers
+  - author: eyal-lantzman · age: 6d · reviewers: chatgpt-codex-connector, eyal-lantzman, vMaroon · last activity: 2026-11-26
+- [#3953 feat: hardware-aware P/D decider and KV compatibility filter](https://github.com/llm-d/llm-d-router/pull/3953) — feat: hardware-aware P/D decider and KV compatibility filter
+  - author: redhat-telco-guy · age: 27d · reviewers: — · last activity: 2026-11-26
+- [#3692 feat: pre/post-processing (IO) disaggregation for /pooling requests](https://github.com/llm-d/llm-d-router/pull/3692) — feat: pre/post-processing (IO) disaggregation for /pooling requests
+  - author: kon-pap · age: 35d · reviewers: — · last activity: 2026-11-25
+- [#4505 refactor(thunderagent): read session and endpoint facts from session-state-producer](https://github.com/llm-d/llm-d-router/pull/4505) — refactor(thunderagent): read session and endpoint facts from session-state-producer
+  - author: zetxqx · age: 8d · reviewers: — · last activity: 2026-11-25
+- [#4038 feat(disagg): add hetero-pd-decider](https://github.com/llm-d/llm-d-router/pull/4038) — feat(disagg): add hetero-pd-decider
+  - author: redhat-telco-guy · age: 26d · reviewers: — · last activity: 2026-11-25
+- [#4037 feat(disagg): exclude prefill/decode pairs after failed requests](https://github.com/llm-d/llm-d-router/pull/4037) — feat(disagg): exclude prefill/decode pairs after failed requests
+  - author: redhat-telco-guy · age: 26d · reviewers: — · last activity: 2026-11-25
+- [#4197 fix(epp): bound Kubernetes discovery membership staleness](https://github.com/llm-d/llm-d-router/pull/4197) — fix(epp): bound Kubernetes discovery membership staleness
+  - author: Ilai-Dabush · age: 20d · reviewers: Ilai-Dabush, almogtavor · last activity: 2026-11-23
+- [#4389 feat(epp): add model inference health signals](https://github.com/llm-d/llm-d-router/pull/4389) — feat(epp): add model inference health signals
+  - author: nicole-lihui · age: 12d · reviewers: — · last activity: 2026-11-23
+- [#3785 feat(coordinator): extend tokens-in decode wrapping to Responses and Messages](https://github.com/llm-d/llm-d-router/pull/3785) — feat(coordinator): extend tokens-in decode wrapping to Responses and Messages
+  - author: ishwar170695 · age: 32d · reviewers: copilot-pull-request-reviewer · last activity: 2026-11-23
+- [#4358 test: cover LMCache MP CPU KV events in precise indexing and routing](https://github.com/llm-d/llm-d-router/pull/4358) — test: cover LMCache MP CPU KV events in precise indexing and routing
+  - author: DongDongJu · age: 13d · reviewers: — · last activity: 2026-11-19
+- [#4161 feat(epp): add cache-class dispatch gate for preferential miss holdback](https://github.com/llm-d/llm-d-router/pull/4161) — feat(epp): add cache-class dispatch gate for preferential miss holdback
+  - author: smurthy024 · age: 21d · reviewers: LukeAVanDrie, copilot-pull-request-reviewer, smurthy024 · last activity: 2026-11-18
+- [#2967 feat(epp): weigh non-text tokens in token-load-scorer](https://github.com/llm-d/llm-d-router/pull/2967) — feat(epp): weigh non-text tokens in token-load-scorer
+  - author: sudoalok · age: 70d · reviewers: ahg-g, capri-xiyue, kaushikmitr, sudoalok · last activity: 2026-11-18
+- [#4330 feat(epp): run Kubernetes-backed discovery plugins under the controller manager](https://github.com/llm-d/llm-d-router/pull/4330) — feat(epp): run Kubernetes-backed discovery plugins under the controller manager
+  - author: capri-xiyue · age: 14d · reviewers: — · last activity: 2026-11-18
+- [#4324 feat(epp): bind Kubernetes-backed discovery plugins through the notification runtime](https://github.com/llm-d/llm-d-router/pull/4324) — feat(epp): bind Kubernetes-backed discovery plugins through the notification runtime
+  - author: capri-xiyue · age: 14d · reviewers: — · last activity: 2026-11-18
+- [#2831 sidecar: fix bidirectional KV transfer blockers (streaming + security)](https://github.com/llm-d/llm-d-router/pull/2831) — sidecar: fix bidirectional KV transfer blockers (streaming + security)
+  - author: kapiljain1989 · age: 79d · reviewers: nilig · last activity: 2026-11-17
+- [#3857 feat(epp): count in-flight P2P pulls per source in p2p-source-producer](https://github.com/llm-d/llm-d-router/pull/3857) — feat(epp): count in-flight P2P pulls per source in p2p-source-producer
+  - author: sohom-cs · age: 30d · reviewers: chatgpt-codex-connector, nilig, sohom-cs · last activity: 2026-11-17
+- [#4020 feat: add length-adaptive-load-scorer for decode load balancing](https://github.com/llm-d/llm-d-router/pull/4020) — feat: add length-adaptive-load-scorer for decode load balancing
+  - author: cheng-hsiang-chiu · age: 26d · reviewers: — · last activity: 2026-11-16
+- [#4224 refactor: Collect latency features through providers](https://github.com/llm-d/llm-d-router/pull/4224) — refactor: Collect latency features through providers
+  - author: WEIXILIN0307 · age: 19d · reviewers: — · last activity: 2026-11-14
+- [#4223 refactor: Use shared latency types in the predictor client](https://github.com/llm-d/llm-d-router/pull/4223) — refactor: Use shared latency types in the predictor client
+  - author: WEIXILIN0307 · age: 19d · reviewers: — · last activity: 2026-11-14
+- [#4222 feat: Define the shared latency protocol foundation](https://github.com/llm-d/llm-d-router/pull/4222) — feat: Define the shared latency protocol foundation
+  - author: WEIXILIN0307 · age: 19d · reviewers: — · last activity: 2026-11-14
+- [#4225 test: Prepare the latency schema A-C benchmark workloads](https://github.com/llm-d/llm-d-router/pull/4225) — test: Prepare the latency schema A-C benchmark workloads
+  - author: WEIXILIN0307 · age: 19d · reviewers: — · last activity: 2026-11-13
+- [#3327 datalayer: record each polling source's failed polls on the endpoint](https://github.com/llm-d/llm-d-router/pull/3327) — datalayer: record each polling source's failed polls on the endpoint
+  - author: tadler10 · age: 51d · reviewers: chatgpt-codex-connector, elevran, tadler10 · last activity: 2026-11-10
+- [#2852 feat(epp): add scoped session identity and session manager plugins](https://github.com/llm-d/llm-d-router/pull/2852) — feat(epp): add scoped session identity and session manager plugins
+  - author: guygir · age: 78d · reviewers: — · last activity: 2026-11-06
+- [#3152 Feature/mrl aware](https://github.com/llm-d/llm-d-router/pull/3152) — Feature/mrl aware
+  - author: davidbreitgand · age: 57d · reviewers: — · last activity: 2026-11-02
+- [#3340 feat(dynamicPD): add dynamic P/D/M layout API and runtime role flipping](https://github.com/llm-d/llm-d-router/pull/3340) — feat(dynamicPD): add dynamic P/D/M layout API and runtime role flipping
+  - author: sihancx · age: 51d · reviewers: — · last activity: 2026-11-02
+- [#532 [Blog]: The Coordinator: Orchestrating Complex and Disaggregated Inference Without a Sidecar](https://github.com/llm-d/llm-d.github.io/pull/532) — [Blog]: The Coordinator: Orchestrating Complex and Disaggregated Inference Without a Sidecar
+  - author: roytman · age: 33d · reviewers: capri-xiyue, copilot-pull-request-reviewer, revit13, roytman · last activity: 2026-12-02
+- [#543 [Blog]: What Does Tracing Cost the EPP? Measuring OpenTelemetry Overhead in llm-d](https://github.com/llm-d/llm-d.github.io/pull/543) — [Blog]: What Does Tracing Cost the EPP? Measuring OpenTelemetry Overhead in llm-d
+  - author: albertoperdomo2 · age: 23d · reviewers: albertoperdomo2, gyliu513 · last activity: 2026-12-01
+- [#548 [Blog] /kv cache serving efficiency](https://github.com/llm-d/llm-d.github.io/pull/548) — [Blog] /kv cache serving efficiency
+  - author: kaushikmitr · age: 15d · reviewers: copilot-pull-request-reviewer · last activity: 2026-12-01
+
+## Roadmap issues
+
+- [#2060 [Question] Production Readiness for vLLM/SGLang and Mixed Deployment & Roadmap for Ascend NPU Support](https://github.com/llm-d/llm-d/issues/2060) — 0/0 checklist items done
+- [#15 [Roadmap] v0.1.0 - v0.2.0 (Oct - Dec '26)](https://github.com/llm-d-incubation/llm-d-lens/issues/15) — 0/0 checklist items done
+- [#87 IRO roadmap: production qualification and recovery](https://github.com/llm-d-incubation/llm-d-resiliency-operator/issues/87) — 0/0 checklist items done
+- [#510 [Tracking] v1.1.0 Roadmap](https://github.com/llm-d/llm-d-async/issues/510) — 19/30 checklist items done
+  - [x] #452 — Add sql transport backed by Postgres
+  - [x] #515 — Version the sql transport schema with numbered migrations
+  - [ ] #516 — Lease sql results until the consumer acknowledges them (draft; fixes result loss in llm-d/llm-d-batch-gateway#755)
+  - [ ] #551 — sql transport never reports its broker backlog source as available (PR #552)
+  - [ ] #531 — Binary-safe results, e.g. audio from vllm-omni `/v1/audio/speech` (PR #543)
+  - [ ] #532 — JSON-to-multipart transforms for transcriptions and image edits (PR #548, draft)
+  - [ ] #465 — Autoscaling metric producer: emit a deadline-driven required-replicas gauge (PR #526 per-queue gauge; PR #538 per-pool gauge, built on #526)
+  - [ ] #421 — Document Redis deployment requirements: topology, memory policy, sizing (PR #550; replaces closed #432 and covers the Redis Cluster/Sentinel support from #491)
+  - [x] #468 — Nightly e2e test for async traffic mixed with realtime traffic (closed 2026-10-21)
+  - [ ] #501 — `prometheus-budget` source 1 reads the waiting queue, not in-flight load
+  - [ ] #514 — Reduce runtime of llm-d async tests
+  - [ ] #518 — Shared continuation package in the api module for resuming partial generations (PR #520, draft)
+  - [x] Versioning and compatibility policy in `CONTRIBUTING.md` (#511). Still open: pick the removal release for the deprecated `redis-pubsub` transport and the `--redis.*` / `--redis.ss.*` / `--pubsub.*` / `--message-queue-impl` flags
+  - [x] #507 — go-dependencies group bump, including the `client_golang` v1.25 `Query` signature change and go-redis `pipeline_pool_size` forwarding
+  - [ ] #555 — Bump `sigs.k8s.io/gateway-api-inference-extension` from v1.2.1 to the v1.6 line (own PR; likely drags k8s modules)
+  - [ ] e2e suite: switch `EPP_IMAGE` / `ROUTER_VERSION` from `main` to a router release once one carries `llm-d.ai/v1` EndpointPickerConfig
+  - [x] Dependabot: `release-note-none` / `dependencies` labels are applied without the warning comment (#517, #527, #528, #537)
+  - [x] #452 — Add sql transport backed by Postgres
+  - [x] #515 — Version the sql transport schema with numbered migrations
+  - [x] #483 — fix(worker): retry transport errors
+- [#459 [Tracking] v0.11.0 Roadmap](https://github.com/llm-d/llm-d-async/issues/459) — 4/7 checklist items done
+  - [ ] #446 — Support Redis cluster mode
+  - [ ] #462 — redis-sortedset: requests sharing a deadline dequeue in random order
+  - [ ] #421 — Document Redis deployment requirements: topology, memory policy, sizing
+  - [x] #460 — prometheus-budget gate queries deprecated EPP metric names; stays closed on EPPs exporting only `llm_d_epp_*` (#477)
+  - [x] #422 — Cancel inference requests that are already executing (#474)
+  - [x] #464 — Gate-waiting requests are invisible to all queue metrics, breaking metrics-driven scale-from-zero (#476)
+  - [x] #416 — transports: per-topic/per-message result topic routing for gcp-pubsub, parity with redis-sortedset (#466)
+- [#418 [Tracking] v0.10.0 Roadmap](https://github.com/llm-d/llm-d-async/issues/418) — 15/15 checklist items done
+  - [x] #407 — Hot reload sorted-set queue configuration (redis)
+  - [x] #417 — Remove Redis PubSub transport
+  - [x] #440 — Use new `flow_control_pool_saturation` in Prometheus Saturation gate
+  - [x] #308 — OpenAI-compatible synchronous gateway in front of the async queues (producer-backed)
+  - [x] #344 — Token Throughput counter (input + output tokens processed)
+  - [x] #345 — Deadline Proximity histogram (time-to-deadline of queued items)
+  - [x] #384 — Add gate decision metric for worker pool gates
+  - [x] #413 — tracing: align span attributes with OTel GenAI semconv and the `llm_d.*` namespace (router#708)
+  - [x] #391 — redis-sortedset retry backoff is realized as a new deadline, not a backoff, and retries preempt fresh traffic
+  - [x] #404 — Accepted Redis requests can be lost when an Async pod is hard-killed
+  - [x] #406 — tier-priority: nothing enforces that reserved-lane objectives outrank overflow-lane objectives (inversion silently defeats the quota model)
+  - [x] #423 — Results can be lost after Producer GetResult removes them before consumer persistence
+  - [x] #441 — Consider removing or making priority_header not stamped when unspecified
+  - [x] #83 — Add Pub/Sub queue impl to e2e tests (emulator)
+  - [x] #389 — tests: update the EPP image to llm-d-router
+- [#1079 Roadmap ](https://github.com/llm-d/llm-d-autoscaling/issues/1079) — 0/15 checklist items done
+  - [ ] Unify WVA configuration surface (scalin policy config map/CRD)
+  - [ ] Rate-based (velocity) scaling signal  (aka Throughput analyzer)
+  - [ ] Quota-limiter (support GPU limiting by quotas
+  - [ ] Stabilizer (implement stabilization behavior on WVA engine signal)
+  - [ ] Re-scaler (replica rebalancing between different models/inference pools for the limited case)
+  - [ ] SGLang inference-engine backend support
+  - [ ] Replica rebalancing Graduation
+  - [ ] Overprovisioning to handle short-lived traffic burst and cold start mitigation
+  - [ ] Variant prioritization w.r.t. available capacity type
+  - [ ] HPA+EPP with flow control metrics guide graduation to stable (generally applicable)
+  - [ ] HPA+vLLM queue and kv cache metrics (no flow control dependency, reliable scaling signal for decode replicas)
+  - [ ] KEDA configurations for the existing autoscaling guides
+  - [ ] Autoscaling for P/D Disaggregation guide
+  - [ ] Autoscaling for Predicted Latency-Based Routing guide
+  - [ ] workload-based benchmarking using publicly available traces
